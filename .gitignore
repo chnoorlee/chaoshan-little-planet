@@ -20,3 +20,6 @@ docs/_draft/
 shot_*.png
 diag_*.png
 test_out.txt
+
+# 提交材料构建中间产物
+docs/submission/_build/
