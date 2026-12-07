@@ -1,0 +1,17 @@
+# 本地运行产物
+server.log
+smoke.png
+__pycache__/
+*.pyc
+
+# 工具与依赖
+node_modules/
+.venv/
+venv/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 提交材料草稿（最终版在 docs/submission/）
+docs/_draft/
