@@ -1,0 +1,392 @@
+/* ============================================================
+   潮汕小星球 · Game Jam Edition — Fate / 缘
+   主题层样式：只作用于 .gj- 前缀元素，不修改游戏原 UI
+   ============================================================ */
+
+.gj-root {
+  --gj-paper: #f4ecd8;
+  --gj-paper-2: #eadfc4;
+  --gj-ink: #2f2118;
+  --gj-ink-soft: #5e4634;
+  --gj-red: #a23327;
+  --gj-red-deep: #7d241c;
+  --gj-gold: #b8893f;
+  --gj-gold-soft: #d9b97c;
+  --gj-dim: #8a7460;
+  font-family: KaiTi, STKaiti, "Kaiti SC", "Noto Serif SC", "Songti SC", serif;
+  color: var(--gj-ink);
+}
+
+/* ---------- 开场：缘起 ---------- */
+.gj-prologue {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255, 250, 235, .96), rgba(233, 219, 188, .98) 60%, rgba(214, 196, 160, .99)),
+    #efe4c8;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .7s ease;
+}
+.gj-prologue.gj-show { opacity: 1; pointer-events: auto; }
+.gj-prologue.gj-hide { opacity: 0; pointer-events: none; }
+
+.gj-prologue::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(90, 62, 40, .05) 1px, transparent 1px),
+    radial-gradient(rgba(90, 62, 40, .04) 1px, transparent 1px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 5px;
+  pointer-events: none;
+}
+
+.gj-prologue-card {
+  position: relative;
+  width: min(88vw, 620px);
+  padding: clamp(26px, 5vw, 46px) clamp(22px, 5vw, 52px);
+  background: linear-gradient(180deg, #fbf5e4, #f1e6cb);
+  border: 2px solid var(--gj-ink);
+  box-shadow:
+    0 0 0 6px rgba(184, 137, 63, .18),
+    0 22px 60px rgba(47, 33, 24, .28);
+}
+.gj-prologue-card::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(162, 51, 39, .55);
+  pointer-events: none;
+}
+
+.gj-kicker {
+  margin: 0 0 14px;
+  font: 700 11px/1.6 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .28em;
+  color: var(--gj-red);
+  text-transform: uppercase;
+}
+
+.gj-title {
+  margin: 0;
+  font-size: clamp(34px, 7vw, 54px);
+  line-height: 1.1;
+  letter-spacing: .12em;
+  color: var(--gj-ink);
+  text-shadow: 1px 2px 0 rgba(184, 137, 63, .45);
+}
+.gj-title-en {
+  margin: 6px 0 0;
+  font: 700 11px/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .3em;
+  color: var(--gj-dim);
+  text-transform: uppercase;
+}
+
+.gj-rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0;
+  color: var(--gj-gold);
+}
+.gj-rule::before,
+.gj-rule::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--gj-gold-soft), transparent);
+}
+.gj-rule span {
+  font-size: 13px;
+  letter-spacing: .35em;
+  color: var(--gj-red);
+}
+
+.gj-prologue-body {
+  margin: 0;
+  font-size: clamp(15px, 2.6vw, 17px);
+  line-height: 1.95;
+  color: var(--gj-ink-soft);
+  text-align: justify;
+}
+.gj-prologue-body + .gj-prologue-body { margin-top: 12px; }
+
+.gj-begin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 26px;
+  padding: 14px 18px;
+  font: 700 17px/1.2 KaiTi, STKaiti, serif;
+  letter-spacing: .28em;
+  color: #fff6e3;
+  background: linear-gradient(180deg, #b23a2c, #8e2a20);
+  border: 1px solid #6f1e16;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #5f1a13, 0 12px 22px rgba(95, 26, 19, .28);
+  transition: transform .12s ease, box-shadow .12s ease, filter .2s ease;
+}
+.gj-begin:hover { filter: brightness(1.06); }
+.gj-begin:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #5f1a13, 0 6px 12px rgba(95, 26, 19, .25);
+}
+.gj-prologue-note {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--gj-dim);
+}
+
+/* ---------- 侧边「缘」入口 ---------- */
+.gj-tab {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  z-index: 1100;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 7px 10px;
+  background: rgba(244, 236, 216, .94);
+  border: 1px solid rgba(47, 33, 24, .7);
+  box-shadow: 0 6px 18px rgba(47, 33, 24, .22);
+  cursor: pointer;
+  user-select: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.gj-tab:hover {
+  transform: translateY(-50%) translateX(-2px);
+  box-shadow: 0 8px 24px rgba(47, 33, 24, .3);
+}
+.gj-tab-char {
+  writing-mode: vertical-rl;
+  font-size: 20px;
+  letter-spacing: .2em;
+  color: var(--gj-red);
+}
+.gj-tab-count {
+  font: 700 10px/1 ui-monospace, monospace;
+  letter-spacing: .05em;
+  color: var(--gj-ink-soft);
+}
+.gj-tab.gj-all {
+  background: linear-gradient(180deg, #f7e7b8, #e8c97e);
+  border-color: var(--gj-gold);
+}
+.gj-tab.gj-all .gj-tab-char { color: var(--gj-red-deep); }
+
+/* ---------- 缘线面板 ---------- */
+.gj-panel-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 1150;
+  background: rgba(24, 16, 10, .45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.gj-panel-mask.gj-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.gj-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1160;
+  width: min(92vw, 380px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(180deg, rgba(251, 245, 228, .99), rgba(238, 227, 201, .99));
+  border-left: 2px solid var(--gj-ink);
+  box-shadow: -18px 0 50px rgba(24, 16, 10, .35);
+  transform: translateX(102%);
+  transition: transform .34s cubic-bezier(.22, .8, .2, 1);
+  overflow: hidden;
+}
+.gj-panel.gj-open { transform: translateX(0); width: min(92vw, 380px); }
+
+.gj-panel-head {
+  padding: 22px 22px 14px;
+  border-bottom: 1px solid rgba(47, 33, 24, .18);
+  background: linear-gradient(180deg, rgba(184, 137, 63, .12), transparent);
+}
+.gj-panel-kicker {
+  margin: 0 0 6px;
+  font: 700 9px/1.5 ui-monospace, monospace;
+  letter-spacing: .26em;
+  color: var(--gj-red);
+  text-transform: uppercase;
+}
+.gj-panel-title {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: .14em;
+  color: var(--gj-ink);
+}
+.gj-panel-sub {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--gj-ink-soft);
+}
+.gj-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--gj-ink-soft);
+  background: rgba(255, 251, 240, .8);
+  border: 1px solid rgba(47, 33, 24, .35);
+  cursor: pointer;
+}
+.gj-close:hover { color: var(--gj-red); border-color: var(--gj-red); }
+
+.gj-threads {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 22px 8px;
+  list-style: none;
+  margin: 0;
+}
+.gj-thread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0 10px 4px;
+  opacity: .48;
+  transition: opacity .4s ease, transform .4s ease;
+}
+.gj-thread + .gj-thread { border-top: 1px dashed rgba(47, 33, 24, .16); }
+.gj-thread.gj-lit { opacity: 1; }
+.gj-thread.gj-just { animation: gjPulse 1.2s ease; }
+@keyframes gjPulse {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+
+.gj-node {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--gj-dim);
+  background: transparent;
+}
+.gj-thread.gj-lit .gj-node {
+  border-color: var(--gj-thread-color, var(--gj-red));
+  background: radial-gradient(circle at 35% 30%, #fff6dc, var(--gj-thread-color, var(--gj-red)));
+  box-shadow: 0 0 0 4px rgba(184, 137, 63, .18), 0 0 14px rgba(184, 137, 63, .45);
+}
+.gj-node::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 26px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(180deg, rgba(138, 116, 96, .55) 0 3px, transparent 3px 6px);
+}
+.gj-thread:last-child .gj-node::after { display: none; }
+.gj-thread.gj-lit .gj-node::after {
+  background: linear-gradient(180deg, var(--gj-thread-color, var(--gj-red)), rgba(184, 137, 63, .2));
+}
+
+.gj-thread-name {
+  font-size: 18px;
+  letter-spacing: .08em;
+  color: var(--gj-ink);
+}
+.gj-thread-role {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  color: var(--gj-dim);
+}
+.gj-thread-state {
+  font: 700 10px/1 ui-monospace, monospace;
+  letter-spacing: .08em;
+  color: var(--gj-dim);
+  white-space: nowrap;
+}
+.gj-thread.gj-lit .gj-thread-state { color: var(--gj-red); }
+
+.gj-panel-foot {
+  padding: 14px 22px 22px;
+  border-top: 1px solid rgba(47, 33, 24, .18);
+  background: linear-gradient(0deg, rgba(184, 137, 63, .1), transparent);
+}
+.gj-theme-note {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--gj-ink-soft);
+  text-align: justify;
+}
+.gj-theme-note b { color: var(--gj-red); font-weight: 700; }
+.gj-replay {
+  width: 100%;
+  padding: 9px 12px;
+  font: 700 13px/1.2 KaiTi, STKaiti, serif;
+  letter-spacing: .18em;
+  color: var(--gj-ink-soft);
+  background: transparent;
+  border: 1px solid rgba(47, 33, 24, .35);
+  cursor: pointer;
+}
+.gj-replay:hover { color: var(--gj-red); border-color: var(--gj-red); }
+
+.gj-seal {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 7px;
+  font-size: 12px;
+  letter-spacing: .1em;
+  color: #fff4df;
+  background: var(--gj-red);
+  transform: rotate(-3deg);
+  vertical-align: middle;
+}
+
+/* 小屏适配 */
+@media (max-width: 560px) {
+  .gj-tab { right: 8px; padding: 10px 5px 8px; }
+  .gj-tab-char { font-size: 17px; }
+  .gj-panel-head { padding: 18px 18px 12px; }
+  .gj-panel-title { font-size: 25px; }
+  .gj-threads { padding: 12px 18px 6px; }
+  .gj-panel-foot { padding: 12px 18px 18px; }
+  .gj-prologue { padding: 14px; }
+  .gj-prologue-card { padding: 22px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gj-prologue, .gj-panel, .gj-panel-mask, .gj-tab { transition: none; }
+  .gj-thread.gj-just { animation: none; }
+}

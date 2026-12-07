@@ -4,22 +4,37 @@
 
 - 原作：**Maker Jackie**（B 站 UP 主，mid `39823137`）
 - 原发布页：<https://www.bilibili.com/toy/chaoshan/index.html>（B 站 Toy，toy_id `51551485824000`）
-- 本仓库用途：在原作者授权/本人作品前提下，为 Game Jam 制作独立版本、演示与提交材料
+- Game Jam 主题：**Fate / 缘**
+- 提交方案：方案 2（2–3 页文档 + 10–15 分钟 Demo）
+
+## Game Jam Edition 改动
+
+- 移除 B 站外层跳转防护与 `toy-sdk` 引用，游戏可在任意静态服务器独立运行
+- 非中文浏览器默认显示英文，支持 `?lang=zh` / `?lang=en` 强制语言
+- 新增 `gamejam/` 主题层（不修改游戏原逻辑）：
+  - 开场「缘起」：阿鸿最后一次当头槌，天黑前把六个人喊回来
+  - 右侧「缘」面板：六条缘线读取游戏存档 `chaoshan:story:v1`，随招募逐条点亮
+  - 六人齐时显示「缘圆 / FULL CIRCLE」与主题落款
+  - 中英双语，跟随游戏内语言切换
 
 ## 目录
 
 ```text
-index.html                游戏入口（B 站构建，含站内跳转防护，待改造）
-bilibili_shell.html       B 站外层页面（存档参考，不参与运行）
+index.html                游戏入口（Game Jam 独立构建）
 assets/                   Vite 打包的 JS / CSS
 audio/                    音效与人声（cs/ 场景音，words/ 潮州话词音）
 cards/                    美食与老物件插画卡（32 张 webp）
 ground/                   小星球地面贴图（6 面）
-models/                   人物数据（people.bin.gz）与道具 glb
+models/                   人物数据（people.bin.gz、hero-*.bin.gz）与道具 glb
 textures/                 世界图集
-serve.py                  本地静态服务器
+gamejam/                  Fate 主题层（theme.css / theme.js）
+docs/                     提交材料与截图（media/、submission/）
+serve.py                  本地静态服务器（多线程）
 test_local.py             无头浏览器冒烟测试
+play_test.py              玩法 / 语言 / 缘线状态测试
+final_shots.py            提交材料截图脚本
 asset_manifest.txt        资源清单（抓取时生成）
+bilibili_shell.html       B 站外层页面（存档参考，不参与运行）
 ```
 
 ## 本地运行
@@ -29,8 +44,7 @@ python serve.py 8080
 # 打开 http://127.0.0.1:8080/
 ```
 
-> 注意：当前 `index.html` 是 B 站专用构建，检测到不在 B 站 iframe 中会跳回 B 站。
-> Game Jam 版本会移除该防护与 B 站 SDK 引用，见后续提交。
+可选参数：`?lang=zh` / `?lang=en`、`?skipintro=1`（跳过缘起）。
 
 ## 内容与版权
 
