@@ -24,7 +24,10 @@ BUILD = OUT / "_build"
 BUILD.mkdir(parents=True, exist_ok=True)
 OUT.mkdir(parents=True, exist_ok=True)
 
-TEAM = "Maker Jackie"
+TEAM_MEMBERS = ["李永志", "李笑涵", "黄子婧", "李沐彤"]
+TEAM = " · ".join(TEAM_MEMBERS)
+ORIGINAL = "Maker Jackie"
+SIGN_DATE = "2026.12.8"
 GAME_CN = "潮汕小星球"
 GAME_EN = "CHAOSHAN LITTLE PLANET"
 URL = "https://chnoorlee.github.io/chaoshan-little-planet/"
@@ -196,7 +199,8 @@ body {
 .cover .rule-line { margin: 8mm 0 0; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
 .cover .byline { margin-top: 7mm; }
 .cover .label { margin: 0; font: 700 7pt/1.4 "Segoe UI", Arial, sans-serif; letter-spacing: .24em; color: var(--dim); text-transform: uppercase; }
-.cover .team { margin: 1.5mm 0 0; font-size: 18pt; letter-spacing: .06em; color: var(--ink); }
+.cover .team { margin: 1.5mm 0 0; font-size: 13.6pt; letter-spacing: .04em; color: var(--ink); }
+.cover .origin { margin: 1.4mm 0 0; font: 7.2pt/1.4 "Segoe UI", Arial, sans-serif; color: var(--dim); letter-spacing: .06em; }
 .cover .theme { margin-top: 7mm; padding: 5mm 5mm 5mm 6mm; border-left: 2.5pt solid var(--red); background: rgba(162,51,39,.055); }
 .cover .theme .t { margin: 0; font: 700 10.5pt/1.4 "Segoe UI", Arial, sans-serif; letter-spacing: .22em; color: var(--red); }
 .cover .theme .s { margin: 2mm 0 0; font-size: 10.2pt; line-height: 1.6; color: var(--soft); }
@@ -315,6 +319,7 @@ blockquote .src { display: block; margin-top: 2mm; font: 700 6.8pt/1.4 "Segoe UI
 .sign { margin-top: 5mm; border-top: 1.2pt solid var(--ink); padding-top: 3mm; }
 .sign .row { display: grid; grid-template-columns: 1fr 1fr 24mm; gap: 5mm; margin-bottom: 6mm; font: 8pt/1.4 "Segoe UI", Arial, sans-serif; color: var(--soft); }
 .sign .line { border-bottom: 1px solid var(--ink); height: 6mm; }
+.sign .name { font-size: 9.6pt; line-height: 1.3; color: var(--ink); letter-spacing: .04em; padding-bottom: 1.4mm; border-bottom: 1px solid var(--ink); }
 .sign .lbl { font-size: 6.8pt; color: var(--dim); letter-spacing: .1em; text-transform: uppercase; }
 """
 
@@ -332,8 +337,9 @@ def cover_html(a: dict[str, Path]) -> str:
     <p class="tagline">A last night with the youth Yingge troupe</p>
     <div class="rule-line"></div>
     <div class="byline">
-      <p class="label">Team / Developer</p>
+      <p class="label">Team</p>
       <p class="team">{TEAM}</p>
+      <p class="origin">Original game by {ORIGINAL}</p>
     </div>
     <div class="theme">
       <p class="t">THEME · FATE / 缘</p>
@@ -359,7 +365,7 @@ def cover_html(a: dict[str, Path]) -> str:
     <span>WebGL · 10–15 minutes · Chinese / English</span>
     <span>Playable demo: <span class="u">{URL}</span></span>
   </div>
-  <div class="foot"><span>Story, art and code by the developer</span><span>{DATE}</span></div>
+  <div class="foot"><span>Original game by {ORIGINAL}</span><span>{DATE}</span></div>
 </section>
 """
 
@@ -468,7 +474,7 @@ def page_three_html(a: dict[str, Path]) -> str:
     <img src="{img_data(a['qr'])}" alt="QR code to the demo">
   </div>
 
-  <div class="credits"><b>Created by {TEAM}.</b> Story, characters, code and Blender modelling by the developer. 3D props generated with open Hunyuan3D from Codex concept art. Audio from credited open-licensed and field recordings. AI use is disclosed in the attached statement.</div>
+  <div class="credits"><b>Original game by {ORIGINAL}.</b> Game Jam team: {TEAM}. Story, characters, code and Blender modelling by the original developer. 3D props generated with open Hunyuan3D from Codex concept art. Audio from credited open-licensed and field recordings. AI use is disclosed in the attached statement.</div>
   <div class="endquote">“The village and its people are fictional. The houses, food, festivals and words of Chaoshan are real. For every Teochew person far from home.”</div>
   <div class="page-foot"><span>Chaoshan Little Planet · Game Jam Edition</span><span>2 / 2</span></div>
 </section>
@@ -476,12 +482,20 @@ def page_three_html(a: dict[str, Path]) -> str:
 
 
 def ai_html() -> str:
+    sig_rows = "".join(
+        '<div class="row">'
+        f'<div><div class="name">{name}</div><div class="lbl">Team member · name</div></div>'
+        '<div><div class="line"></div><div class="lbl">E-signature</div></div>'
+        f'<div><div class="name">{SIGN_DATE}</div><div class="lbl">Date</div></div>'
+        '</div>'
+        for name in TEAM_MEMBERS
+    )
     return f"""
 <section class="page ai">
   <header class="page-head"><span class="num">AI</span><h2>AI-Use Statement</h2><span class="en">One page · e-sign before submission</span></header>
 
-  <p class="stmt"><b>Game:</b> Chaoshan Little Planet (Game Jam Edition) &nbsp;·&nbsp; <b>Team / Developer:</b> {TEAM} &nbsp;·&nbsp; <b>Date:</b> {DATE}<br>
-  <b>Category:</b> Main competition. This statement lists every generative-AI use in the game and in this submission. We disclose it voluntarily and precisely.</p>
+  <p class="stmt"><b>Game:</b> Chaoshan Little Planet (Game Jam Edition) &nbsp;·&nbsp; <b>Team:</b> {TEAM} &nbsp;·&nbsp; <b>Date:</b> {SIGN_DATE}<br>
+  <b>Original game:</b> {ORIGINAL} &nbsp;·&nbsp; <b>Category:</b> Main competition. This statement lists every generative-AI use in the game and in this submission. We disclose it voluntarily and precisely.</p>
 
   <h3>Generative AI used</h3>
   <table>
@@ -489,14 +503,14 @@ def ai_html() -> str:
     <tbody>
       <tr><td>OpenAI Codex</td><td>Concept sketches for sculpted props (the goose, stone lions, the red-headed junk and similar props).</td><td>Reference images only; not shipped as 2D art.</td></tr>
       <tr><td>Tencent Hunyuan3D<br><span style="font-weight:400;color:#8a7460">open source, run locally</span></td><td>Image-to-3D generation of those props from the concept sketches.</td><td>Base meshes, retouched and integrated into the game pipeline.</td></tr>
-      <tr><td>Claude<br><span style="font-weight:400;color:#8a7460">Anthropic</span></td><td>Game Jam build changes (standalone packaging, the six-thread fate panel) and the drafting / layout of this document and the AI statement.</td><td>Theme-layer code and document text, reviewed and approved by the developer.</td></tr>
+      <tr><td>Claude<br><span style="font-weight:400;color:#8a7460">Anthropic</span></td><td>Game Jam build changes (standalone packaging, the six-thread fate panel) and the drafting / layout of this document and the AI statement.</td><td>Theme-layer code and document text, reviewed and approved by the team.</td></tr>
     </tbody>
   </table>
 
   <h3>What generative AI did not do</h3>
   <ul>
-    <li>The story, characters, dialogue and the closing letter are original writing by the developer.</li>
-    <li>The core game code, Blender scripts, animation and level layout were authored by the developer; AI assistance is limited to the Game Jam layer named above.</li>
+    <li>The story, characters, dialogue and the closing letter are original writing by the original developer.</li>
+    <li>The core game code, Blender scripts, animation and level layout were authored by the original developer; AI assistance is limited to the Game Jam layer named above.</li>
     <li>All voices, music and ambience are recorded material from the credited sources. No synthetic voice or music is used.</li>
     <li>No AI-generated asset is presented as hand-made, and no AI use is hidden.</li>
   </ul>
@@ -506,16 +520,7 @@ def ai_html() -> str:
   <p class="stmt" style="margin-top:3.5mm"><b>Declaration.</b> To the best of our knowledge, this is a complete list of generative-AI use in the game and in this submission. We understand that concealed AI use can lead to disqualification.</p>
 
   <div class="sign">
-    <div class="row">
-      <div><div class="line"></div><div class="lbl">Team member · name</div></div>
-      <div><div class="line"></div><div class="lbl">E-signature</div></div>
-      <div><div class="line"></div><div class="lbl">Date</div></div>
-    </div>
-    <div class="row">
-      <div><div class="line"></div><div class="lbl">Team member · name</div></div>
-      <div><div class="line"></div><div class="lbl">E-signature</div></div>
-      <div><div class="line"></div><div class="lbl">Date</div></div>
-    </div>
+    {sig_rows}
     <p style="margin:0;font-size:7.4pt;line-height:1.5;color:#8a7460">Submit with the Game Jam package by 10 December 2026, 5:00 pm. Each team member should e-sign before sending.</p>
   </div>
   <div class="page-foot"><span>AI-Use Statement · Chaoshan Little Planet</span><span>1 / 1</span></div>
