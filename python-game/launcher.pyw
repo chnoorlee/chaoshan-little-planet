@@ -1,0 +1,185 @@
+"""Two independent local sessions. Game code is loaded only on demand."""
+import ctypes
+import os
+import sys
+from concurrent.futures import ThreadPoolExecutor
+import tkinter as tk
+from tkinter import filedialog, messagebox
+
+import game
+import resources
+
+PAPER = "#FAF2DC"
+INK = "#37271D"
+RUST = "#992D23"
+TEAL = "#195955"
+GOLD = "#BC8742"
+
+
+class Launcher:
+    def __init__(self, root):
+        self.root = root
+        self.hosts = {}
+        self.assets = None
+        self.buttons = []
+        self.worker = ThreadPoolExecutor(max_workers=1)
+        self.note = tk.StringVar(value="两个版本分别存档。游玩期间请保持此窗口开启。")
+        root.title("潮汕小星球   ·   双版本演示")
+        root.configure(bg=PAPER)
+        root.resizable(False, False)
+        root.protocol("WM_DELETE_WINDOW", self.close)
+        k = min(root.winfo_fpixels("1i") / 96, root.winfo_screenwidth() / 930,
+                root.winfo_screenheight() / 600)
+        def px(value):
+            return round(k * value)
+
+        def font(n, bold=False):
+            return ("Microsoft YaHei UI", -px(n), "bold" if bold else "normal")
+
+        top = tk.Canvas(root, bg=PAPER, width=px(820), height=px(188),
+                        bd=0, highlightthickness=0)
+        top.pack()
+        def ink(draw, *xy, **kw):
+            draw(*map(px, xy), **kw)
+        for y in (18,22):
+            ink(top.create_line, 30,y,790,y, fill=GOLD)
+        for x in (84,145,675,736):
+            y = 77 if x in (84,736) else 51
+            ink(top.create_line, x,22,x,y+63, fill=RUST, width=px(2))
+            ink(top.create_rectangle, x-10,y-3,x+10,y+48, fill=GOLD, outline="")
+            ink(top.create_oval, x-21,y,x+21,y+45, fill=RUST, outline=RUST)
+            ink(top.create_oval, x-12,y,x+12,y+45, outline="#E38043", width=px(1.2))
+            ink(top.create_line, x-21,y+23,x+21,y+23,fill="#F4CB74",width=px(2))
+        ink(top.create_text, 410,52,text="正 月  ·  营 老 爷  ·  晴",font=font(14,True),fill=RUST)
+        ink(top.create_text, 410,106,text="潮汕小星球",font=("KaiTi",-px(55),"bold"),fill=INK)
+        ink(top.create_text, 410,157,text="C H A O S H A N    /    L I T T L E    P L A N E T",
+            font=("Consolas",-px(14),"bold"),fill="#774821")
+
+        choices = tk.Frame(root, bg=PAPER)
+        choices.pack(pady=(px(4),px(21)))
+        for i,(edition,color,tag,title,sub,button) in enumerate((
+            ("html", RUST, "01    HTML   /   JAVASCRIPT", "网页原版", "浏览器标签页   ·   原版游戏逻辑", "打开网页版"),
+            ("python", TEAL, "02    PYTHON   /   WEBGL", "Python 移植版", "独立窗口   ·   Python 玩法逻辑", "启动 Python 版"))):
+            box = tk.Frame(choices, bg="#FFFCF3", highlightbackground="#D3BE93",
+                           highlightthickness=1, padx=px(24), pady=px(19))
+            box.grid(row=0,column=i,padx=px(10))
+            def label(text,face,tint):
+                tk.Label(box,text=text,bg="#FFFCF3",fg=tint,font=face,anchor="w",
+                         padx=0,pady=0).pack(fill="x")
+            label(tag,("Consolas",-px(15),"bold"),color)
+            label(title,font(25,True),INK)
+            label(sub,font(15), "#664D36")
+            strip = tk.Frame(box,width=px(300),height=px(19),bg="#FFFCF3")
+            strip.pack()
+            btn = tk.Button(box,text=button,command=lambda key=edition: self.launch(key),
+                            font=font(17,True),bg=color,fg="white",activebackground=INK,
+                            activeforeground="white",cursor="hand2",relief="flat",borderwidth=0,pady=px(10))
+            btn.pack(fill="x")
+            self.buttons.append(btn)
+            btn.bind("<Return>",lambda event: event.widget.invoke())
+            if edition == "python":
+                btn.focus_set()
+        tk.Label(root, text="原作  Maker Jackie     /     Game Jam Edition     /     本地课堂演示",
+                 font=font(13), fg="#785835", bg=PAPER).pack(pady=(0,px(16)))
+        tk.Label(root,textvariable=self.note,bg="#ECE0C6",fg=INK,font=font(14),
+                 pady=px(12)).pack(fill="x")
+        root.update_idletasks()
+        x=(root.winfo_screenwidth()-root.winfo_reqwidth())//2
+        y=(root.winfo_screenheight()-root.winfo_reqheight())//2
+        root.geometry(f"+{max(x,0)}+{max(y,0)}")
+
+    def launch(self, edition):
+        if self.assets is None:
+            try:
+                self.assets = game.original_files()
+            except FileNotFoundError:
+                choice = messagebox.askyesnocancel(
+                    "首次运行 · 获取原作资源",
+                    "仅用于本地演示，请遵守原作 NOTICE.md。\n\n"
+                    "是  ·  从 GitHub 读取指定版本（约 28 MB）\n"
+                    "否  ·  选择本机已有的游戏 ZIP\n"
+                    "取消  ·  返回启动器", parent=self.root)
+                if choice is None:
+                    return
+                source = None
+                if not choice:
+                    source = filedialog.askopenfilename(
+                        parent=self.root, title="选择原版 test_local.zip 或仓库 ZIP",
+                        filetypes=[("ZIP", "*.zip")])
+                    if not source:
+                        return
+                self.prepare(edition, "game", source)
+                return
+            except Exception as exc:
+                messagebox.showerror("无法读取原作资源", str(exc), parent=self.root)
+                return
+        self.start_game(edition)
+
+    def prepare(self, edition, kind, source=None):
+        for button in self.buttons:
+            button.configure(state="disabled")
+        self.note.set("正在准备并校验资源，请稍候…")
+        job = self.worker.submit(resources.install, kind, source)
+
+        def done():
+            if not job.done():
+                self.root.after(150, done)
+                return
+            for button in self.buttons:
+                button.configure(state="normal")
+            try:
+                data = job.result()
+            except Exception as exc:
+                self.note.set("资源准备失败，请重试或选择原始 ZIP。")
+                messagebox.showerror("未能准备资源", str(exc), parent=self.root)
+                return
+            if kind == "game":
+                self.assets = data
+            self.start_game(edition)
+
+        self.root.after(150, done)
+
+    def start_game(self, edition):
+        try:
+            if edition not in self.hosts:
+                try:
+                    server = game.Host(edition, assets=self.assets)
+                except FileNotFoundError as exc:
+                    if edition == "python" and "runtime" in str(exc):
+                        if messagebox.askyesno("Python 运行环境", "从 GitHub Release 下载并校验 Pyodide 运行环境？", parent=self.root):
+                            self.prepare(edition, "runtime")
+                        return
+                    raise
+                except OSError as exc:
+                    if exc.errno not in (48, 98, 10048):
+                        raise
+                    server = game.Host(edition, port=0, assets=self.assets)
+                server.start()
+                self.hosts[edition] = server
+            server = self.hosts[edition]
+            if server.server_port == game.PORT[edition]:
+                self.note.set("已启动本地游戏。关闭此窗口会停止加载游戏资源。")
+            else:
+                self.note.set("默认端口已被使用。本次使用临时端口，存档会单独保存。")
+            game.open_window(server.url, desktop=edition == "python")
+        except Exception as exc:
+            messagebox.showerror("无法启动游戏", str(exc),parent=self.root)
+
+    def close(self):
+        self.worker.shutdown(wait=False, cancel_futures=True)
+        for host in self.hosts.values():
+            host.stop()
+        self.root.destroy()
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        game.main()
+        raise SystemExit
+    if os.name=="nt":
+        ctypes.windll.user32.SetProcessDPIAware()
+    root = tk.Tk()
+    root.withdraw()
+    app = Launcher(root)
+    root.deiconify()
+    root.mainloop()

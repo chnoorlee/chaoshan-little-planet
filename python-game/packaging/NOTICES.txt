@@ -1,0 +1,23 @@
+Chaoshan Little Planet | Python launcher
+
+The original game is by Maker Jackie. The installer contains the launcher,
+Python gameplay modules, JavaScript adapters and runtime dependencies.
+The original web build and its artwork, music and speech are not bundled.
+Use a compatible game package that you have permission to use.
+
+Project and source
+https://github.com/chnoorlee/chaoshan-little-planet
+Original credits and asset notices
+https://github.com/chnoorlee/chaoshan-little-planet/blob/main/NOTICE.md
+
+Runtime components
+CPython for Windows and Tcl/Tk are included by PyInstaller.
+See _internal\licenses\LICENSE.txt and _internal\licenses\license.terms.
+Pyodide 0.28.3 and its CPython runtime are provided in _internal\runtime.
+See Pyodide-LICENSE.txt and CPython-LICENSE.txt in that directory.
+Source for Pyodide is available at
+https://github.com/pyodide/pyodide/tree/0.28.3
+
+Built with PyInstaller and Inno Setup.
+https://pyinstaller.org/
+https://jrsoftware.org/isinfo.php

@@ -1,0 +1,870 @@
+{
+ "game": {
+  "NOTICE.md": [
+   1564,
+   "04dc10b1ddb5387299b2b8a18e162da05bc73ab42cd07f4643711d885eea4516",
+   1531,
+   "e277b7b42c513651bca95449d571b9330a23a9777abcec4a23547f767d7d075f"
+  ],
+  "asset_manifest.txt": [
+   4947,
+   "58291e412f0fa9cd47488ba716f7734bd1fc73be13300b94e1a79e5531f679e9",
+   4749,
+   "15bcbdb64efeaa08b99ff69c8f56bb303f60f0e171b29b17930df68457e8e507"
+  ],
+  "assets/index-3xzmW3G-.css": [
+   67441,
+   "475c7bdf74961075c237b0ace387959483552b3af4f81e8235e6b7fd26fb46e0",
+   67440,
+   "af7df410be8bb37b94ebed7cb56712cf9a240bab248ce058a9d88cf9a0c435a6"
+  ],
+  "assets/index-pgfQKboG.js": [
+   1575467,
+   "752a33b70eee577b47dc76974198849f3490536c17094ecd67af2105331222b8"
+  ],
+  "audio/bicycle-bell-cc0.mp3": [
+   16971,
+   "61d6dc626165a0520e4149f7af40489948486829569d821c1ed4abe1e57962dd"
+  ],
+  "audio/cs/birds-loop.mp3": [
+   108476,
+   "61c7587d6b6cced1b3d3b8d826570b6a5a4351de24bdc14f4abbf44c83a7911e"
+  ],
+  "audio/cs/breeze-loop.mp3": [
+   320617,
+   "44b7bddd1265d3bfac7461c6655de601dfb29a3558d5ba1de4eec4c8455cab18"
+  ],
+  "audio/cs/bulbul-loop.mp3": [
+   75644,
+   "eedbd4da70dd5dc9b16523143995bda0c100449d6018af24b6e990be096e09c5"
+  ],
+  "audio/cs/caoguo-a.mp3": [
+   42380,
+   "412a014d1013228987fe2b6a37d997fe5fa822460ac22c1c69fa65e3119de3d6"
+  ],
+  "audio/cs/caoguo-b.mp3": [
+   37484,
+   "d65a5dc1200ed7758a63ab1f0633151281439fb4d4dc53937afdb4ab7e364bc0"
+  ],
+  "audio/cs/chickens-loop.mp3": [
+   120572,
+   "4ef0e00e47d7022557891f128994a0893e512d4ff6e57ffcab25f89787c8d56c"
+  ],
+  "audio/cs/chop.mp3": [
+   80684,
+   "30e7cbc095e29d99c49d21292f8a0ca2ecb6554e470939c0a5f03f89d7f666f4"
+  ],
+  "audio/cs/clack.mp3": [
+   3788,
+   "7b7585fb9a9650eceaaf8960dcbffc69c8b2afc05b857c7c72b2ab34d2747058"
+  ],
+  "audio/cs/daluogu-loop.mp3": [
+   200780,
+   "7b821876b9b36523273090c4ac827f98bce8895ee2a1097232443dca09788398"
+  ],
+  "audio/cs/dingding.mp3": [
+   84716,
+   "befaa67902aa8a9f78220d1f5a01258fcfbe83d1929de72dcea69697d66f544e"
+  ],
+  "audio/cs/dog-a.mp3": [
+   10124,
+   "7ac570843001132a17ff0651decea5688ef3c35ba0c2a99a5cadc4699186aac3"
+  ],
+  "audio/cs/dog-b.mp3": [
+   6956,
+   "a3835b53b99d5024d9f4f10696552fbd9dea69951faabf872a1569c31877e664"
+  ],
+  "audio/cs/douhua-a.mp3": [
+   26583,
+   "c8613f69cd2a5479ebaa0fd3f93c27d13bd4d1e27c1cd7acd9a1aae00f78bf70"
+  ],
+  "audio/cs/douhua-b.mp3": [
+   27001,
+   "16d090b8ec82c06d11ee722556635dd8188c969542fc4624bf4db786138ce615"
+  ],
+  "audio/cs/douhua-c.mp3": [
+   27001,
+   "66064e2a6cd16888edced43eba40492a709ed3656583a3dac657b1709080500c"
+  ],
+  "audio/cs/douhua-d.mp3": [
+   108978,
+   "bab2e11e9077118ff2e295230e19e6e03f04b05ff1ff3d067ce3a976dca5f9ac"
+  ],
+  "audio/cs/drum-hit.mp3": [
+   5804,
+   "1f3283a2818dc601027fe41c1bc877458412662f798e544b87dbe091f5a0826b"
+  ],
+  "audio/cs/engine-loop.mp3": [
+   84500,
+   "dd69083052a811400179c9bb566fc69633b1dd21a33f2111894e6bd98fb1bd83"
+  ],
+  "audio/cs/firecracker-burst.mp3": [
+   28844,
+   "0f6e5fb33c0bb5e83536d6716a1725de0fb2bffda9a855108dd7b23203f3185c"
+  ],
+  "audio/cs/firecracker-close.mp3": [
+   70051,
+   "87ed5e05b77278ce40d75c7047d00e07e83285a9a7871ad363d9d01407eb3295"
+  ],
+  "audio/cs/firecracker-loop.mp3": [
+   96812,
+   "39063ad5aeca290f9abf9f4a491b988b9b682ef05710d0fc270ed025b871e9fa"
+  ],
+  "audio/cs/firecrackers-far.mp3": [
+   144548,
+   "200ec8957ed263ebb66abaa68f3151a0c330a819b3dd26709416ee448b6e763e"
+  ],
+  "audio/cs/firework.mp3": [
+   64844,
+   "af65d74c0d8c96de200f250b3b2da67ae66ac7c75a6c22a647ffe046e1567906"
+  ],
+  "audio/cs/frog.mp3": [
+   28844,
+   "48ba23944eacdcfb82ae341b5f94debc7f103d93c7dc75bd4f7ee7832fa4f0ad"
+  ],
+  "audio/cs/frogs-loop.mp3": [
+   144548,
+   "d56d47aa54bf0e43a9676eb0ce9f0f04a635a15dd157d45102a8d8da9c26c4b5"
+  ],
+  "audio/cs/giggle.mp3": [
+   12716,
+   "b389107f26b4e3379f9076e1bd0c6ca93862ca6ba271ab0e8ccef797b3156166"
+  ],
+  "audio/cs/goose-a.mp3": [
+   8972,
+   "b390474793a6696fb453bc44e4472aa7567668a3fd4fe918f919fc2546e5823b"
+  ],
+  "audio/cs/goose-b.mp3": [
+   12140,
+   "fb3855f75fc1d8cbf598fbcb2b7a48c9225ef32509556c933a8893bcb3aa63bb"
+  ],
+  "audio/cs/goose-c.mp3": [
+   6092,
+   "24bb372c8fd099393c9818323bd347e2baa048070334f644a6701f867dc411aa"
+  ],
+  "audio/cs/grandma-song.mp3": [
+   240812,
+   "c30c44df99a93ba36e1379aa4b43e5c62eefecb912d2e84269d223599321443c"
+  ],
+  "audio/cs/gull-a.mp3": [
+   19052,
+   "72ecef175738b9209e8b72b0edcfe3809213ffb89ccc6943d84cac917cf53126"
+  ],
+  "audio/cs/gull-b.mp3": [
+   3788,
+   "2b932934908f90974c1cfec904efc76db61cedc272fb76dd904673aab7131048"
+  ],
+  "audio/cs/harbor-loop.mp3": [
+   132668,
+   "e082d8392e530d673121ab5088809d2dc1f7442133c1304f61849a8431b95891"
+  ],
+  "audio/cs/hawker-loop.mp3": [
+   119564,
+   "336a72aa613789c9f9e146812891282ef518ce48da298a2d089db363e0919cf1"
+  ],
+  "audio/cs/junk-horn.mp3": [
+   101767,
+   "83ebbc5c8cfd02b7f17421a2156a487efcb15e3fe4c63aba1ff99a630b8bfdae"
+  ],
+  "audio/cs/kids-laugh.mp3": [
+   54476,
+   "c400895573d7812c2a6f9e1a2cc6319d382d8e714f3d1304097d889a42957ff5"
+  ],
+  "audio/cs/liondance-loop.mp3": [
+   320617,
+   "9a1f393593ea4f93d435c435543b44a59331a39122a2c9b4f4e5458056e672e7"
+  ],
+  "audio/cs/mahjong-loop.mp3": [
+   320617,
+   "b48613fa80b76bc4408790c2cca6432f0eb1e5e79c2ee1bedacd2de5d8ee6c1b"
+  ],
+  "audio/cs/maiya.mp3": [
+   92780,
+   "4452cb47cb807c4524be64ce65f875032ea72a3aa4c81ef850a30743213ff857"
+  ],
+  "audio/cs/market-loop.mp3": [
+   156644,
+   "34436e8ba5c97f6c769ae3b7b44c80e2314372c17c77c9912a806f61ec29bdef"
+  ],
+  "audio/cs/muyu-knocks.mp3": [
+   75428,
+   "33ec58822fb38e7ef5d7947963d52835e378b5932e409b8d9828487278804c5a"
+  ],
+  "audio/cs/opera-loop.mp3": [
+   320876,
+   "880979897ba07045b6999aa89c2984d80a8ec587ead8fb0b00601b93cef0111c"
+  ],
+  "audio/cs/pound.mp3": [
+   72620,
+   "1ae314c3629f583ac8000bb38130df24ec972fad54ab78c26488a1fae0fd7127"
+  ],
+  "audio/cs/rooster.mp3": [
+   17900,
+   "375164e20b632dc57ceb5ca31ad608e635b38c587ad6d48d824244098dbecff0"
+  ],
+  "audio/cs/scooter.mp3": [
+   98263,
+   "5d48a6bfb81ae6fcc287dc7b97f678ba0dae78ec545f8a163244348185e355ab"
+  ],
+  "audio/cs/splash-1.mp3": [
+   5686,
+   "08584490ce96db583c9369f6fbac7f72e7eb9cc042436156294479f90d7c982c"
+  ],
+  "audio/cs/splash-2.mp3": [
+   5373,
+   "1819c162f9c21efc988a7ac92432330c31a94d45f76ed0517493157666647385"
+  ],
+  "audio/cs/splash-3.mp3": [
+   5059,
+   "db9afcfea9848e8459dcd5066a59ac26a3940e6f7cfea6597c7ad3815741d7aa"
+  ],
+  "audio/cs/step-1.mp3": [
+   2968,
+   "5a37b5e3e02b54f5c8e2be5b9223011cb03c8b7bb7b101692619d3b9c8134644"
+  ],
+  "audio/cs/step-2.mp3": [
+   2968,
+   "2c25dab75f67001b4e350e84ddb788e0a7f0b6354ac6ee2bb0d251853ef77521"
+  ],
+  "audio/cs/step-3.mp3": [
+   2968,
+   "ec207ff5de831fcad24dfc7a40c07739f2024a948eb4018e38373f4f828b1e6d"
+  ],
+  "audio/cs/step-4.mp3": [
+   2968,
+   "64d327258526873804d07d57c581d3de255b0318cd00e67334b4d1bebcbce530"
+  ],
+  "audio/cs/step-5.mp3": [
+   2968,
+   "a99afd21eac7a5695139c4cfb646941352768b5b3ddec2853fa29730496f563a"
+  ],
+  "audio/cs/step-6.mp3": [
+   2968,
+   "86b51711e9aecb43cef008394edea39af584d742b426ea5b7bebd1a5a33b08bf"
+  ],
+  "audio/cs/step-7.mp3": [
+   2968,
+   "0c25d48fe214027bf6f61100cf03b5037e96ef5a52e39486039a521f5fc5ba5a"
+  ],
+  "audio/cs/step-8.mp3": [
+   2968,
+   "e46000355125ea5c76ba867db698d8b435f114d735632849477be96b785e598c"
+  ],
+  "audio/cs/street-loop.mp3": [
+   132668,
+   "d6a006bd155a18748814088d83d757d264fabfbbcf372c09b1a257227a75194a"
+  ],
+  "audio/cs/tea-a.mp3": [
+   80684,
+   "2ec8e4ceeae4a9d3ea490a06e56b33d762e93dd17cf9206a2b587f8df49f36c2"
+  ],
+  "audio/cs/tea-b.mp3": [
+   80684,
+   "a3b225434ab63a518fd533acdc171aa785f438867b7276e32fef36d06301a5e2"
+  ],
+  "audio/cs/temple-bell.mp3": [
+   104012,
+   "555d183787d2f308552b42d6a881383251fa98113d64c146e64d762f47331dfe"
+  ],
+  "audio/cs/ui-tap.mp3": [
+   2865,
+   "74d64aae284731bc76f211102a587b6c1a9384b969fb417260345b6a4479afd0"
+  ],
+  "audio/cs/waves-loop.mp3": [
+   144548,
+   "28822d71338eb52d36115e324c4984afd15e373c9e50aa2322849386f390ebc5"
+  ],
+  "audio/cs/wok.mp3": [
+   56780,
+   "4a0e53a795afbd0330724c717340a74ab409f1ad26c053b3ea658bd721c94469"
+  ],
+  "audio/cs/xianshi-loop.mp3": [
+   224684,
+   "1dd6816ffae6426b9a3ae353dfc5c679550eb475be99700200fcaad2336a066a"
+  ],
+  "audio/cs/yingge-chant.mp3": [
+   150981,
+   "ddcd18fb123d914384dab52059b7f461df2bc0cd23372d51860c3cc7fbf11309"
+  ],
+  "audio/cs/yingge-loop.mp3": [
+   175436,
+   "18fb5c28f7a86d7d910bd834e1168276b8b02140c7e4d0540257a8ac359119c1"
+  ],
+  "audio/cs/zheng-loop.mp3": [
+   320876,
+   "e79c2167c8336dbda7f312a505afb7c3a958f54529ec16c5e151841b32a59a9b"
+  ],
+  "audio/guzheng-roaming.mp3": [
+   1672652,
+   "59d519e8860cd7b9ae33c4f3f63feae366373e21e2bec2c99951d1a73a039159"
+  ],
+  "audio/words/beefball.mp3": [
+   7532,
+   "a4c33257b4bd90801e419290983a434f15fc9652edfb54363f888d00f5752226"
+  ],
+  "audio/words/chaoshanhua.mp3": [
+   7984,
+   "5f9b5502809c89b3c8c28cd1a2d55d15004e0072ff6498b3f04527808d10b0e2"
+  ],
+  "audio/words/dengrai.mp3": [
+   7820,
+   "cca5398f95ada15e0b83ae38625ea62d5e9217edbf8fb3baf8c989615c6ec60e"
+  ],
+  "audio/words/duoxie.mp3": [
+   9134,
+   "1c01e390976d64ec9c91e916745eafef1a38b5166e5052b3cc727ddc87f1c965"
+  ],
+  "audio/words/gongfucha.mp3": [
+   9260,
+   "3c91d5d15b1941c0d0a06d6ba4a72164d6503367fda3a841b6ca6c7bc2b02bb3"
+  ],
+  "audio/words/goose.mp3": [
+   7532,
+   "c6be69a8129c6346daba1dc7a6796789c9feb8734485437267558c7fc6473f9b"
+  ],
+  "audio/words/guotiao.mp3": [
+   12140,
+   "ce215a083e139a77645b7354e332ff3c7f1462f9100d531e95b63ff9df0cec1d"
+  ],
+  "audio/words/hongtaoguo.mp3": [
+   9548,
+   "5ec4612b2d0d3a4530041012733b540daf95bdd18782b46064b86a6d0a3c5b71"
+  ],
+  "audio/words/nougian.mp3": [
+   8396,
+   "009d30a71ce02a48202678919acb28aacde602c77503dd34ada7152a10f602ec"
+  ],
+  "audio/words/oyster.mp3": [
+   7244,
+   "274ab82a125eb4a1c1856d3b834fd157229fbbce3d740b0cd43306da5cf23733"
+  ],
+  "audio/words/shuquguo.mp3": [
+   8108,
+   "091d5780346f618207b9d841b7390e9e3fed34c657f96785658222c9a12a99f7"
+  ],
+  "audio/words/tianguo.mp3": [
+   7532,
+   "d63e670a5fb11f06d5dc0b3464cde16e75a4473aba86bfc63b339c61f21253cc"
+  ],
+  "audio/words/ziahbhue.mp3": [
+   11015,
+   "7b5c30aa6e817485a72729b55b9d7952c08142ce0e5244490c8db78144a79768"
+  ],
+  "cards/beefball.webp": [
+   16662,
+   "7656df2e106a9fab596caa28a3528e4a831f5a2bd5061901cd65d68ecc0863de"
+  ],
+  "cards/caifuweng.webp": [
+   28818,
+   "3bd06ef3c6fc213a729d6aaeea35b157dcbc53a2a1dc47c00758d480ca23c967"
+  ],
+  "cards/caoguo.webp": [
+   18110,
+   "f720badf63b0fc5b94cbd843d201770b0f2fa86e9677e9a2692f10239c524e16"
+  ],
+  "cards/chaoxiu.webp": [
+   31516,
+   "bcb9e5d138ab65bdbf3bb35625e1f8ac3d70908080f044a780d987c6ca0e405a"
+  ],
+  "cards/douhua.webp": [
+   17182,
+   "38ba09d6355f17bbff37582bbbccc60eefb2c7eac3338612dddcd073de62e9d9"
+  ],
+  "cards/duchuanpiao.webp": [
+   20280,
+   "be0700e32f173044a493a491db595c29612d9a8309fdd774f8b8fb555e3e570c"
+  ],
+  "cards/fishball.webp": [
+   12560,
+   "1f647f622bd038fac6972e8eb3a409d610d79ad741bd288a077a2c15bb66c285"
+  ],
+  "cards/ganlanhe.webp": [
+   29442,
+   "bc1167f4f1e0f5177cdc227082cc8b54c30849547c0468a17ff3c6394acc740c"
+  ],
+  "cards/gongfucha.webp": [
+   21598,
+   "91ecf3486ea6c040074b397fe214142ad3edb1133b4c482013f8dd451989e1c8"
+  ],
+  "cards/goose.webp": [
+   22296,
+   "fb1a70dfd46aae7d77e406fa75f02daa4f91d63ac8bfd2a605980cb17752f312"
+  ],
+  "cards/guotiao.webp": [
+   22198,
+   "197ab4388e04c97c6ad0a5d9a68916740cf9d0af966fe06969ccf8de9cd09f19"
+  ],
+  "cards/guoyin.webp": [
+   28130,
+   "9ef9d33f54f679db32eba0c0d9b7a1bd05e1d58fca1d8a1694d019dc9bf4f97d"
+  ],
+  "cards/hongtaoguo.webp": [
+   15432,
+   "e002e8301a41bb9230ddfe31db33ca1d8cc1104f9dbab516623f51960d72c505"
+  ],
+  "cards/hongtouchuan.webp": [
+   27630,
+   "8ec0648ca8d924ffb35db5be597fb4318b83c303d1488fca11d226d3413ca8ed"
+  ],
+  "cards/laoxianghuang.webp": [
+   22338,
+   "0f753aeb8e482010d072e4a4061273d3e88b5ab47b90c5d841d5c5f15ef905c8"
+  ],
+  "cards/muji.webp": [
+   17010,
+   "14292316c164af00201c7dc82ad5627bf4d6b421eba1b5b60d536161a994c36c"
+  ],
+  "cards/olive.webp": [
+   16172,
+   "91e58be0acc7adef730850f3089d5f44c5fea6854c280f7b891a6899dfcf6ef7"
+  ],
+  "cards/oyster.webp": [
+   26486,
+   "9ac28019e78b223790553d3237f40901040f86b54e42cc523b8c3a1ba6e96e9b"
+  ],
+  "cards/qianci.webp": [
+   31348,
+   "d7f171138084166718ecdde818a8cce295428bcb7222c997886fc5ea2bd47fb4"
+  ],
+  "cards/qiaopi.webp": [
+   25680,
+   "b8b88e91e05d7b151269631c5e02452710e8ce85683c9e6bee6e53c7261ea6bc"
+  ],
+  "cards/shaguozhou.webp": [
+   19366,
+   "cc094ac79b6a1d9e20424af88fb9985f62cf55843050cb6d85a9df4047ef7195"
+  ],
+  "cards/shuquguo.webp": [
+   17992,
+   "0282aba0a7866968aaccd415514d33f6d8161a44996dc758c0ec0146caea8c2f"
+  ],
+  "cards/sidianjin.webp": [
+   23018,
+   "0f261a9ec89db57f08787ea015b63318dacc3d57b55faadbfc15d393c6887353"
+  ],
+  "cards/springroll.webp": [
+   17684,
+   "d2aa85770818f0757dc36c7b8699cd2fe4aadacc377411ab1d62eb632756cf73"
+  ],
+  "cards/tangcong.webp": [
+   20076,
+   "675dcfd3b51addae77be9e0527899d091cd957eeae1829a69aee5807ee63d083"
+  ],
+  "cards/tea.webp": [
+   15946,
+   "7162051d02f91ecb4aafb4932e5bf26fd7a1391b0b6f1d30d3b4bd7e89bb1759"
+  ],
+  "cards/tengyi.webp": [
+   33184,
+   "e875624eddaeb9fdf3d61566a54ab0886a4698ff472659feae2d3bbe35c7bbe6"
+  ],
+  "cards/tianguo.webp": [
+   21560,
+   "12add887b26c6d11acd4d5009317a9dd83bedc9e13a8e660752a696b0b75cb7b"
+  ],
+  "cards/xiashanhu.webp": [
+   25366,
+   "a257fe235dcd0f71f6ac8c63d0dff1aefc6af79491f552137229babc18545281"
+  ],
+  "cards/xiju.webp": [
+   21212,
+   "997e0c5e780d4effdb6df921098f8d6dde87f44c7534f11511c333ec38f71ee1"
+  ],
+  "cards/yinggechui.webp": [
+   24334,
+   "81f5b07ca9bcf9391632f7ec6de06a586fb3821ab5ac4497cae188d55f1b3113"
+  ],
+  "cards/yufanlan.webp": [
+   33792,
+   "784e96883ac3273bfd079369dab2772c41bd35241579cd20e3832cd71693cb5e"
+  ],
+  "favicon.svg": [
+   553,
+   "cba656875ebafc111653fba9fd69768c4a40d906b9b9df3f81041c761d07a264",
+   552,
+   "a3ac9f1ad4a43f1ccd6430b0cc9731bae020573e01c6a675a700b5f95486ad26"
+  ],
+  "gamejam/theme.css": [
+   10248,
+   "eed578c074779b2c10bf0cfcb2f1ba7a9b2180bd7f8f6973ffe30c1d4905ef11",
+   9856,
+   "88ee4b6e0f70053ea09b5f993a814ca753f41de4a3aec9d2418e635776cb74f6"
+  ],
+  "gamejam/theme.js": [
+   15919,
+   "4e8de16277603a3943e9d5e4c50b6caa35142703e6913727be867c9549247322",
+   15538,
+   "22fcdf9ce73346962acb7e1cc411dc32e0dcf9ab344b78edd33949c114466395"
+  ],
+  "ground/face-0.webp": [
+   77898,
+   "94079c68586109a1b37b1d26592d4bbea07fe8d5f8a589976751dca1f27fdd96"
+  ],
+  "ground/face-1.webp": [
+   53872,
+   "e66e9a35d23044066b00dbb774de8343cd7ebd9521e68caea1423da1c028ec3b"
+  ],
+  "ground/face-2.webp": [
+   112938,
+   "18161e545d550d017cc21e7aa25d6ab59e89ca49363f8bdd43755f4ce5778290"
+  ],
+  "ground/face-3.webp": [
+   52964,
+   "2df1114ea73f321b5b244dd1497fd9f6426fb457e4ab6612911fd249059c862e"
+  ],
+  "ground/face-4.webp": [
+   85780,
+   "fb12c92d2937c5037962731a775027598ff1240f9bd59f5ab0fd8cc07505b9cb"
+  ],
+  "ground/face-5.webp": [
+   81090,
+   "71653fc8268ca6aadc7d001743b3556616031788ec21ebf3f61acf2e6734a717"
+  ],
+  "index.html": [
+   6182,
+   "c3a7f001e5d213b1d6adc4198d33936338848e8f9b7264105233e613a2b62245",
+   6117,
+   "cee31c9990316dee7ac496c81146b6506756982295bca3d8021d255403a37c00"
+  ],
+  "models/dog.glb": [
+   441892,
+   "fc82ad2451407713b9377f1daf62820d310e26913d0232fcf1b374dfd3cf2541"
+  ],
+  "models/hero-actor-lo.bin.gz": [
+   32672,
+   "f767b2e6e8ee6c6e2bfb28cf22eb7e026467415ef279c3f94f521227a8684c23"
+  ],
+  "models/hero-actor.bin.gz": [
+   101968,
+   "393d4d53ea2967f37c2e6dfe165470102b4b6d5a0d1519fee788190282d67d35"
+  ],
+  "models/hero-ahai-lo.bin.gz": [
+   38032,
+   "6a35e6ef09c217aaa37af19bfb008b67677deb2cfc90029386fafc799ab7548e"
+  ],
+  "models/hero-ahai.bin.gz": [
+   128016,
+   "173615df8d39236d67a37980768931223867e0a474295b041e1897fa049db7d1"
+  ],
+  "models/hero-ahao-lo.bin.gz": [
+   33256,
+   "a2fe44daed68b95de69471204077a0841c05a114ea435c35373b069237d7eacd"
+  ],
+  "models/hero-ahao.bin.gz": [
+   117972,
+   "5409784b09d605f6ecccf810cda5944318d449a8df3b255785c06468245f52b9"
+  ],
+  "models/hero-ahong-lo.bin.gz": [
+   31948,
+   "bf2f918e8df17e933a34d078d58e367bab3621d4891b7bafe76438dda9ea11b9"
+  ],
+  "models/hero-ahong.bin.gz": [
+   111852,
+   "f3eb0151a518a1a644febed440e0b7d94434513e6b72d21c6d5a850dfe1fbec6"
+  ],
+  "models/hero-ajuan-lo.bin.gz": [
+   33872,
+   "19dd45a1e9ed58676dce18c7b0689c1097b65194c249d52f69bf537f0de2914d"
+  ],
+  "models/hero-ajuan.bin.gz": [
+   112192,
+   "944cac3c12687b12f3dce6ce88b3e8a430029d9e1daf5b68c8061b9934688d5e"
+  ],
+  "models/hero-arui-lo.bin.gz": [
+   30792,
+   "dc77ae34043565a396f72dbf1e87330a9e624ac69cfc9131a9974c5ccc455a0c"
+  ],
+  "models/hero-arui.bin.gz": [
+   110208,
+   "bfb5ce4cf065933836d985fe178ba8a5afe21baebb8e99076652775be5e84208"
+  ],
+  "models/hero-ayan-lo.bin.gz": [
+   33808,
+   "b5457ef688bd86dae5ab3b948cc75809c3eb1616ddd7e67a87abd9db57d759f3"
+  ],
+  "models/hero-ayan.bin.gz": [
+   119452,
+   "1992ab9a8a98ad5561aff32baa3a3326fb3880a6e0e3f2cc3cb36995e2350d0c"
+  ],
+  "models/hero-beefman-lo.bin.gz": [
+   34416,
+   "eccc5543a0951f30fde02e12a897fd6bff7668c22b7c76cc26a4010cadceb924"
+  ],
+  "models/hero-beefman.bin.gz": [
+   112172,
+   "4ec53e5b75b8914eb3440d8b59a6047598725effcd61d7fda23966420fed489b"
+  ],
+  "models/hero-caoguo-lo.bin.gz": [
+   33328,
+   "a2e6daf6ec1b8b4f960e8a6ccb87cf611d7fedcad84b9675fafb0904526e9856"
+  ],
+  "models/hero-caoguo.bin.gz": [
+   105056,
+   "10c84247ef90cf6c74355619c0b3697298fbb235a751016ccacf5564f5bc3d08"
+  ],
+  "models/hero-captain-lo.bin.gz": [
+   40412,
+   "393ad7d4d6605d3ef516dcfbfe6f3edd9c55ac45e3c2bfcb932c3e94552c4b95"
+  ],
+  "models/hero-captain.bin.gz": [
+   116624,
+   "c094f31eae295b7543e5edb4725d06ec50b104d9e58f3626b2e38bdfec2c6135"
+  ],
+  "models/hero-douhua-lo.bin.gz": [
+   31792,
+   "243b3545a12a0a62307b49bc50c0dff31c813f5fdcdf0242f1b48b895f1945b9"
+  ],
+  "models/hero-douhua.bin.gz": [
+   91272,
+   "e2a4340823595346221783c17f2b0b0c4a8e29d81ca15d583378a1b1cfd00f05"
+  ],
+  "models/hero-fanke-lo.bin.gz": [
+   32860,
+   "9bde8e13230dd85a237e3bc09f2e4040a7051d8ed5674af65fd343bcf761d95f"
+  ],
+  "models/hero-fanke.bin.gz": [
+   93536,
+   "b8079c3efef19ae20eef317bae9653d6907bb50161a97f645e30a4c5e7fc9f48"
+  ],
+  "models/hero-gooseaunt-lo.bin.gz": [
+   35156,
+   "8cfb5029fd7267347455bc116cc3dd009c528ee7f32423078f3bf8fc3ae7e3de"
+  ],
+  "models/hero-gooseaunt.bin.gz": [
+   101468,
+   "446d2231627852102e165f9cfa7848c2b3fbd082ed13bbb1801822488a1bcd13"
+  ],
+  "models/hero-grandpa-lo.bin.gz": [
+   32020,
+   "9fa5f1f08bec910f63f8fae8abdcdee05b67ef8fb5b5407195a9ac2fc3d6d080"
+  ],
+  "models/hero-grandpa.bin.gz": [
+   103672,
+   "41b2fadd4fa9cb53b0fe5a8d36d5a8a66029d1f2eb0fdeeb0be919012279f2fa"
+  ],
+  "models/hero-granny-lo.bin.gz": [
+   32720,
+   "d3e25969622d5e97eebd9a534020ff63f675fc56e0ca009d9278e33e58c15ac6"
+  ],
+  "models/hero-granny.bin.gz": [
+   105968,
+   "8d54f32ad4e2db32cf9b4ff8d32477b8a731cdc17f716a3d40b06982692a6bb2"
+  ],
+  "models/hero-guoaunt-lo.bin.gz": [
+   36008,
+   "8de96ed1f75973204a14b1433e305d7fd836b9267abe22e70f96ea9d89816a4e"
+  ],
+  "models/hero-guoaunt.bin.gz": [
+   102392,
+   "c584395c75c9c408005c139fbe5a2c2f0fe7c6558f96a47ffbee4c03b3d92696"
+  ],
+  "models/hero-marketbutcher-lo.bin.gz": [
+   37872,
+   "4740d2faf5f4b67e6575bf46d04c3418c44269abe861d8b65803c92bc23c4268"
+  ],
+  "models/hero-marketbutcher.bin.gz": [
+   113888,
+   "35fca8a3cee6fba2c2ef6ed109fce5420022316e16f82376cab94e2c18af1d95"
+  ],
+  "models/hero-marketfish-lo.bin.gz": [
+   40692,
+   "705f3ec3ab01a2ee6d115d568224afcfd320cfa82f03d1aaa71069401d37d8e3"
+  ],
+  "models/hero-marketfish.bin.gz": [
+   117052,
+   "e02b98a32c10c49127d4b164029746862847617f29b0b88be6cc6c07af2ec64c"
+  ],
+  "models/hero-marketgranny-lo.bin.gz": [
+   36352,
+   "f1a6c1028c5b8c439b3134f44b6a187090a854d4cb6d2a4dba717f789b80cb04"
+  ],
+  "models/hero-marketgranny.bin.gz": [
+   94392,
+   "bf90b89fd3618a9c761e80d18446bb9120128dcb78d94a4a0dbb36ed117de2b9"
+  ],
+  "models/hero-marketmom-lo.bin.gz": [
+   34396,
+   "5f182b816e3c3f462ff6afaf79a01e2a481c927386be2fb3e0ce909579f1202c"
+  ],
+  "models/hero-marketmom.bin.gz": [
+   92012,
+   "07fe239c7fc23a03946e1667c34e1e19c7e805f0c11b6a5a4918ee93ff6b2a45"
+  ],
+  "models/hero-marketveg-lo.bin.gz": [
+   39192,
+   "3b5a58d3d4a7bea3dcdd3abbbc640730832f2c935ae792bd522107fcc9a3ed7d"
+  ],
+  "models/hero-marketveg.bin.gz": [
+   109240,
+   "457c40dd44277e550b7adb3364134f696adfefffbe292cbd56978b6ce8ec2fe0"
+  ],
+  "models/hero-mom-lo.bin.gz": [
+   34700,
+   "68e6baf5c5ac8cc242494890f40591c8fa6133bc803d23a5f91d307ea8b16b68"
+  ],
+  "models/hero-mom.bin.gz": [
+   112512,
+   "e044d61fe693c2d2ddcf1695185662847b14a42f5974d88e8cc78739e60ed12b"
+  ],
+  "models/hero-nana-lo.bin.gz": [
+   33364,
+   "79584eab83e3cda77ad4cedf0fe27fbf189ac067081419c8274cd2aa5d1940d7"
+  ],
+  "models/hero-nana.bin.gz": [
+   96624,
+   "c1b59733dc2cb0af1f3ca20cc2b207e5eea341ba919c4ada956627e0cc0d8fa8"
+  ],
+  "models/hero-noodleman-lo.bin.gz": [
+   35664,
+   "506cfabf5652eb72c30f293e45b4dd70b4f79084b23e548e6b06c627c0fe01da"
+  ],
+  "models/hero-noodleman.bin.gz": [
+   105348,
+   "38630bd2b0e311302255319f45a402104fe206d51cffa210be85b1b29cdf2799"
+  ],
+  "models/hero-oliveaunt-lo.bin.gz": [
+   32296,
+   "8409d682c949f0c7de09ec3828e48225c91f26fed55f67fda2d34b114f1aaec3"
+  ],
+  "models/hero-oliveaunt.bin.gz": [
+   93172,
+   "f068cd83640ac78d236b4cf2bdac806e5a24965c77e586f82b9723072cb6a7d7"
+  ],
+  "models/hero-oyster-lo.bin.gz": [
+   35300,
+   "eff75fe46862e2c98f83c1f497d3d4622bceade67657ca1696f57eb890cd4a43"
+  ],
+  "models/hero-oyster.bin.gz": [
+   100712,
+   "10d153aaae05be791e283f1efa65789cc0ed4af90d30851930dbd44ce95c36c8"
+  ],
+  "models/hero-pijiao-lo.bin.gz": [
+   32108,
+   "7cb97fb7091730a53adf75341ea9a970a88841a16b74b56906dc3e3fc5a69e09"
+  ],
+  "models/hero-pijiao.bin.gz": [
+   95700,
+   "72952eefd14d915925c4f67d033d44e5c7c819b38079db33322ac81769d060b5"
+  ],
+  "models/hero-player-lo.bin.gz": [
+   32364,
+   "71ccf6d815b7e41d7662ddec6ab8cb0628a8c5e608afdb4892a69bde2f868a9d"
+  ],
+  "models/hero-player.bin.gz": [
+   112076,
+   "5bd109fa495d5e5ca195e05a7e2379aa2c64d4219b543f894b2eac31a38078cb"
+  ],
+  "models/hero-tangcong-lo.bin.gz": [
+   35436,
+   "37c8331258871aeec8ce9ced79c10fd88fab4c538be1ab71eb93d934177fa01f"
+  ],
+  "models/hero-tangcong.bin.gz": [
+   101488,
+   "c4f99a2c75f4544102c9705db1a1d4e2db7e945b620bfca20e3110328f98c373"
+  ],
+  "models/hero-teafarmer-lo.bin.gz": [
+   33508,
+   "93411b77522f9939acbca6fc16f1e39a3f2d7f2de771b1ff3c3dc94c1b7e4b53"
+  ],
+  "models/hero-teafarmer.bin.gz": [
+   95588,
+   "e10decdfb63b42d4f33c184a3a1d18e004c72f0bcd0c49caedf62d777a1da3fc"
+  ],
+  "models/hero-uncleA-lo.bin.gz": [
+   33092,
+   "b907eaaee590727ccd28eb338fe1d066866ebb040f787fca34d0b80c29a3da61"
+  ],
+  "models/hero-uncleA.bin.gz": [
+   106984,
+   "8f846b77abc0abe9ddd8aaac43118e81cb3acf208f7f11f4f7e418bc1691057e"
+  ],
+  "models/hero-uncleB-lo.bin.gz": [
+   31748,
+   "0f059a6d79fc2b2de05f0765f3ca9c052d8049ab47b56fc7fb12ecd30cca8629"
+  ],
+  "models/hero-uncleB.bin.gz": [
+   102944,
+   "3ce6a737f1c7787f94121dacb0a395e95e328125796a64766bda363f5b2710c4"
+  ],
+  "models/hy/censer.glb": [
+   36848,
+   "fb6a46b1927a98fbdef9028168c6759011a1998d3004e77c0d40318123040ac6"
+  ],
+  "models/hy/drum.glb": [
+   36748,
+   "977307c6421639def8af434cc8ff1d6a56dc17438263df874fb3b66f0396c122"
+  ],
+  "models/hy/fishboat.glb": [
+   44772,
+   "bbefacf1efed506d8879e2b097eff1f5acf425e47ed4734fa5da799dc824cd23"
+  ],
+  "models/hy/goose.glb": [
+   48852,
+   "685169884402c54ff6668e3dca93426ac9be4cd2fc230c518f234d51c74f7a6d"
+  ],
+  "models/hy/redboat.glb": [
+   60000,
+   "8298d1a1527cbbd2f3d76dfece032a3847ba7706fc8f7ecfdc38663fb011bcd7"
+  ],
+  "models/hy/sedan.glb": [
+   52832,
+   "f5d1bdd90f6abf3b421800ec60821c2bf33baf37f222da35d414c71239e3e74d"
+  ],
+  "models/hy/stonelion.glb": [
+   48836,
+   "f81cc22828e6d2a1ca45f0a141b661ec631a5adfa20ace1cfef7889f22f5b79a"
+  ],
+  "models/hy/tricycle.glb": [
+   40416,
+   "624560cdbeae9e256d873297fb51326b0d1b4a21c648fdbf57e879c42dab4886"
+  ],
+  "models/people.bin.gz": [
+   560221,
+   "ca6effee9eaed1d06e3f8c4cf3412c981335cf6cee271bdf4883e5378bcf1254"
+  ],
+  "sw.js": [
+   626,
+   "77807a651e3324dd66d04a6a1c6d5da26adf3e8e464ebce9f7de69d9a4a964af",
+   616,
+   "2839593345bd111a72ea056541f14af624fafb32f81688ef584ff968b79c1356"
+  ],
+  "textures/world-atlas.webp": [
+   621626,
+   "d04b464fefbe09d4c015e637087b29a9770c42eca6341c34d3ae5defa03cb025"
+  ]
+ },
+ "runtime": {
+  "CPython-LICENSE.txt": [
+   13809,
+   "78b12c3a81360b357002334f0e70ea0e92eebf7a9b358805c03c48484945f3bb"
+  ],
+  "Pyodide-LICENSE.txt": [
+   16725,
+   "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+  ],
+  "package.json": [
+   3302,
+   "7e0d33e986f04657f82f5f6d3b80fbc77593a2e53bf886637e4ecf0975219c43"
+  ],
+  "pyodide-lock.json": [
+   109732,
+   "f6e6f42f451f42affbbcddb00e8c9a3278dcbf399f57aab9f3f568839a7ff4a6"
+  ],
+  "pyodide.asm.js": [
+   1073033,
+   "b22e5831eade9ff10e6fe2c811c68688cd91f10154377b4f80debcf5bafa1e56"
+  ],
+  "pyodide.asm.wasm": [
+   8645967,
+   "5effb6a1a6cc4a1a85bec4622701aa797c031e1de923cbbaf2ad47abdc4ab325"
+  ],
+  "pyodide.mjs": [
+   16347,
+   "635a6da3218fe4e5668da595acfe8b5ce77453d597d602f19a423dd250653441"
+  ],
+  "python_stdlib.zip": [
+   2416866,
+   "71fee17f88a6260ec8c9c7c063533ee59c021fdc88a1ce76247378d3c4a35f4c"
+  ]
+ }
+}

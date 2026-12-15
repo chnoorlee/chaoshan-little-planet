@@ -1,4 +1,8 @@
 # 本地运行产物
+test_local.zip
+/_build/
+/dist/
+result.json
 server.log
 smoke.png
 __pycache__/

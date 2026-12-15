@@ -1,0 +1,5 @@
+runtime/** -text
+*.py text eol=lf
+*.pyw text eol=lf
+*.js text eol=lf
+packaging/*.iss -text

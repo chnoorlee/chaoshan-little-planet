@@ -1,5 +1,13 @@
 # 潮汕小星球 · CHAOSHAN LITTLE PLANET
 
+## Python 玩法移植版
+
+双击 `PLAY.cmd` 在原版与 Python 版之间切换，或从 [GitHub Releases](https://github.com/chnoorlee/chaoshan-little-planet/releases) 获取 Windows x64 安装包。安装包内置运行环境，原作资源首次使用时按提示单独载入。详见 [启动和实现说明](python-game/README.md)。
+
+玩家移动、跟队、剧情判断、小游戏与存档由 Python 处理，三维渲染和部分演出沿用原版。可运行 `python python-game/replay.py` 离线对照跟队目标，详见 [重放实验](python-game/REPLAY.md)。
+
+## 原版与 Game Jam 工作区
+
 《潮汕小星球｜正月回老家，把英歌队喊齐》的可运行副本与 **2026 Wenzhou-Kean Game Lab Game Jam** 参赛工作区。
 
 - 原作：**Maker Jackie**（B 站 UP 主，mid `39823137`）
