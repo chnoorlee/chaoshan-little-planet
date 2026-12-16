@@ -7,8 +7,8 @@
 </p>
 
 <p align="center">
-  <a href="https://chaoshan-play.vercel.app/"><img src="docs/media/play-title.jpg" width="68%" alt="点击试玩。潮汕小星球标题画面，左侧是出门去，右侧是环绕小星球的街巷。"></a><a href="https://chaoshan-play.vercel.app/?v=3ace1e8"><img src="docs/figures/play-qr.png" width="31%" alt="手机扫码或点击进入 Python 试玩版"></a><br>
-  点图或扫码试玩 Python 版，手机建议横屏。
+  <a href="https://chaoshan-play.vercel.app/"><img src="docs/media/play-title.jpg" width="68%" alt="点击试玩。潮汕小星球标题画面，左侧是出门去，右侧是环绕小星球的街巷。"></a><a href="https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1"><img src="docs/figures/play-qr.png" width="31%" alt="扫码或点击进入潮汕小星球微信兼容版"></a><br>
+  点击左图试玩，或用微信扫码进入兼容版。手机建议横屏游玩。
 </p>
 
 <p align="center">
