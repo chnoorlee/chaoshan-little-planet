@@ -1,5 +1,11 @@
 # 潮汕小星球 · CHAOSHAN LITTLE PLANET
 
+<p align="center">
+  <a href="https://chaoshan-play.vercel.app/"><img src="docs/figures/play-qr.png" width="246" height="246" alt="扫码试玩潮汕小星球，或点击二维码直接进入游戏"></a><br>
+  <strong>手机扫码试玩</strong> · <a href="https://chaoshan-play.vercel.app/">点击进入游戏</a><br>
+  无需安装，手机横屏视野更宽。
+</p>
+
 ## Python 玩法移植版
 
 双击 `PLAY.cmd` 在原版与 Python 版之间切换，或从 [GitHub Releases](https://github.com/chnoorlee/chaoshan-little-planet/releases) 获取 Windows x64 安装包。安装包内置运行环境，原作资源首次使用时按提示单独载入。详见 [启动和实现说明](python-game/README.md)。
