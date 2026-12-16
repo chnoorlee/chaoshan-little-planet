@@ -3,7 +3,7 @@
 <p align="center">今晚，阿鸿最后一次当头槌。天黑前，陪他走街串巷，把少年英歌队的六个人喊齐。</p>
 
 <p align="center">
-  <strong><a href="https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1&lang=zh">在线试玩</a></strong> · <a href="https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1&lang=en">Play in English</a> · <a href="https://github.com/chnoorlee/chaoshan-little-planet/releases/tag/python-v1.0.1">Windows 下载</a>
+  <strong><a href="https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1&lang=zh">在线试玩</a></strong> · <a href="https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1&lang=en">Play in English</a> · <a href="https://github.com/chnoorlee/chaoshan-little-planet/releases/tag/python-v1.0.1">Windows 下载</a> · <a href="#english-diagrams">English diagrams</a>
 </p>
 
 <p align="center">
@@ -206,7 +206,9 @@ Press **M** or tap the globe. Open **People** (expand **Place list** if needed) 
   <a href="docs/media/game/people-en.jpg"><img src="docs/media/game/people-en.jpg" width="49%" alt="The People tab shows where to find Ahao and includes a Go button"></a>
 </p>
 
-[C4 containers](docs/figures/python-architecture-en.svg) · [Browser components](docs/figures/python-components-en.svg) · [Architecture PDF](docs/figures/python-architecture-en.pdf) · [Project flowchart](docs/figures/project-workflow-en.svg) · [How Ahong joins and follows](docs/figures/python-workflow-en.svg)
+**Python desktop edition** · [System architecture](#system-architecture) · [Main quest flow](#main-quest-flow)
+
+[C4 containers](docs/figures/python-architecture-en.svg) · [Browser components](docs/figures/python-components-en.svg) · [Architecture PDF](docs/figures/python-architecture-en.pdf) · [Startup and saved games](docs/figures/project-workflow-en.svg) · [How Ahong joins and follows](docs/figures/python-workflow-en.svg)
 
 </details>
 
@@ -253,7 +255,7 @@ Windows 装有 Python 和 Tk 时，也可以在解压后双击 `PLAY.cmd` 选择
 
 [![横版系统架构图。左栏是本机文件服务，中栏是通过 Pyodide 运行的五个 Python 模块，右栏是玩家输入、画面渲染与浏览器存档。](docs/figures/python-architecture-wide.png)](docs/figures/python-architecture-wide.png)
 
-[高清架构图](docs/figures/python-architecture-wide.png) · [架构与主线流程 PDF（16∶9）](docs/figures/python-overview-wide.pdf) · [可编辑的 draw.io 源图](docs/figures/python-architecture-wide.drawio)
+[高清架构图](docs/figures/python-architecture-wide.png) · [架构与主线流程 PDF（16∶9）](docs/figures/python-overview-wide.pdf) · [可编辑的 draw.io 源图](docs/figures/python-architecture-wide.drawio) · [English version](#system-architecture)
 
 <details>
 <summary><strong>展开 C4 容器图和组件图</strong>　看一次按键如何从 JavaScript 传到 Python，再变成画面</summary>
@@ -284,7 +286,7 @@ Windows 装有 Python 和 Tk 时，也可以在解压后双击 `PLAY.cmd` 选择
 
 [![横版主线流程图。人数不足时继续完成伙伴任务。巡游时如果本站没过就重试，过关后依次前往下一站。五站结束后回家读信，还可以继续探索。](docs/figures/project-workflow-wide.png)](docs/figures/project-workflow-wide.png)
 
-[高清主线流程图](docs/figures/project-workflow-wide.png) · [架构与主线流程 PDF（16∶9）](docs/figures/python-overview-wide.pdf) · [可编辑的 draw.io 源图](docs/figures/project-workflow-wide.drawio)
+[高清主线流程图](docs/figures/project-workflow-wide.png) · [架构与主线流程 PDF（16∶9）](docs/figures/python-overview-wide.pdf) · [可编辑的 draw.io 源图](docs/figures/project-workflow-wide.drawio) · [English version](#main-quest-flow)
 
 每站有八拍，命中至少六拍就过关。第一次没过可以重试，连续两次没过会触发[辅助过关](python-game/festival.py#L117-L133)。
 
@@ -314,6 +316,24 @@ Windows 装有 Python 和 Tk 时，也可以在解压后双击 `PLAY.cmd` 选择
 **主角停下后，阿鸿还能追上来。** [`move()`](python-game/motion.py#L192) 更新主角的位置。主角在室外着地时，[`record()`](python-game/field.py#L69-L72) 只在轨迹为空或距上一个记录点至少 **0.1** 个单位时追加新点。只要跟随开启，即使这一帧没有新点，[`follow()`](python-game/field.py#L98-L132) 仍会更新阿鸿的位置。
 
 **拐弯时，阿鸿要走到哪里？** 阿鸿排在第一位，目标点从最新记录点沿原路往回量 **1** 个单位。[`sample()`](python-game/field.py#L75-L95) 用二分查找定位相邻的两个轨迹点，再在两点之间插值。保留的轨迹不够长时，就取最早的点。
+
+## English diagrams
+
+### System architecture
+
+**What happens when you press W in the Python desktop edition?** Start on the right with the keyboard input. The JavaScript game loop calls [`move()`](python-game/motion.py#L192-L227) in the browser, where Pyodide runs Python. The function updates the player's position and heading. Three.js draws the next frame.
+
+[![System architecture of the Python desktop game. The local server supplies files, Pyodide runs five Python modules, and the browser handles input, rendering and saves.](docs/figures/python-architecture-wide-en.png)](docs/figures/python-architecture-wide-en.png)
+
+[Full-size PNG](docs/figures/python-architecture-wide-en.png) · [Widescreen PDF](docs/figures/python-architecture-wide-en.pdf) · [Editable draw.io file](docs/figures/python-architecture-wide-en.drawio) · [中文版](#python-桌面版架构)
+
+### Main quest flow
+
+**Who joins next?** After Ahong joins, you choose which friend to help next. Some tasks need more hands. Once all six friends are together, take a group photo and follow the lanterns to [five parade stops in order](python-game/story.py#L24-L45). At each stop, [hit at least six of eight beats](python-game/festival.py#L117-L133). After the parade, say goodbye to Ahong and head home to read the letter.
+
+[![Main quest flow. Recruit six friends, take a photo, then repeat the rhythm challenge at each parade stop. After the farewell and the letter, you can explore freely.](docs/figures/project-workflow-wide-en.png)](docs/figures/project-workflow-wide-en.png)
+
+[Full-size PNG](docs/figures/project-workflow-wide-en.png) · [Widescreen PDF](docs/figures/project-workflow-wide-en.pdf) · [Editable draw.io file](docs/figures/project-workflow-wide-en.drawio) · [中文版](#项目流程图)
 
 ## 署名与使用范围
 

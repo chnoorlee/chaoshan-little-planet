@@ -1,0 +1,320 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="python-architecture-wide" name="System architecture">
+    <mxGraphModel grid="0" page="1" pageWidth="1680" pageHeight="945" pageScale="1" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="banner-rule" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#192E33;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="36" y="96" width="1608" height="3" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=41;fontStyle=1;" value="System architecture">
+          <mxGeometry x="36" y="12" width="371" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="separator" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#B1C6C4;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="418" y="29" width="2" height="41" as="geometry" />
+        </mxCell>
+        <mxCell id="game" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=29;fontStyle=0;" value="Chaoshan Little Planet  ·  Python desktop edition">
+          <mxGeometry x="446" y="13" width="737" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="course" parent="1" vertex="1" style="text;align=right;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#486267;fontFamily=Calibri;fontSize=22;fontStyle=1;" value="CPS 3320">
+          <mxGeometry x="1170" y="13" width="294" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="sheet" parent="1" vertex="1" style="text;align=right;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=27;fontStyle=1;" value="12  /  20">
+          <mxGeometry x="1488" y="11" width="156" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-1" parent="1" vertex="1" style="rounded=0;dashed=1;dashPattern=5 4;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=#6A8786;strokeWidth=1.8;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="36" y="130" width="352" height="708" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-1-head" parent="lane-1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#E7F3EF;strokeColor=#43736E;strokeWidth=1.8;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="0" width="352" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-1-n" parent="lane-1" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=24;fontStyle=1;" value="01">
+          <mxGeometry x="10" y="0" width="50" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-1-t" parent="lane-1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=25;fontStyle=1;" value="Local file server">
+          <mxGeometry x="66" y="0" width="279" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-2" parent="1" vertex="1" style="rounded=0;dashed=1;dashPattern=5 4;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=#6A8786;strokeWidth=1.8;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="516" y="130" width="648" height="708" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-2-head" parent="lane-2" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#E7F3EF;strokeColor=#43736E;strokeWidth=1.8;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="0" width="648" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-2-n" parent="lane-2" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=24;fontStyle=1;" value="02">
+          <mxGeometry x="10" y="0" width="50" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-2-t" parent="lane-2" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=25;fontStyle=1;" value="Python game logic in the browser">
+          <mxGeometry x="66" y="0" width="575" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-3" parent="1" vertex="1" style="rounded=0;dashed=1;dashPattern=5 4;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=#6A8786;strokeWidth=1.8;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1292" y="130" width="352" height="708" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-3-head" parent="lane-3" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#E7F3EF;strokeColor=#43736E;strokeWidth=1.8;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="0" width="352" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-3-n" parent="lane-3" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=24;fontStyle=1;" value="03">
+          <mxGeometry x="10" y="0" width="50" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-3-t" parent="lane-3" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=25;fontStyle=1;" value="Input, display and saves">
+          <mxGeometry x="66" y="0" width="279" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="http" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="56" y="212" width="312" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="http-shade" parent="http" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="1" width="310" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="http-rule" parent="http" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#354F55;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="43" width="312" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="http-title" parent="http" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=1;" value="game.py  ·  HTTP server">
+          <mxGeometry x="14" y="0" width="288" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="http-body" parent="http" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=21;fontStyle=0;" value="Default 127.0.0.1:18763&#10;Serves requested files">
+          <mxGeometry x="14" y="44" width="288" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="files" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="56" y="440" width="312" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="files-shade" parent="files" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="1" width="310" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="files-rule" parent="files" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#354F55;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="43" width="312" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="files-title" parent="files" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=21;fontStyle=1;" value="game.py  ·  python_files()">
+          <mxGeometry x="14" y="0" width="288" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="files-body" parent="files" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=21;fontStyle=0;" value="Adds the bridge in memory&#10;and maps URLs to files">
+          <mxGeometry x="14" y="44" width="288" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="cache" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="56" y="678" width="312" height="136" as="geometry" />
+        </mxCell>
+        <mxCell id="cache-shade" parent="cache" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="1" width="310" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="cache-rule" parent="cache" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#354F55;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="43" width="312" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cache-title" parent="cache" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=21;fontStyle=1;" value="resources.py  ·  Assets">
+          <mxGeometry x="14" y="0" width="288" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="cache-body" parent="cache" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=20;fontStyle=0;" value="Verifies the game and runtime.&#10;Checks bundled files first,&#10;then the local cache.">
+          <mxGeometry x="14" y="44" width="288" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="link-cache-files" edge="1" parent="1" source="cache" target="files" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cache-read" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#486267;fontFamily=Calibri;fontSize=21;fontStyle=0;" value="Load assets">
+          <mxGeometry x="223" y="600" width="140" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="link-files-http" edge="1" parent="1" source="files" target="http" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="serve-map" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#486267;fontFamily=Calibri;fontSize=21;fontStyle=0;" value="File map">
+          <mxGeometry x="223" y="362" width="140" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="boot" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="536" y="212" width="608" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="boot-shade" parent="boot" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="1" width="606" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="boot-rule" parent="boot" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#354F55;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="43" width="608" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="boot-title" parent="boot" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=1;" value="boot.js  ·  Pyodide runtime">
+          <mxGeometry x="14" y="0" width="584" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="boot-body" parent="boot" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=22;fontStyle=0;" value="Starts CPython in the browser and imports five modules.">
+          <mxGeometry x="14" y="44" width="584" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="link-boot-http" edge="1" parent="1" source="boot" target="http" style="noEdgeStyle=1;rounded=0;strokeColor=#00665C;strokeWidth=2.6;startArrow=block;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0;exitY=0.625;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="request" parent="1" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=21;fontStyle=1;" value="HTTP GET">
+          <mxGeometry x="374" y="230" width="156" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="reply" parent="1" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#486267;fontFamily=Calibri;fontSize=20;fontStyle=0;" value="Game files">
+          <mxGeometry x="374" y="278" width="156" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="modules" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="536" y="356" width="608" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="heading" parent="modules" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#192E33;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="1" width="606" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="module" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Calibri;fontSize=21;fontStyle=1;" value="Module">
+          <mxGeometry x="16" y="0" width="150" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="result" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Calibri;fontSize=21;fontStyle=1;" value="What it does">
+          <mxGeometry x="191" y="0" width="402" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-motion.py" parent="modules" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#B1C6C4;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="44.0" width="608" height="1.3" as="geometry" />
+        </mxCell>
+        <mxCell id="fn-motion.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=22;fontStyle=1;" value="motion.py">
+          <mxGeometry x="16" y="44.0" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="role-motion.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=21;fontStyle=0;" value="Updates position and heading from&#10;key presses and camera direction">
+          <mxGeometry x="191" y="44.0" width="412" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="band-field.py" parent="modules" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="99.2" width="606" height="55.2" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-field.py" parent="modules" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#B1C6C4;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="99.2" width="608" height="1.3" as="geometry" />
+        </mxCell>
+        <mxCell id="fn-field.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=22;fontStyle=1;" value="field.py">
+          <mxGeometry x="16" y="99.2" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="role-field.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=21;fontStyle=0;" value="Finds two trail points by binary search&#10;and interpolates a target for each follower">
+          <mxGeometry x="191" y="99.2" width="412" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-story.py" parent="modules" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#B1C6C4;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="154.4" width="608" height="1.3" as="geometry" />
+        </mxCell>
+        <mxCell id="fn-story.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=22;fontStyle=1;" value="story.py">
+          <mxGeometry x="16" y="154.4" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="role-story.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=21;fontStyle=0;" value="Chooses the next goal based on&#10;who has joined and what is complete">
+          <mxGeometry x="191" y="154.4" width="412" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="band-festival.py" parent="modules" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="209.60000000000002" width="606" height="55.2" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-festival.py" parent="modules" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#B1C6C4;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="209.60000000000002" width="608" height="1.3" as="geometry" />
+        </mxCell>
+        <mxCell id="fn-festival.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=22;fontStyle=1;" value="festival.py">
+          <mxGeometry x="16" y="209.60000000000002" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="role-festival.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=21;fontStyle=0;" value="Checks how closely each tap&#10;matches the beat">
+          <mxGeometry x="191" y="209.60000000000002" width="412" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-progress.py" parent="modules" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#B1C6C4;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="264.8" width="608" height="1.3" as="geometry" />
+        </mxCell>
+        <mxCell id="fn-progress.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=22;fontStyle=1;" value="progress.py">
+          <mxGeometry x="16" y="264.8" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="role-progress.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=20;fontStyle=0;" value="Validates saves and encodes state as JSON">
+          <mxGeometry x="191" y="264.8" width="412" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="columns" parent="modules" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#B1C6C4;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="174" y="44" width="1.5" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="link-boot-modules" edge="1" parent="1" source="boot" target="modules" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-js" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="536" y="726" width="608" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-js-shade" parent="storage-js" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="1" width="606" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-js-rule" parent="storage-js" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#354F55;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="43" width="608" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-js-title" parent="storage-js" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=1;" value="SaveMirror  ·  JavaScript">
+          <mxGeometry x="14" y="0" width="584" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-js-body" parent="storage-js" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=21;fontStyle=0;" value="Asks Python to validate saves and writes them to the browser.">
+          <mxGeometry x="14" y="44" width="584" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="link-modules-storage-js" edge="1" parent="1" source="modules" target="storage-js" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=block;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="player" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1312" y="212" width="312" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="player-shade" parent="player" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="1" width="310" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="player-rule" parent="player" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#354F55;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="43" width="312" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="player-title" parent="player" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=1;" value="Player input">
+          <mxGeometry x="14" y="0" width="288" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="player-body" parent="player" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=21;fontStyle=0;" value="WASD to move, E to interact">
+          <mxGeometry x="14" y="44" width="288" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="loop" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1312" y="356" width="312" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="loop-shade" parent="loop" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="1" width="310" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="loop-rule" parent="loop" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#354F55;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="43" width="312" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="loop-title" parent="loop" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=1;" value="JavaScript game loop">
+          <mxGeometry x="14" y="0" width="288" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="loop-body" parent="loop" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=21;fontStyle=0;" value="Reads input and calls Python.&#10;Updates the player and goals.">
+          <mxGeometry x="14" y="44" width="288" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="render" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1312" y="528" width="312" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="render-shade" parent="render" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="1" width="310" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="render-rule" parent="render" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#354F55;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="43" width="312" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="render-title" parent="render" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=1;" value="Three.js and the interface">
+          <mxGeometry x="14" y="0" width="288" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="render-body" parent="render" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=20;fontStyle=0;" value="Renders the 3D scene.&#10;Shows the goal and team size.">
+          <mxGeometry x="14" y="44" width="288" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="link-player-loop" edge="1" parent="1" source="player" target="loop" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-loop-render" edge="1" parent="1" source="loop" target="render" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-loop-modules" edge="1" parent="1" source="loop" target="modules" style="noEdgeStyle=1;rounded=0;strokeColor=#00665C;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0;exitY=0.25;exitPerimeter=0;entryX=1;entryY=0.0921875;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-modules-loop" edge="1" parent="1" source="modules" target="loop" style="noEdgeStyle=1;rounded=0;strokeColor=#00665C;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=1;exitY=0.2765625;exitPerimeter=0;entryX=0;entryY=0.75;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="call" parent="1" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=20;fontStyle=1;" value="Call Python">
+          <mxGeometry x="1153" y="346" width="150" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="result-label" parent="1" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=20;fontStyle=1;" value="Read results">
+          <mxGeometry x="1153" y="451" width="150" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="storage" parent="1" vertex="1" style="shape=cylinder3;size=12;boundedLbl=1;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#E7F3EF;strokeColor=#43736E;strokeWidth=2.2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1312" y="691" width="312" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-label" parent="storage" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=24;fontStyle=1;" value="localStorage">
+          <mxGeometry x="8" y="26" width="296" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-body" parent="storage" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=20;fontStyle=0;" value="Story, team and scores&#10;Position and heading">
+          <mxGeometry x="8" y="60" width="296" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="link-storage-js-storage" edge="1" parent="1" source="storage-js" target="storage" style="noEdgeStyle=1;rounded=0;strokeColor=#00665C;strokeWidth=2.6;startArrow=block;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.626984126984127;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="read-write" parent="1" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=20;fontStyle=1;" value="Read / write">
+          <mxGeometry x="1151" y="726" width="154" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="footer-rule" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#354F55;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="36" y="866" width="1608" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="example" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=23;fontStyle=1;" value="Press W">
+          <mxGeometry x="36" y="874" width="106" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="step" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=22;fontStyle=0;" value="The game loop passes the keys and camera direction to move(). Python updates the player’s position and heading. Three.js draws the next frame.">
+          <mxGeometry x="147" y="874" width="1495" height="58" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

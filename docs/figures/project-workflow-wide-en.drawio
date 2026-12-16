@@ -1,0 +1,270 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="project-workflow-wide" name="Main quest flow">
+    <mxGraphModel grid="0" page="1" pageWidth="1680" pageHeight="945" pageScale="1" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="banner" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#192E33;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="0" width="1680" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Calibri;fontSize=41;fontStyle=1;" value="Main quest flow">
+          <mxGeometry x="36" y="12" width="303" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="separator" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#90B3AB;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="350" y="29" width="2" height="41" as="geometry" />
+        </mxCell>
+        <mxCell id="game" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Calibri;fontSize=29;fontStyle=0;" value="Chaoshan Little Planet  ·  Python desktop edition">
+          <mxGeometry x="378" y="13" width="805" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="course" parent="1" vertex="1" style="text;align=right;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#BBD8CE;fontFamily=Calibri;fontSize=22;fontStyle=1;" value="CPS 3320">
+          <mxGeometry x="1170" y="13" width="294" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="sheet" parent="1" vertex="1" style="text;align=right;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#FFE5A5;fontFamily=Calibri;fontSize=27;fontStyle=1;" value="04  /  20">
+          <mxGeometry x="1488" y="11" width="156" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="n-1" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=29;fontStyle=1;" value="01">
+          <mxGeometry x="36" y="108" width="58" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="h-1" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=27;fontStyle=1;" value="Gather the Yingge troupe">
+          <mxGeometry x="98" y="108" width="405" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-1" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#B1C6C4;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="36" y="163" width="470" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="em-1" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#00665C;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="36" y="162" width="42" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="n-2" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=29;fontStyle=1;" value="02">
+          <mxGeometry x="570" y="108" width="58" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="h-2" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=26;fontStyle=1;" value="Take a photo and dance at five stops">
+          <mxGeometry x="632" y="108" width="465" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-2" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#B1C6C4;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="570" y="163" width="530" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="em-2" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#00665C;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="570" y="162" width="42" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="n-3" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=29;fontStyle=1;" value="03">
+          <mxGeometry x="1174" y="108" width="58" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="h-3" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=27;fontStyle=1;" value="Say goodbye and go home">
+          <mxGeometry x="1236" y="108" width="405" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-3" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#B1C6C4;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1174" y="163" width="470" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="em-3" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#00665C;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1174" y="162" width="42" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="1" vertex="1" style="ellipse;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#192E33;strokeColor=#192E33;strokeWidth=2.3;fontColor=#FFFFFF;fontFamily=Calibri;fontSize=24;fontStyle=1;" value="Start a new game">
+          <mxGeometry x="152.0" y="190.0" width="244" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dialogue" parent="1" vertex="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=24;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#E7F3EF;strokeColor=#43736E;strokeWidth=2.3;fontColor=#00665C;fontFamily=Calibri;fontSize=24;fontStyle=0;" value="Press E to finish the chat">
+          <mxGeometry x="100.0" y="282.0" width="348" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="join" parent="1" vertex="1" style="rounded=1;absoluteArcSize=1;arcSize=20;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2.3;fontColor=#192E33;fontFamily=Calibri;fontSize=24;fontStyle=0;" value="Ahong joins the troupe">
+          <mxGeometry x="116.0" y="374.0" width="316" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="six" parent="1" vertex="1" style="rhombus;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFEEC2;strokeColor=#936313;strokeWidth=2.3;fontColor=#623F04;fontFamily=Calibri;fontSize=24;fontStyle=1;" value="All six here?">
+          <mxGeometry x="109.0" y="466.0" width="330" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="quest" parent="1" vertex="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=24;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#E7F3EF;strokeColor=#43736E;strokeWidth=2.3;fontColor=#00665C;fontFamily=Calibri;fontSize=24;fontStyle=0;" value="Help another friend">
+          <mxGeometry x="91.0" y="604.0" width="366" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="update" parent="1" vertex="1" style="rounded=1;absoluteArcSize=1;arcSize=20;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2.3;fontColor=#192E33;fontFamily=Calibri;fontSize=24;fontStyle=0;" value="Add the friend to the team">
+          <mxGeometry x="116.0" y="718.0" width="316" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="link-start-dialogue" edge="1" parent="1" source="start" target="dialogue" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-dialogue-join" edge="1" parent="1" source="dialogue" target="join" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-join-six" edge="1" parent="1" source="join" target="six" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-six-quest" edge="1" parent="1" source="six" target="quest" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="more" parent="1" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#623F04;fontFamily=Calibri;fontSize=21;fontStyle=1;" value="No">
+          <mxGeometry x="286" y="569" width="43" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="link-quest-update" edge="1" parent="1" source="quest" target="update" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-update-six" edge="1" parent="1" source="update" target="six" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="55" y="748" />
+              <mxPoint x="55" y="518" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="photo" parent="1" vertex="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=24;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#E7F3EF;strokeColor=#43736E;strokeWidth=2.3;fontColor=#00665C;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="Get face paint and take a photo">
+          <mxGeometry x="674.0" y="190.0" width="360" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="link-six-photo" edge="1" parent="1" source="six" target="photo" style="noEdgeStyle=1;rounded=0;strokeColor=#00665C;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.03333333333333333;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="532" y="518" />
+              <mxPoint x="532" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ready" parent="1" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=22;fontStyle=1;" value="Yes">
+          <mxGeometry x="449" y="477" width="65" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="next" parent="1" vertex="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=24;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#E7F3EF;strokeColor=#43736E;strokeWidth=2.3;fontColor=#00665C;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="Follow the lanterns">
+          <mxGeometry x="682.0" y="282.0" width="344" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="beat" parent="1" vertex="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=24;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#E7F3EF;strokeColor=#43736E;strokeWidth=2.3;fontColor=#00665C;fontFamily=Calibri;fontSize=24;fontStyle=0;" value="Press E to the beat">
+          <mxGeometry x="682.0" y="374.0" width="344" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pass" parent="1" vertex="1" style="rhombus;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFEEC2;strokeColor=#936313;strokeWidth=2.3;fontColor=#623F04;fontFamily=Calibri;fontSize=24;fontStyle=1;" value="Stop cleared?">
+          <mxGeometry x="704.0" y="466.0" width="300" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="record" parent="1" vertex="1" style="rounded=1;absoluteArcSize=1;arcSize=20;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2.3;fontColor=#192E33;fontFamily=Calibri;fontSize=24;fontStyle=0;" value="Mark this stop as complete">
+          <mxGeometry x="696.0" y="604.0" width="316" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="five" parent="1" vertex="1" style="rhombus;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFEEC2;strokeColor=#936313;strokeWidth=2.3;fontColor=#623F04;fontFamily=Calibri;fontSize=24;fontStyle=1;" value="All five done?">
+          <mxGeometry x="692.0" y="696.0" width="324" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="link-photo-next" edge="1" parent="1" source="photo" target="next" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-next-beat" edge="1" parent="1" source="next" target="beat" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-beat-pass" edge="1" parent="1" source="beat" target="pass" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-pass-beat" edge="1" parent="1" source="pass" target="beat" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.9651162790697675;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1082" y="518" />
+              <mxPoint x="1082" y="404" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="failed" parent="1" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#623F04;fontFamily=Calibri;fontSize=22;fontStyle=1;" value="No">
+          <mxGeometry x="1009" y="477" width="69" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="link-pass-record" edge="1" parent="1" source="pass" target="record" style="noEdgeStyle=1;rounded=0;strokeColor=#00665C;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="passed" parent="1" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=21;fontStyle=1;" value="Yes">
+          <mxGeometry x="866" y="569" width="43" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="link-record-five" edge="1" parent="1" source="record" target="five" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-five-next" edge="1" parent="1" source="five" target="next" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0.03488372093023256;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="607" y="748" />
+              <mxPoint x="607" y="312" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="more-stops" parent="1" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#623F04;fontFamily=Calibri;fontSize=22;fontStyle=1;" value="No">
+          <mxGeometry x="612" y="707" width="68" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="farewell" parent="1" vertex="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=24;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#E7F3EF;strokeColor=#43736E;strokeWidth=2.3;fontColor=#00665C;fontFamily=Calibri;fontSize=24;fontStyle=0;" value="Say goodbye to Ahong">
+          <mxGeometry x="1242.0" y="190.0" width="336" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="link-five-farewell" edge="1" parent="1" source="five" target="farewell" style="noEdgeStyle=1;rounded=0;strokeColor=#00665C;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.03571428571428571;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1142" y="748" />
+              <mxPoint x="1142" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="finished" parent="1" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=22;fontStyle=1;" value="Yes">
+          <mxGeometry x="1032" y="707" width="76" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="leave" parent="1" vertex="1" style="rounded=1;absoluteArcSize=1;arcSize=20;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2.3;fontColor=#192E33;fontFamily=Calibri;fontSize=24;fontStyle=0;" value="Friends head home in turn">
+          <mxGeometry x="1252.0" y="282.0" width="316" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mom" parent="1" vertex="1" style="rounded=1;absoluteArcSize=1;arcSize=20;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2.3;fontColor=#192E33;fontFamily=Calibri;fontSize=24;fontStyle=0;" value="Mom calls you home">
+          <mxGeometry x="1252.0" y="374.0" width="316" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="home" parent="1" vertex="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=24;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#E7F3EF;strokeColor=#43736E;strokeWidth=2.3;fontColor=#00665C;fontFamily=Calibri;fontSize=24;fontStyle=0;" value="Press E at your front door">
+          <mxGeometry x="1242.0" y="488.0" width="336" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="letter" parent="1" vertex="1" style="rounded=1;absoluteArcSize=1;arcSize=20;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2.3;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="The letter recalls your friends&#10;in the order they joined">
+          <mxGeometry x="1242.0" y="600.0" width="336" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="done" parent="1" vertex="1" style="ellipse;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#192E33;strokeColor=#192E33;strokeWidth=2.3;fontColor=#FFFFFF;fontFamily=Calibri;fontSize=24;fontStyle=1;" value="Story ends. Explore freely.">
+          <mxGeometry x="1221.0" y="712.0" width="378" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="link-farewell-leave" edge="1" parent="1" source="farewell" target="leave" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-leave-mom" edge="1" parent="1" source="leave" target="mom" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-mom-home" edge="1" parent="1" source="mom" target="home" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-home-letter" edge="1" parent="1" source="home" target="letter" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-letter-done" edge="1" parent="1" source="letter" target="done" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="notes-bg" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="36" y="822" width="1608" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="route-h" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=21;fontStyle=1;" value="Route">
+          <mxGeometry x="52" y="822" width="68" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="route" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=19;fontStyle=0;" value="Temple square → Under the archway → Arcade street → Bridgehead → Hall forecourt">
+          <mxGeometry x="123" y="822" width="748" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="notes-div" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#B1C6C4;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="877" y="833" width="1.5" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-h" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Calibri;fontSize=21;fontStyle=1;" value="Rhythm">
+          <mxGeometry x="895" y="822" width="86" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="threshold" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Calibri;fontSize=19;fontStyle=0;" value="Hit at least 6 of 8 beats. Two failed attempts trigger an assisted pass.">
+          <mxGeometry x="990" y="822" width="642" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-h" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#486267;fontFamily=Calibri;fontSize=21;fontStyle=1;" value="Key">
+          <mxGeometry x="36" y="884" width="92" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="key-end" parent="1" vertex="1" style="ellipse;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#192E33;strokeColor=#192E33;strokeWidth=1.8;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="144" y="895" width="52" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-end" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#354F55;fontFamily=Calibri;fontSize=20;fontStyle=0;" value="Start / end">
+          <mxGeometry x="211" y="884" width="126" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="key-player" parent="1" vertex="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=10;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#E7F3EF;strokeColor=#43736E;strokeWidth=1.8;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="309" y="895" width="52" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-player" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#354F55;fontFamily=Calibri;fontSize=20;fontStyle=0;" value="Player action">
+          <mxGeometry x="376" y="884" width="126" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="key-state" parent="1" vertex="1" style="rounded=1;absoluteArcSize=1;arcSize=10;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=1.8;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="520" y="895" width="52" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-state" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#354F55;fontFamily=Calibri;fontSize=20;fontStyle=0;" value="Game logic">
+          <mxGeometry x="587" y="884" width="126" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="key-test" parent="1" vertex="1" style="rhombus;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFEEC2;strokeColor=#936313;strokeWidth=1.8;fontColor=#192E33;fontFamily=Calibri;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="724" y="895" width="52" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-test" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#354F55;fontFamily=Calibri;fontSize=20;fontStyle=0;" value="Decision">
+          <mxGeometry x="791" y="884" width="126" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="source" parent="1" vertex="1" style="text;align=right;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#486267;fontFamily=Calibri;fontSize=19;fontStyle=0;" value="story.py  ·  phase_and_day()      /      festival.py  ·  rhythm_tick()">
+          <mxGeometry x="938" y="884" width="706" height="48" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
