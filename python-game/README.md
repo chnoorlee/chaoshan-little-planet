@@ -27,6 +27,8 @@ python game.py --html
 
 ## 看代码
 
+[查看桌面版架构图](../docs/figures/python-architecture.png) · [单页 PDF](../docs/figures/python-architecture.pdf) · [draw.io 源图](../docs/figures/python-architecture.drawio)
+
 | 文件 | 主要职责 |
 | --- | --- |
 | game.py 和 resources.py | 校验支持的原始构建并提供本地文件。Python 版替换内存中的指定方法，原版保持原样。 |

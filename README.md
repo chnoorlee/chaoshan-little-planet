@@ -6,6 +6,14 @@
 
 玩家移动、跟队、剧情判断、小游戏与存档由 Python 处理，三维渲染和部分演出沿用原版。可运行 `python python-game/replay.py` 离线对照跟队目标，详见 [重放实验](python-game/REPLAY.md)。
 
+### Python 桌面版架构
+
+![潮汕小星球桌面版架构。启动时本机服务提供游戏文件，浏览器通过 Pyodide 运行五个 Python 玩法模块。JavaScript 处理输入和存档，Three.js 绘制场景。](docs/figures/python-architecture.png)
+
+[查看高清图](docs/figures/python-architecture.png) · [下载单页 PDF](docs/figures/python-architecture.pdf) · [编辑 draw.io 源图](docs/figures/python-architecture.drawio)
+
+**玩家转弯时，队友怎么跟上？** JavaScript 把方向输入传给 [`motion.py`](python-game/motion.py)，由它计算玩家在球面上的新位置。[`field.py`](python-game/field.py) 沿玩家走过的路线，为每名队员找到落后相应距离的目标点。Three.js 再把队伍转弯的过程画出来。整段计算在浏览器内完成，无需每帧请求本机服务器。
+
 ## 原版与 Game Jam 工作区
 
 《潮汕小星球｜正月回老家，把英歌队喊齐》的可运行副本与 **2026 Wenzhou-Kean Game Lab Game Jam** 参赛工作区。
