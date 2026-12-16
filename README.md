@@ -3,7 +3,7 @@
 <p align="center">今晚，阿鸿最后一次当头槌。天黑前，陪他走街串巷，把少年英歌队的六个人喊齐。</p>
 
 <p align="center">
-  <strong><a href="https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1">在线试玩</a></strong> · <a href="https://chaoshan-play.vercel.app/?lang=en">Play in English</a> · <a href="https://github.com/chnoorlee/chaoshan-little-planet/releases/tag/python-v1.0.0">Windows 下载</a>
+  <strong><a href="https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1">在线试玩</a></strong> · <a href="https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1&lang=en">Play in English</a> · <a href="https://github.com/chnoorlee/chaoshan-little-planet/releases/tag/python-v1.0.0">Windows 下载</a>
 </p>
 
 <p align="center">
@@ -197,7 +197,7 @@
 <details>
 <summary>English quick start</summary>
 
-[Play in English](https://chaoshan-play.vercel.app/?lang=en). Choose **Head out** and press **E** through Ahong’s four lines. On mobile, tap **Continue**, then **OK** on the last line. At **1/6**, he’ll follow you. Walk with **WASD** or the left joystick.
+[Play in English](https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1&lang=en). Choose **Head out** and press **E** through Ahong’s four lines. On mobile, tap **Continue**, then **OK** on the last line. At **1/6**, he’ll follow you. Walk with **WASD** or the left joystick.
 
 Press **M** or tap the globe. Open **People** (expand **Place list** if needed) and select **Go** next to **Ahao**. When you see **Ahao · Call out**, press **E** or tap **Interact**. If Grandma stops you, talk to the noodle vendor downstairs. Return to the same browser and site to continue your game.
 
