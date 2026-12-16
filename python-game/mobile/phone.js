@@ -29,6 +29,9 @@
   window.addEventListener("chaoshan:graphics-failed", () => {
     window.frameElement?.opening?.dismiss();
     clearTimeout(timeout);
+    // The loading screen has already been removed if the village failed later.
+    loader.classList.remove("done");
+    if (!loader.isConnected) document.body.append(loader);
     loader.dataset.failed = "graphics";
     label.textContent = en() ? "3D graphics unavailable. Open this link in Safari or Chrome." :
       "当前浏览器无法显示 3D 画面，请用 Safari 或 Chrome 打开。";
@@ -37,7 +40,7 @@
     copy.className = "retry-load";
     copy.textContent = en() ? "Copy game link" : "复制游戏链接";
     copy.onclick = async () => {
-      const address = location.origin + "/?compat=1";
+      const address = location.origin + "/?compat=1&spawn=1";
       try {
         await navigator.clipboard.writeText(address);
         copy.textContent = en() ? "Copied" : "已复制";

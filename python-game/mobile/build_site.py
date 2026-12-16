@@ -214,6 +214,9 @@ def mobile_bundle(script):
         script = replace_once(script, anchor, anchor.replace("type:v", "type:scenePixelType(e)"))
     script = replace_once(script, "P=await yR(i,r,c)",
                           "P=directMode?directScene(i,r,c):await yR(i,r,c)")
+    # Keep the last complete frame available to the rotated iOS web view.
+    script = replace_once(script, "powerPreference:`high-performance`,preserveDrawingBuffer:!1",
+                          "powerPreference:`high-performance`,preserveDrawingBuffer:appleTouch&&directMode")
     # Leave space for the title card on the left. This is the title camera
     # only. The third-person view clears the offset when the player starts.
     script = replace_once(script, "c.aspect>=1&&e>760?c.setViewOffset(e,t,-Math.min(e*.16,240)",
@@ -223,7 +226,35 @@ def mobile_bundle(script):
                           "phonePlay&&c.aspect>=1.4?Math.max(3.55,6.45/c.aspect):"
                           "c.aspect<.8?4.3:c.aspect>=1&&e>760?")
     script = replace_once(script, "P.render(0),i.getContext().finish(),",
-                          "P.render(0),i.getContext().finish();if(!verifyScene(i))return;")
+                          "P.render(0),i.getContext().finish();if(!hasScene(i))return recoverGraphics(false);")
+    # A manual recovery link may bypass a bad saved position. The journal
+    # (quests, team and collectibles) is restored by We in both cases.
+    script = replace_once(script, "c.clearViewOffset(),We(!0),$.setStarted()",
+                          'c.clearViewOffset(),We(graphicsParams.get("spawn")!=="1"),$.setStarted()')
+    # The title and the village use different cameras. Check actual gameplay
+    # after the camera handoff and exclude cutscenes, menus and the map.
+    frame = "function Wt(e){if(i.getContext().isContextLost())"
+    script = replace_once(script, frame, """
+        const village = phonePlay || appleTouch ? watchVillage(i, g, c, _, pD, (pos, forward) => {
+            if (!pos) return We(false);
+            He(pos, forward, !!pD()?.inside(pos));
+            w.reset(g.position, g.normal, g.forward);
+        }, () => {
+            Re();
+            return E.persistenceAvailable && D.persistenceAvailable && E.hasProgress;
+        }) : null;
+        if (graphicsParams.has("graphicsRetry") && graphicsParams.get("resume") === "1" &&
+            E.hasProgress && !E.invalidSave && !$.started) $.onStart();
+    """ + frame)
+    move = "g.update(n,a?Ut:{...$.input,jump:!1},_.forward)"
+    # A touch can arrive while layout is changing during rotation.
+    stick = "this.joystick.getBoundingClientRect(),n=t.width*.3"
+    script = replace_once(script, stick, "this.joystick.getBoundingClientRect(),n=Math.max(1,t.width*.3)")
+    script = replace_once(script, move, "(!Number.isFinite($.input.x)||!Number.isFinite($.input.y))"
+                          "&&$.clearInput(),village?.checkPose()," + move + ",village?.checkPose()")
+    render = "Pe.refresh(),P.render(n),"
+    script = replace_once(script, render, render + "village?.afterFrame(j===`playing`&&"
+                          "qe===`closed`&&!x.active&&!v&&!$.blocked&&!ze),")
     script = replace_once(script, "console.error(e),showStartupFailure()",
                           "console.error(e),/creating WebGL context/i.test(e.message)"
                           "?window.dispatchEvent(new Event('chaoshan:graphics-failed'))"
