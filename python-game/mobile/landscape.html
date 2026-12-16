@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#231913">
   <meta name="robots" content="noindex,nofollow">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <title>潮汕小星球 · Chaoshan Little Planet — Python</title>
+  <title>潮汕小星球 · Chaoshan Little Planet</title>
   <style>
     html, body { margin: 0; overflow: hidden; overscroll-behavior: none; background: #231913; }
     body {
@@ -103,7 +103,11 @@
     fitGame();
     new ResizeObserver(fitGame).observe(document.body);
     /* OPENING_JS */
-    frame.src = "/play.html" + location.search + location.hash;
+    const engine = new URLSearchParams(location.search).get("engine");
+    const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+                (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const mobile = engine === "js" || (ios && engine !== "python");
+    frame.src = (mobile ? "/touch.html" : "/play.html") + location.search + location.hash;
     document.body.append(frame);
   </script>
   <!-- The first tap works even while the two small stills are arriving. -->

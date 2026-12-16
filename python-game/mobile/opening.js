@@ -1,4 +1,4 @@
-// A new visitor can play the original six lines while the Python world loads.
+// A new visitor can play the original six lines while the world loads.
 // Keep this state in the outer page so the graphics fallback can reload the frame.
 function showOpening() {
   if (!touch.matches) return;

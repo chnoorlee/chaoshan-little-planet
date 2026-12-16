@@ -4,7 +4,7 @@
   const loader = document.getElementById("first-load");
   const label = loader.querySelector(".load-message");
   const touch = matchMedia("(pointer:coarse)").matches;
-  label.textContent = en() ? "Loading Python and the village…" : "正在加载 Python 和村庄…";
+  label.textContent = en() ? "Loading the village…" : "正在加载村庄…";
   const again = document.createElement("button");
   again.className = "retry-load";
   again.textContent = en() ? "Reload" : "重新加载";
@@ -26,7 +26,7 @@
   window.addEventListener("unhandledrejection", onFailure);
   window.addEventListener("error", onFailure);
   window.addEventListener("chaoshan:startup-failed", onFailure, {once: true});
-  window.addEventListener("chaoshan:graphics-failed", () => {
+  window.addEventListener("chaoshan:graphics-failed", event => {
     window.frameElement?.opening?.dismiss();
     clearTimeout(timeout);
     // The loading screen has already been removed if the village failed later.
@@ -35,12 +35,17 @@
     loader.dataset.failed = "graphics";
     label.textContent = en() ? "3D graphics unavailable. Open this link in Safari or Chrome." :
       "当前浏览器无法显示 3D 画面，请用 Safari 或 Chrome 打开。";
+    if (event.sceneInfo) {
+      const report = document.createElement("small");
+      report.textContent = event.sceneInfo;
+      label.append(document.createElement("br"), report);
+    }
     again.hidden = false;
     const copy = document.createElement("button");
     copy.className = "retry-load";
     copy.textContent = en() ? "Copy game link" : "复制游戏链接";
     copy.onclick = async () => {
-      const address = location.origin + "/?compat=1&spawn=1";
+      const address = location.origin + "/?engine=js&compat=1&lite=1&spawn=1";
       try {
         await navigator.clipboard.writeText(address);
         copy.textContent = en() ? "Copied" : "已复制";

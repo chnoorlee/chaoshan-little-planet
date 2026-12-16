@@ -14,7 +14,7 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import game
-from startup import replace_once
+from startup import prepare_shaders, replace_once
 
 
 def pack_characters(data):
@@ -70,7 +70,7 @@ def prepare_scene(data, script, html):
     # Start the gameplay modules and village models with the interpreter.
     models = sorted(k for k in data if k.startswith("models/hy/") and k.endswith(".glb"))
     models.append("models/dog.glb")
-    early = [f"logic/{name}.py" for name in game.SOURCES] + models
+    early = [f"logic/{name}.py" for name in game.SOURCES if f"logic/{name}.py" in data] + models
     hints = ''.join(f'<link rel="preload" as="fetch" href="./{key}" crossorigin>\n' for key in early)
     html = replace_once(html, "</head>", hints + "</head>")
 
@@ -172,7 +172,7 @@ def connect_opening(script):
             if (!$.ready || $.started || E.hasProgress || E.invalidSave || le.phase !== "intro") return;
             // A different tab may have started a game since the journal was read.
             try {
-                if (E.storage?.getItem(E.key)) return location.reload();
+                if (E.storage?.getItem("chaoshan:story:v1")) return location.reload();
             } catch { /* Storage blocked. Continue without persistence. */ }
             le.readOpening = true;
             $.onStart();
@@ -231,18 +231,33 @@ def mobile_bundle(script):
     # (quests, team and collectibles) is restored by We in both cases.
     script = replace_once(script, "c.clearViewOffset(),We(!0),$.setStarted()",
                           'c.clearViewOffset(),We(graphicsParams.get("spawn")!=="1"),$.setStarted()')
+    # Reuse the exact outdoor spawn and collision checks without replaying
+    # quest restoration or recruiting characters for a second time.
+    script = replace_once(script, "function We(e){g.reset(d.spawnNormal);",
+                          "function placePlayer(e){g.reset(d.spawnNormal);")
+    team = "w.reset(g.position,g.normal,g.forward),le.restore(),_.reset(g)"
+    script = replace_once(script, team, "}function We(e){placePlayer(e);" + team)
     # The title and the village use different cameras. Check actual gameplay
     # after the camera handoff and exclude cutscenes, menus and the map.
     frame = "function Wt(e){if(i.getContext().isContextLost())"
     script = replace_once(script, frame, """
-        const village = phonePlay || appleTouch ? watchVillage(i, g, c, _, pD, (pos, forward) => {
-            if (!pos) return We(false);
-            He(pos, forward, !!pD()?.inside(pos));
+        function recoverPlayer(pos, forward) {
+            if (!pos) {
+                placePlayer(false);
+                _.setInterior(false, undefined, true);
+                _.reset(g);
+                f.reset(g.renderNormal, g.renderForward);
+                Ne.reset(g.renderPosition, g.renderNormal, Fe);
+            } else He(pos, forward, !!pD()?.inside(pos));
             w.reset(g.position, g.normal, g.forward);
-        }, () => {
+        }
+        const village = phonePlay || appleTouch ? watchVillage(i, g, c, _, pD, recoverPlayer, () => {
             Re();
             return E.persistenceAvailable && D.persistenceAvailable && E.hasProgress;
-        }) : null;
+        }, P.simplify ? () => {
+            P.simplify();
+            recoverPlayer(null);
+        } : null) : null;
         if (graphicsParams.has("graphicsRetry") && graphicsParams.get("resume") === "1" &&
             E.hasProgress && !E.invalidSave && !$.started) $.onStart();
     """ + frame)
@@ -296,24 +311,30 @@ def checkout_files():
     }
 
 
-def export_files():
-    runtime = game.resources.local_files("runtime")
-    runtime["python_stdlib.zip"] = mobile_stdlib(runtime["python_stdlib.zip"])
-    data = game.python_files(checkout_files(), runtime=runtime)
-    for name in ("CPython-LICENSE.txt", "Pyodide-LICENSE.txt"):
-        data["runtime/" + name] = runtime[name]
-    for name in ("phone.css", "phone.js", "credits.html"):
-        data[name] = (HERE / name).read_bytes()
-    script = mobile_bundle(data[game.BUNDLE].decode())
-    script, html = prepare_scene(data, script, data["index.html"].decode())
-    data[game.BUNDLE] = script.encode()
-    version = hashlib.sha256(data[game.BUNDLE]).hexdigest()[:12]
+def build_entry(data, bundle, edition):
+    """Prepare the same models and controls for both game engines."""
+    script = data[game.BUNDLE].decode()
+    html = data["index.html"].decode()
+    if bundle != game.BUNDLE:
+        # Use the supplied JS rules on iOS. No Pyodide download or Python
+        # proxies in the physics, navigation and camera update loop.
+        script = prepare_shaders(script)
+        html = replace_once(html, "</head>", '<link rel="preload" as="fetch" '
+                            'href="./textures/world-atlas.webp" crossorigin>\n</head>')
+        script = replace_once(script, "e.querySelector(`.load-slow`)",
+                              "e.querySelector(`.load-slow,.retry-load:not([hidden])`)")
+        failure = "tB().catch(e=>{console.error(e)"
+        script = replace_once(script, failure, failure + ",showStartupFailure()")
+        script += "\nfunction showStartupFailure(){ dispatchEvent(new Event('chaoshan:startup-failed')); }"
+    script, html = prepare_scene(data, mobile_bundle(script), html)
+    data[bundle] = script.encode()
+    version = hashlib.sha256(data[bundle]).hexdigest()[:12]
     entry = re.escape(game.BUNDLE) + r'(?:\?v=[a-f0-9]+)?(?=")'
-    html, count = re.subn(entry, f"{game.BUNDLE}?v={version}", html)
+    html, count = re.subn(entry, f"{bundle}?v={version}", html)
     if count != 1:
         raise ValueError("Expected one game module in index.html")
     html = re.sub(r' +<[^\n]+gamejam/theme\.[^\n]+', '', html)
-    html = html.replace('Game Jam Edition', 'Python').replace('</head>', """
+    html = html.replace('Game Jam Edition', edition).replace('</head>', """
     <meta name="robots" content="noindex,nofollow">
     <link rel="stylesheet" href="/phone.css">
     </head>""")
@@ -321,8 +342,23 @@ def export_files():
     for name in ("phone.css", "phone.js"):
         digest = hashlib.sha256(data[name]).hexdigest()[:12]
         html = replace_once(html, f'"/{name}"', f'"/{name}?v={digest}"')
-    data['play.html'] = html.encode()
-    data['index.html'] = opening_page(script)
+    return html.encode()
+
+
+def export_files():
+    runtime = game.resources.local_files("runtime")
+    runtime["python_stdlib.zip"] = mobile_stdlib(runtime["python_stdlib.zip"])
+    source = checkout_files()
+    for name in ("phone.css", "phone.js", "credits.html"):
+        source[name] = (HERE / name).read_bytes()
+    data = game.python_files(source, runtime=runtime)
+    for name in ("CPython-LICENSE.txt", "Pyodide-LICENSE.txt"):
+        data["runtime/" + name] = runtime[name]
+    data['play.html'] = build_entry(data, game.BUNDLE, 'Python')
+    touch_bundle = 'assets/index-touch.js'
+    data['touch.html'] = build_entry(source, touch_bundle, 'Mobile')
+    data[touch_bundle] = source[touch_bundle]
+    data['index.html'] = opening_page(data[game.BUNDLE].decode())
     for name, content in data.items():
         if name.startswith('gamejam/') or name in {'sw.js', 'asset_manifest.txt'}:
             continue
