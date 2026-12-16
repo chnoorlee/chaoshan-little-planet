@@ -21,7 +21,10 @@ import resources
 
 HERE = Path(__file__).resolve().parent
 BUNDLE = "assets/index-pgfQKboG.js"
-KNOWN_BUILD = "752a33b70eee577b47dc76974198849f3490536c17094ecd67af2105331222b8"
+KNOWN_BUILDS = {
+    "752a33b70eee577b47dc76974198849f3490536c17094ecd67af2105331222b8",  # Original archive
+    "2fc71db07aff18fd506f517ffec585b2b46024e32137aec4bd5a12445e568641",  # Updated web credits
+}
 SOURCES = ("motion", "progress", "story", "festival", "field")
 PORT = {"html": 18762, "python": 18763}
 TYPES = {".js": "text/javascript", ".mjs": "text/javascript", ".wasm": "application/wasm",
@@ -35,7 +38,7 @@ def original_files():
 
 def python_files(original):
     files = original.copy()
-    if hashlib.sha256(files.get(BUNDLE, b"")).hexdigest() != KNOWN_BUILD:
+    if hashlib.sha256(files.get(BUNDLE, b"")).hexdigest() not in KNOWN_BUILDS:
         raise ValueError("游戏构建与移植版本不匹配。请使用原始 test_local.zip。")
     source = files[BUNDLE].decode("utf8")
     for module in (motion_patch, story_patch, progress_patch, field_patch):
