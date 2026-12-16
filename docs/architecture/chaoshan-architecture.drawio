@@ -927,7 +927,7 @@
         <mxCell id="s11" parent="1" vertex="1" value="" style="shape=rectangle;rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#006B60;strokeColor=none;strokeWidth=1.5;">
           <mxGeometry x="42" y="862" width="6" height="21" as="geometry" />
         </mxCell>
-        <mxCell id="s12" parent="1" vertex="1" value="实线表示调用，虚线表示返回结果。各分支按条件执行，图中省略与这些调用无关的渲染步骤。" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=19;fontStyle=1;fontColor=#142F40;">
+        <mxCell id="s12" parent="1" vertex="1" value="上方实线表示调用，虚线表示返回结果。下方按执行顺序展示招募成功后如何保存进度。" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=19;fontStyle=1;fontColor=#142F40;">
           <mxGeometry x="62" y="850" width="1280" height="42" as="geometry" />
         </mxCell>
         <mxCell id="s13" parent="1" vertex="1" value="CHAOSHAN   /   PYTHON" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=15;fontStyle=1;fontColor=#496375;">
