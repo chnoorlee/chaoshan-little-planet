@@ -18,6 +18,7 @@ import motion_patch
 import progress_patch
 import story_patch
 import resources
+import startup
 
 HERE = Path(__file__).resolve().parent
 BUNDLE = "assets/index-pgfQKboG.js"
@@ -36,7 +37,7 @@ def original_files():
     return resources.local_files("game")
 
 # 准备 Python 版要用的文件。先核对脚本版本，避免在不匹配的游戏里替换错方法。
-def python_files(original):
+def python_files(original: dict[str, bytes], *, runtime: dict[str, bytes] | None = None) -> dict[str, bytes]:
     files = original.copy()
     if hashlib.sha256(files.get(BUNDLE, b"")).hexdigest() not in KNOWN_BUILDS:
         raise ValueError("游戏构建与移植版本不匹配。请使用原始 test_local.zip。")
@@ -53,10 +54,9 @@ def python_files(original):
     files[BUNDLE] = (boot + "\n" + source).encode("utf8")
     for name in SOURCES:  # 例如浏览器请求 /logic/field.py 时，能读到本目录的 field.py。
         files[f"logic/{name}.py"] = (HERE / f"{name}.py").read_bytes()
-    runtime = resources.local_files("runtime")
-    for name in ["pyodide.mjs", "pyodide.asm.js", "pyodide.asm.wasm",
-                 "pyodide-lock.json", "python_stdlib.zip"]:
-        files["runtime/" + name] = runtime[name]
+    if runtime is None:
+        runtime = resources.local_files("runtime")
+    startup.prepare(files, BUNDLE, runtime)
     return files  # 返回“访问路径 → 文件内容”的字典。
 
 # 浏览器请求一个文件时，只在准备好的字典里查找。查不到就返回 404。
@@ -73,7 +73,8 @@ class GameRequest(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", mime)
         self.send_header("Content-Length", str(len(data)))
-        self.send_header("Cache-Control", "no-store")
+        cache = "private, max-age=31536000, immutable" if key.startswith("static/") else "no-store"
+        self.send_header("Cache-Control", cache)
         self.end_headers()
         if body:
             try:

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#231913">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>潮汕小星球 · Chaoshan Little Planet — Python</title>
+  <style>
+    html, body { margin: 0; overflow: hidden; overscroll-behavior: none; background: #231913; }
+    body {
+      position: fixed;
+      inset: 0;
+      inset: env(safe-area-inset-top) env(safe-area-inset-right)
+             env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+    iframe.rotated { left: 100%; transform: rotate(90deg); }
+  </style>
+</head>
+<body>
+  <script>
+    const frame = document.createElement("iframe");
+    const touch = matchMedia("(pointer: coarse)");
+
+    // Rotate the viewport as a unit so canvas picking and touch controls share coordinates.
+    function fitGame() {
+      const {clientWidth: width, clientHeight: height} = document.body;
+      if (!width || !height) return;
+      const rotate = touch.matches && height > width;
+      frame.classList.toggle("rotated", rotate);
+      frame.width = rotate ? height : width;
+      frame.height = rotate ? width : height;
+    }
+
+    async function startLandscape(event) {
+      if (!touch.matches || !event.isTrusted || !event.target.closest(".begin-button")) return;
+      try {
+        if (document.fullscreenEnabled && !document.fullscreenElement) {
+          await document.documentElement.requestFullscreen();
+        }
+      } catch { /* Embedded browsers may forbid fullscreen. */ }
+      try {
+        await screen.orientation?.lock?.("landscape");
+      } catch { /* The rotated viewport also works with system rotation locked. */ }
+    }
+
+    frame.title = document.title;
+    frame.addEventListener("load", () => {
+      const game = frame.contentDocument;
+      if (!game) return;
+      function syncLanguage() {
+        const lang = game.documentElement.lang || "zh-CN";
+        document.documentElement.lang = lang;
+        frame.title = lang.startsWith("en") ? "Chaoshan Little Planet" : "潮汕小星球";
+      }
+      syncLanguage();
+      new MutationObserver(syncLanguage).observe(game.documentElement, {attributeFilter: ["lang"]});
+      // Let the game start audio before fullscreen consumes the user's gesture.
+      game.addEventListener("click", startLandscape);
+      if (!touch.matches) frame.contentWindow.focus();
+    });
+    fitGame();
+    new ResizeObserver(fitGame).observe(document.body);
+    frame.src = "/play.html" + location.search + location.hash;
+    document.body.append(frame);
+  </script>
+</body>
+</html>
