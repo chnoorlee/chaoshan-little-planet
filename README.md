@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/PLAY.md">图解玩法</a> · <a href="#本地运行">本地运行</a> · <a href="#python-桌面版架构">代码架构图</a> · <a href="#阿鸿入队与跟随流程">游戏流程图</a> · <a href="#离线重放">离线重放</a>
+  <a href="docs/PLAY.md">图解玩法</a> · <a href="#本地运行">本地运行</a> · <a href="docs/architecture/">技术架构与模块调用图集</a> · <a href="#python-桌面版架构">桌面架构图</a> · <a href="#阿鸿入队与跟随流程">游戏流程图</a> · <a href="#离线重放">离线重放</a>
 </p>
 
 ## 第一站，去骑楼街找阿豪
@@ -62,6 +62,14 @@ Windows 装有 Python 和 Tk 时，也可以在解压后双击 `PLAY.cmd` 选择
 - 用 `python serve.py 8080` 预览静态站点，打开 [本机网页](http://127.0.0.1:8080/)。可加 `?lang=zh`、`?lang=en` 或 `?skipintro=1` 切换语言或跳过序章。
 
 </details>
+
+## 技术架构与模块调用
+
+[十张图逐页看源码](docs/architecture/) · [课堂演示 PPTX](docs/architecture/chaoshan-architecture.pptx) · [带书签的 PDF](docs/architecture/chaoshan-architecture.pdf) · [可编辑 draw.io 合集](docs/architecture/chaoshan-architecture.drawio)
+
+[![潮汕小星球技术总览，含浏览器架构、交还狮头鹅的调用时序、五个 Python 模块与主线流程。](docs/architecture/figures/01-overview.png)](docs/architecture/)
+
+想追踪一次按键会运行哪些代码，可以先看[模块调用关系图](docs/architecture/figures/03-call-graph.png)，再沿着[互动流程](docs/architecture/figures/07-interaction.png)看阿海如何入队。图集还包括扫码启动、球面跟随、主线分支、小游戏和存档恢复。
 
 ## Python 桌面版架构
 

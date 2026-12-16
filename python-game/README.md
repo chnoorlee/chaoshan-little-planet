@@ -38,6 +38,8 @@ python game.py
 
 ## 看代码
 
+[技术架构与模块调用图集](../docs/architecture/) · [主循环调用图](../docs/architecture/figures/03-call-graph.png) · [函数调用矩阵](../docs/architecture/figures/04-module-calls.png) · [课堂演示 PPTX](../docs/architecture/chaoshan-architecture.pptx) · [整册 PDF](../docs/architecture/chaoshan-architecture.pdf)
+
 [从阿鸿入队开始读 Python](CODE_GUIDE.md) · 用入队、找鹅和转弯三个例子，跟着中文注释看函数的输入、判断和结果。
 
 | 图解 | 高清图片 | 单页 PDF | 可编辑源图 | English |
