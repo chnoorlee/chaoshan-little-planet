@@ -3,11 +3,11 @@
 <p align="center">今晚，阿鸿最后一次当头槌。天黑前，陪他走街串巷，把少年英歌队的六个人喊齐。</p>
 
 <p align="center">
-  <strong><a href="https://chaoshan-play.vercel.app/?lang=zh">在线试玩</a></strong> · <a href="https://chaoshan-play.vercel.app/?lang=en">Play in English</a> · <a href="https://github.com/chnoorlee/chaoshan-little-planet/releases/tag/python-v1.0.0">Windows 下载</a>
+  <strong><a href="https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1">在线试玩</a></strong> · <a href="https://chaoshan-play.vercel.app/?lang=en">Play in English</a> · <a href="https://github.com/chnoorlee/chaoshan-little-planet/releases/tag/python-v1.0.0">Windows 下载</a>
 </p>
 
 <p align="center">
-  <a href="https://chaoshan-play.vercel.app/"><img src="docs/media/play-title.jpg" width="68%" alt="点击试玩。潮汕小星球标题画面，左侧是出门去，右侧是环绕小星球的街巷。"></a><a href="https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1"><img src="docs/figures/play-qr.png" width="31%" alt="扫码或点击进入潮汕小星球微信兼容版"></a><br>
+  <a href="https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1"><img src="docs/media/play-title.jpg" width="68%" alt="点击试玩。潮汕小星球标题画面，左侧是出门去，右侧是环绕小星球的街巷。"></a><a href="https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1"><img src="docs/figures/play-qr.png" width="31%" alt="扫码或点击进入潮汕小星球微信兼容版"></a><br>
   点击左图试玩，或用微信扫码进入兼容版。手机建议横屏游玩。
 </p>
 
