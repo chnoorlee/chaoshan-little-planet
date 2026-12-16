@@ -42,13 +42,10 @@ var TR = class extends SaveMirror {
   constructor(storage = pyLocalStorage()) {
     super(storage, xR, PY.progress.Pose);
   }
-  get introCompleted() { return this.state.introCompleted; }
-  get hasProgress() { return this.introCompleted || this.state.pose !== null; }
   get pose() {
     const p = this.state.pose;
     return p ? {position: [...p.position], forward: [...p.forward]} : null;
   }
-  completeIntro() { this.model.complete_intro(); this.persist(); }
   savePose(position, forward) { this.model.save_pose(position, forward); this.persist(); }
 }"""
 
@@ -59,11 +56,8 @@ var vz = class extends SaveMirror {
     this.invalidSave = this.model.invalid_save;
   }
   get recruited() { return this.state.recruited; }
-  get found() { return this.state.found; }
   get flagList() { return this.state.flags; }
   get scores() { return this.state.scores; }
-  get nickname() { return this.state.nickname; }
-  get fullname() { return this.state.fullname; }
   get things() { return this.state.things; }
   get badges() { return this.state.badges; }
   get visited() { return this.state.visited; }
@@ -81,13 +75,9 @@ var vz = class extends SaveMirror {
   visit(id) { return this.commit(this.model.visit(id)); }
   markSeen(ids) { this.commit(this.model.mark_seen(ids)); }
   flag(id) { this.commit(this.model.flag(id)); }
-  unflag(id) { this.commit(this.model.unflag(id)); }
   recruit(id) { this.commit(this.model.recruit(id)); }
-  find(id) { this.commit(this.model.find(id)); }
   score(key, value) { this.model.score(key, value); this.persist(); }
-  setNames(nick, full) { this.model.set_names(nick, full); this.persist(); }
   restart() { super.restart(); this.persist(); }
-  snapshot() { return JSON.parse(this.model.dumps()); }
 }"""
 
 

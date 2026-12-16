@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="#游戏截图">游戏截图</a> · <a href="docs/PLAY.md">图解玩法</a> · <a href="#本地运行">本地运行</a> · <a href="docs/architecture/">技术架构与模块调用图集</a> · <a href="#python-桌面版架构">桌面架构图</a> · <a href="#阿鸿入队与跟随流程">游戏流程图</a> · <a href="#离线重放">离线重放</a>
+  <a href="#游戏截图">游戏截图</a> · <a href="docs/PLAY.md">图解玩法</a> · <a href="#本地运行">本地运行</a> · <a href="docs/architecture/">技术架构与模块调用图集</a> · <a href="#python-桌面版架构">桌面架构图</a> · <a href="#阿鸿入队与跟随流程">游戏流程图</a>
 </p>
 
 ## 游戏截图
@@ -255,38 +255,13 @@ Windows 装有 Python 和 Tk 时，也可以在解压后双击 `PLAY.cmd` 选择
 
 ## 阿鸿入队与跟随流程
 
-**拐过街角，阿鸿为什么会跟着转弯？** 新游戏里，按 **E** 读完开场对话，[`recruit("ahong")`](python-game/progress.py#L137) 把阿鸿加入名单。按 **W** 往前走，再按 **A** 转弯。阿鸿会沿着你走过的路线跟上来。
+**拐过街角，阿鸿为什么会跟着转弯？** 新游戏里，按 **E** 读完开场对话，[`recruit("ahong")`](python-game/progress.py#L130) 把阿鸿加入名单。按 **W** 往前走，再按 **A** 转弯。阿鸿会沿着你走过的路线跟上来。
 
 ![阿鸿入队与跟随流程图。主角移动后，程序判断是否追加轨迹点。两条分支都会继续计算跟随目标、更新阿鸿的位置并绘制下一帧。](docs/figures/python-workflow.png)
 
 [高清流程图](docs/figures/python-workflow.png) · [单页 PDF](docs/figures/python-workflow.pdf) · [draw.io 源图](docs/figures/python-workflow.drawio) · [English](docs/figures/python-workflow-en.svg) · [中文代码阅读指南](python-game/CODE_GUIDE.md)
 
-从右上角的「移动主角」开始看这一帧。[`move()`](python-game/motion.py#L218) 更新主角位置，[`record()`](python-game/field.py#L69) 在主角离上一个轨迹点至少 0.1 个单位时追加新点。即使这一帧没有新点，[`follow()`](python-game/field.py#L98) 仍会调用 [`sample()`](python-game/field.py#L75)，从最新记录点沿原路回退 1 个单位，算出阿鸿要走向的目标。可以用[转弯测试](python-game/test_replay.py#L25)核对这个坐标。
-
-## 离线重放
-
-只想验证队友跟随算法，可以直接在仓库根目录运行。两条命令都只用 Python 标准库。
-
-```bash
-python python-game/replay.py
-python -m unittest discover -s python-game
-```
-
-默认路线共 90 帧，6 名队员合计查询 540 次。两种查找方法得到的目标坐标一致，`max_position_error` 为 `0.0`。[重放实验](python-game/REPLAY.md)比较的是距离字段的读取次数，不能据此推断帧率。
-
-<details>
-<summary>仓库目录与测试工具</summary>
-
-| 要找的内容 | 入口 |
-| --- | --- |
-| Python 玩法、启动器和测试 | [python-game/](python-game/) |
-| 网页入口与构建文件 | [index.html](index.html) · [assets/](assets/) · [gamejam/](gamejam/) |
-| 场景与收藏 | [模型](models/) · [地面](ground/) · [贴图](textures/) · [插画卡](cards/) · [声音](audio/) |
-| 资源与页面存档 | [资源清单](asset_manifest.txt) · [原页面存档](bilibili_shell.html) |
-| 浏览器检查 | [本地加载](test_local.py) · [玩法与语言](play_test.py) · [触屏](mobile_test.py) · [线上试玩](live_test.py) |
-| 图文资料 | [游戏截图](docs/media/) · [截图脚本](final_shots.py) · [架构图与流程图](docs/figures/) · [提交材料](docs/submission/) |
-
-</details>
+从右上角的「移动主角」开始看这一帧。[`move()`](python-game/motion.py#L192) 更新主角位置，[`record()`](python-game/field.py#L69) 在主角离上一个轨迹点至少 0.1 个单位时追加新点。即使这一帧没有新点，[`follow()`](python-game/field.py#L98) 仍会调用 [`sample()`](python-game/field.py#L75)，从最新记录点沿原路回退 1 个单位，算出阿鸿要走向的目标。
 
 ## 署名与使用范围
 

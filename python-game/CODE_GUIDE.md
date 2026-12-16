@@ -6,8 +6,8 @@
 
 | 画面里的事 | 直接跳到 | 先关注什么 |
 | --- | --- | --- |
-| 阿鸿加入队伍 | [progress.py:137](progress.py#L137) | `recruit` 返回成功与否，`_add` 负责更新名单 |
-| 按 W，人物向前走 | [motion.py:218](motion.py#L218) | `move` 读取方向，`advance` 推进时间，`sync` 更新画面上的角色 |
+| 阿鸿加入队伍 | [progress.py:130](progress.py#L130) | `recruit` 返回成功与否，`_add` 负责更新名单 |
+| 按 W，人物向前走 | [motion.py:192](motion.py#L192) | `move` 读取方向，`advance` 推进时间，`sync` 更新画面上的角色 |
 | 转弯时阿鸿跟了过来 | [field.py:98](field.py#L98) | `follow` 先找目标点，再让队员靠近它 |
 | 接到任务去找鹅 | [story.py:179](story.py#L179) | `plan` 返回任务字典，里面的 `objective` 决定箭头指向哪里 |
 | 敲击英歌鼓点 | [festival.py:74](festival.py#L74) | `tap` 找最近的一拍，`judge` 记录这一拍有没有敲中 |
@@ -15,7 +15,7 @@
 
 ## 1. 阿鸿已经入队，再招募他一次会怎样？
 
-先看 [recruit](progress.py#L137)，再看它调用的 [_add](progress.py#L105)。把 `self` 理解为「当前这份进度」。`self.state` 是一本用字典做的手帖，`"recruited"` 是其中一页的名字，这页上写着已经入队的角色列表。
+先看 [recruit](progress.py#L130)，再看它调用的 [_add](progress.py#L105)。把 `self` 理解为「当前这份进度」。`self.state` 是一本用字典做的手帖，`"recruited"` 是其中一页的名字，这页上写着已经入队的角色列表。
 
 在本目录的终端输入 `python`，按回车。把下面的代码粘贴到出现 `>>>` 的窗口里试试。这只会在内存中建一份练习进度，不会碰到游戏存档。
 
@@ -53,11 +53,13 @@ print(after["objective"])
 
 看 [objective](story.py#L71) 里几个 `if` 的顺序。抱起鹅后，`ahai.asked` 这条记录还在。程序先检查手里有没有鹅，一旦命中就 `return`，后面的找鹅条件便不会再执行。最后一个参数 `False` 表示还没听到妈妈喊你回家。
 
+看完这两个例子，在 Python 窗口输入 `exit()` 回到终端。
+
 ## 3. 为什么同时按 W 和 D 不会走得更快？
 
-读 [move](motion.py#L218) 时，先看 `amount` 和 `direction`。一个管用多大力，一个管往哪儿走。如果只按 W，输入可以写成 `(0, 1)`，长度是 1。同时按 W 和 D，输入变成 `(1, 1)`，长度约为 1.41。代码用 `min(1, ...)` 把输入强度限制在 1 以内，再用 `normalize()` 把斜向的方向向量长度也调到 1。这样同时按两个键只会改变方向。
+读 [move](motion.py#L192) 时，先看 `amount` 和 `direction`。一个管用多大力，一个管往哪儿走。如果只按 W，输入可以写成 `(0, 1)`，长度是 1。同时按 W 和 D，输入变成 `(1, 1)`，长度约为 1.41。代码用 `min(1, ...)` 把输入强度限制在 1 以内，再用 `normalize()` 把斜向的方向向量长度也调到 1。这样同时按两个键只会改变方向。
 
-接着看 [advance](motion.py#L165)。`dt` 表示这帧过去了多少秒。物理计算每次只推进 1/60 秒。如果从零开始攒了 1/30 秒，就可以连续算两步。最后 [sync](motion.py#L178) 把算出的结果用在屏幕上的人物模型上。
+接着看 [advance](motion.py#L142)。`dt` 表示这帧过去了多少秒。物理计算每次只推进 1/60 秒。如果从零开始攒了 1/30 秒，就可以连续算两步。最后 [sync](motion.py#L153) 把算出的结果用在屏幕上的人物模型上。
 
 ## 4. 阿鸿怎么知道在哪儿转弯？
 
@@ -77,7 +79,7 @@ print(after["objective"])
 (0, 0, 1) ───── (2, 0, 1) 拐角，累计 2
 ```
 
-这就是 [转弯测试](test_replay.py#L25) 使用的路线。实际轨迹可能有很多点，`sample` 利用累计路程从小到大的顺序做二分查找，直到找到夹住目标的两个点。3 正好在 2 和 4 的中间，所以插值权重是 0.5。
+实际轨迹可能有很多点，`sample` 利用累计路程从小到大的顺序做二分查找，直到找到夹住目标的两个点。3 正好在 2 和 4 的中间，所以插值权重是 0.5。
 
 ## 三种容易混淆的结果
 
@@ -92,15 +94,3 @@ print(after["objective"])
 电脑上的 [game.py](game.py) 先用 [resources.py](resources.py) 检查游戏文件，再启动本机服务。浏览器用 [boot.js](boot.js) 启动 Pyodide，让五个 Python 玩法模块在浏览器里运行。按住 W 时，JavaScript 把方向交给 Python，Python 更新角色的位置和朝向，Three.js 把人物画在新的位置。每走一步都能在窗口里算完，无须把每帧坐标传回本机服务。
 
 文件名以 `_patch.py` 结尾的文件负责把场景里的方法接到 Python。里面三引号包起来的那段是要交给浏览器的 JavaScript。想看跟队算法，直接读 [field.py](field.py#L75) 就行。
-
-## 自己验证
-
-在上面的 Python 窗口输入 `exit()` 回到终端，再在本目录运行以下命令。
-
-```text
-python -m unittest -v test_replay.ReplayTests.test_corner_has_an_independent_expected_target
-python replay.py
-python -m unittest discover
-```
-
-第一行只检查上面的拐角。第二行让两种查找方法在同一条路上各找 540 次目标。默认样本中，顺序查找读了 9,449 次累计路程，二分查找读了 3,838 次，目标坐标最大差值为 0。这说明这条路上查找所需的读取次数减少了，帧率还得另测。第三行运行当前目录的全部测试。

@@ -1,8 +1,8 @@
 """Story journal and spherical player pose for Chaoshan Little Planet.
 
 Port of the uploaded Game Jam build's two save models. They share a version
-number but use different keys and reset rules. This module has no browser
-dependency, so the same rules can be tested with ordinary CPython.
+number but use different keys and reset rules. The browser stores each
+model as a JSON string in local storage.
 """
 import json
 import math
@@ -127,23 +127,8 @@ class Progress(SaveModel):
     def flag(self, event):
         return self._add("flags", event)  # 例如聊完后记下 ahai.asked，story.py 据此提示找鹅。
 
-    def unflag(self, event):
-        flags = self.state["flags"]
-        if event not in flags:
-            return False
-        flags.remove(event)
-        return True
-
     def recruit(self, member):
         return self._add("recruited", member)  # 阿鸿首次入队返回 True，重复招募返回 False。
-
-    def find(self, member):
-        if not self._add("found", member):
-            return False
-        scores = self.state["scores"]
-        scores.setdefault("firstFound", member)  # 只有第一次找到伙伴时才写这个键。
-        scores["lastFound"] = member
-        return True
 
     def score(self, key, value):
         self.state["scores"][key] = value
@@ -193,9 +178,6 @@ class Pose(SaveModel):
         self.restart()
         if raw:
             self.state = read_pose(raw) or self.state  # 位置存档损坏时沿用初始状态。
-
-    def complete_intro(self):
-        self.state["introCompleted"] = True
 
     def save_pose(self, position, forward):  # 复制这一刻的坐标和朝向，避免后续移动改变存档。
         self.state["pose"] = {"position": list(position), "forward": list(forward)}

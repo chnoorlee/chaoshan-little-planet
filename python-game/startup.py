@@ -77,5 +77,9 @@ def prepare(files, bundle, runtime):
     theme = "gamejam/theme.js"
     intro = replace_once(files[theme], b"setTimeout(reveal, 900);", b"reveal();")
     intro = replace_once(intro, b"setTimeout(reveal, 600);", b"reveal();")
+    # Older verified archives expose a debug API at the end of the theme.
+    intro, legacy, _ = intro.partition("  // 便于自动化测试 / 手动调试".encode())
+    if legacy:
+        intro = intro.rstrip() + b"\n})();\n"
     # Never cover a slow first frame or hide the retry button with the intro.
     files[theme] = replace_once(intro, b"setTimeout(reveal, 20000);", b"")

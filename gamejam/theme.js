@@ -136,10 +136,8 @@
     var tab = el("button", "gj-tab");
     tab.type = "button";
     tab.setAttribute("aria-label", t("打开六条缘线", "Open the six threads of fate"));
-    tab.innerHTML = "";
-    var char = el("span", "gj-tab-char", t("缘", "缘"));
     var count = el("span", "gj-tab-count", "0/6");
-    tab.appendChild(char);
+    tab.appendChild(el("span", "gj-tab-char", "缘"));
     tab.appendChild(count);
     tab.addEventListener("click", function () {
       if (panelOpen) hidePanel(); else showPanel();
@@ -191,7 +189,6 @@
 
     var foot = el("div", "gj-panel-foot");
     var note = el("p", "gj-theme-note");
-    note.setAttribute("data-gj-note", "1");
     foot.appendChild(note);
 
     var replay = el("button", "gj-replay", t("再看一遍缘起", "Replay the opening"));
@@ -204,7 +201,7 @@
     document.body.appendChild(panel);
     document.body.appendChild(tab);
 
-    return { tab: tab, count: count, char: char, mask: mask, panel: panel, list: list, note: note };
+    return { tab: tab, count: count, mask: mask, panel: panel, list: list, note: note };
   }
 
   function showPanel() {
@@ -271,7 +268,6 @@
 
     if (force || getLang() !== refs.lastLang) {
       refs.lastLang = getLang();
-      refs.char.textContent = t("缘", "缘");
       refs.tab.setAttribute("aria-label", t("打开六条缘线", "Open the six threads of fate"));
       refs.panel.setAttribute("aria-label", t("六条缘线", "Six Threads of Fate"));
       refs.panel.querySelector(".gj-panel-title").textContent = t("六条缘线", "Six Threads of Fate");
@@ -369,13 +365,4 @@
   } else {
     init();
   }
-
-  // 便于自动化测试 / 手动调试
-  window.__GJ__ = {
-    open: showPanel,
-    close: hidePanel,
-    intro: showPrologue,
-    friends: FRIENDS,
-    recruited: readRecruited
-  };
 })();

@@ -36,9 +36,7 @@ def patch(source):
         newRound(){ this.cardHis.classList.remove('flip','shake'); this.hooks.round?.() }
         finishCards(){ this.hooks.finish({me:this.me,him:this.him}) }
     """)
-    source = between(source, 'JR=class{root;', 'get period(){', 'layoutLevel(){', """
-        get period(){ return PY.festival.period(this.level,this.speed) }
-    """)
+    source = between(source, 'JR=class{root;', 'get period(){', 'layoutLevel(){', '')
     source = between(source, 'JR=class{root;', 'press(){', '},YR=[.2,.5,.8]', """
         press(){ PY.festival.tap(this) }
         update(dt){ PY.festival.rhythm_tick(this,dt) }
@@ -53,7 +51,6 @@ def patch(source):
         }
     """)
     source = between(source, 'QR=class{root;', 'cupUnder(){', 'render(){', """
-        cupUnder(){ return PY.festival.cup_under(this.spout) }
         press(){ PY.festival.pour(this) }
         message(key){ this.messageEl.textContent=Q('tea.'+key) }
     """)
@@ -63,7 +60,6 @@ def patch(source):
     source = between(source, 'Yz=class{trail=', 'reset(e,t,n){', 'join(e,t){', """
         reset(p,n,f){ PY.field.reset(this,p,n,f) }
         addPoint(p,n,d){ this.trail.push({p,n,d}) }
-        push(p,n){ PY.field.push(this,p,n) }
         record(p,n){ PY.field.record(this,p,n) }
         sample(distance,p,n){ PY.field.sample(this,distance,p,n) }
         slot(i,p,n){ this.sample(1+i*Gz,p,n) }

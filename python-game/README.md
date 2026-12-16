@@ -54,13 +54,3 @@ python game.py
 | [motion.py](motion.py) 和 [field.py](field.py) | 角色在球面上的移动、队伍轨迹采样、导航和时钟。 |
 | [story.py](story.py) 和 [progress.py](progress.py) | 任务、可用互动、队员及存档。 |
 | [festival.py](festival.py) | 捶牛肉丸、练对槌和冲工夫茶的互动判定。 |
-| [replay.py](replay.py) | 用同一条行走轨迹核对线性查找和实际使用的二分查找。 |
-
-## 不加载 3D 场景也能做的实验
-
-```text
-python replay.py --output result.json
-python -m unittest discover -v
-```
-
-详见 [REPLAY.md](REPLAY.md)。这项实验直接调用游戏的 `field.sample()`，衡量查找距离字段的读取次数。原作就有二分查找，实验没有测量帧率。不同设备和调度时机仍可能影响气泡与人物朝向。

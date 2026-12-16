@@ -10,7 +10,6 @@ from math import ceil, isfinite
 STEP = 1 / 60  # 一次物理计算推进 1/60 秒，画面可以按不同帧率刷新。
 SKIN = 0.0003
 MIN_GROUND_DOT = 0.7  # 地面法线和头顶方向越接近，点积越接近 1。陡墙不能当路走。
-GRACE_TIME = 0.075  # 物理层预留了 75 毫秒的起跳宽限期，当前玩法没有开放跳跃。
 PROBE_LIFT = 0.025
 SNAP_DISTANCE = 0.05
 
@@ -33,7 +32,6 @@ def _probe(body, lift, distance):
 def find_support(body, initial):
     lift = body.radius if initial else PROBE_LIFT
     hit = _probe(body, lift, max(8, body.height * 4))
-    body.support = hit
     if body.grounded:
         body.jumpHeight = 0
     elif hit:
@@ -43,7 +41,6 @@ def find_support(body, initial):
             and body.velocity.dot(body.up) <= 0.02
             and hit.distance - lift < (0.03 if initial else 0.004)):
         body.grounded = True
-        body.groundNormal.copy(hit.normal)
         body.jumpHeight = 0
 
 
@@ -52,20 +49,14 @@ def reset_body(body, position):
     body.up.copy(position).normalize()
     body.velocity.setScalar(0)
     body.accumulator = 0
-    body.jumpPending = False
     body.jumpHeight = 0
-    body.traveled = 0
-    normal = _resolve(body)
-    body.grounded = bool(normal)
-    if normal:
-        body.groundNormal.copy(normal)
+    body.grounded = bool(_resolve(body))
     find_support(body, True)
-    body.coyote = GRACE_TIME if body.grounded else 0
     body.previousPosition.copy(body.position)
 
-# 下小台阶时让双脚贴住地面，正在向上跳时直接退出。
+# 下小台阶时让双脚贴住地面，人物正在上升时直接退出。
 def stick_to_ground(body):
-    """Snap down small drops while walking. Leave an upward jump alone."""
+    """Snap down small drops while walking."""
     if body.velocity.dot(body.up) > 0.5:
         return
     hit = _probe(body, PROBE_LIFT, PROBE_LIFT + SNAP_DISTANCE)
@@ -84,7 +75,6 @@ def stick_to_ground(body):
     if fall < 0:
         body.velocity.addScaledVector(body.up, -fall)
     body.grounded = True
-    body.groundNormal.copy(hit.normal)
     body.jumpHeight = 0
 
 # 在前方由近到远试三个落脚点。找到矮台阶就调整传入的方向，并返回 True。
@@ -108,7 +98,7 @@ def auto_step(body, direction):
 def tick(body, amount, sprint, geo):
     """Advance by exactly one 60 Hz physics tick on the spherical world."""
     position, velocity, up = body.position, body.velocity, body.up
-    start, old_up = position.clone(), up.clone()
+    old_up = up.clone()
     was_grounded = body.grounded
     up.copy(position).normalize()  # 球心指向脚下的方向，就是这里的“上”。
 
@@ -120,14 +110,6 @@ def tick(body, amount, sprint, geo):
     else:
         velocity.setScalar(0)
     velocity.addScaledVector(up, vertical)
-    # coyote 记录起跳宽限期还剩几秒。跳过一次就清零，防止在空中再跳。
-    body.coyote = GRACE_TIME if body.grounded else max(0, body.coyote - STEP)
-    if body.jumpPending:
-        if body.coyote > 0:
-            velocity.addScaledVector(up, 6.3 - velocity.dot(up))
-            body.grounded = False
-            body.coyote = 0
-        body.jumpPending = False
 
     amount = max(0, min(1, amount))
     stepping = False
@@ -148,24 +130,17 @@ def tick(body, amount, sprint, geo):
     for _ in range(parts):
         up.copy(position).normalize()
         position.addScaledVector(velocity, STEP / parts)
-        normal = _resolve(body)
-        if normal:
+        if _resolve(body):
             body.grounded = True
-            body.groundNormal.copy(normal)
 
     up.copy(position).normalize()
     find_support(body, False)
     if was_grounded and not body.grounded:
         stick_to_ground(body)
-    delta = position.clone().sub(start)
-    delta.addScaledVector(old_up, -delta.dot(old_up))  # 扣掉上下位移，原地跳不算走路。
-    body.traveled += delta.length()
 
 # 把每帧经过的时间攒起来。比如从零开始攒了 1/30 秒，就连续调用两次 tick。
-def advance(body, elapsed, direction, amount, sprint, jump, geo):
+def advance(body, elapsed, direction, amount, sprint, geo):
     """Accumulate frame time so the controls behave the same at different FPS."""
-    body.traveled = 0
-    body.jumpPending = body.jumpPending or jump  # 本帧不够走一步，就先记住这次按键。
     body.accumulator += min(0.25, max(0, elapsed))
     initial_up = body.up.clone()
     while body.accumulator + 1e-12 >= STEP:
@@ -209,7 +184,6 @@ def reset_player(player, point, heading, geo):
         player.normal.copy(point).normalize()
         player.forward.copy(geo.tangent(player.normal, heading))
     player.movementDirection.copy(player.forward)
-    player.jumpWasDown = False
     player.speed = 0
     player.moving = 0
     sync(player, geo)
@@ -229,12 +203,9 @@ def move(player, elapsed, keys, camera_forward, geo):
         direction.copy(forward).multiplyScalar(keys.y)  # W、S 控制前后。
         direction.addScaledVector(right, keys.x).normalize()  # 加上 A、D，再把方向向量长度调到 1。
         amount *= min(1, max(0, player.movementLimiter(direction)))
-    # 物理层保留了起跳判断。当前游戏传入的 jump 始终为 False，空格用来喊人。
     old_normal = normal.clone()
     body = player.physics
-    advance(body, dt, direction, amount, keys.sprint,
-            keys.jump and not player.jumpWasDown, geo)
-    player.jumpWasDown = keys.jump
+    advance(body, dt, direction, amount, keys.sprint, geo)
     normal.copy(body.up)
     player.forward.copy(geo.transport(player.forward, old_normal, normal))
     direction.copy(geo.transport(direction, old_normal, normal))

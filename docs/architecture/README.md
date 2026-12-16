@@ -29,7 +29,7 @@
 
 程序先判断有哪些可用操作，玩家确认后才调用动作。在交还狮头鹅的例子里，`giveGoose()` 播放感谢对白，回调再清空手持物并招募阿海。
 
-[game.py 40–59](../../python-game/game.py#L40-L59) · [story_bridge.js 42–81](../../python-game/story_bridge.js#L42-L81) · [story.py 103–142](../../python-game/story.py#L103-L142) · [progress.py 137–138](../../python-game/progress.py#L137-L138)
+[game.py 40–59](../../python-game/game.py#L40-L59) · [story_bridge.js 42–81](../../python-game/story_bridge.js#L42-L81) · [story.py 103–142](../../python-game/story.py#L103-L142) · [progress.py 130–131](../../python-game/progress.py#L130-L131)
 
 <a id="fig-2"></a>
 
@@ -49,7 +49,7 @@
 
 图中 `g` 是玩家，`w` 是队伍，`le` 是剧情对象，`M` 是正在进行的小游戏，`$` 是界面对象。`Wt` 按场景状态执行不同分支。图下方单列一次剧情事件触发的写入。
 
-[motion_patch.py 16–23](../../python-game/motion_patch.py#L16-L23) · [field_patch.py 11–86](../../python-game/field_patch.py#L11-L86) · [story_patch.py 12–31](../../python-game/story_patch.py#L12-L31) · [progress_patch.py 55–90](../../python-game/progress_patch.py#L55-L90)
+[motion_patch.py 3–9](../../python-game/motion_patch.py#L3-L9) · [field_patch.py 11–82](../../python-game/field_patch.py#L11-L82) · [story_patch.py 12–31](../../python-game/story_patch.py#L12-L31) · [progress_patch.py 52–81](../../python-game/progress_patch.py#L52-L81)
 
 <a id="fig-4"></a>
 
@@ -59,7 +59,7 @@
 
 修改规则时先找第三列，再回查第二列。`*_patch.py` 在准备资源时改写 JS 副本。运行时通过 `PY` 调用模块，运动代码直接读写场景对象，任务计划和存档则通过 JSON 传递。
 
-[game.py 40–59](../../python-game/game.py#L40-L59) · [motion_bridge.js 1–16](../../python-game/motion_bridge.js#L1-L16) · [story_bridge.js 1–40](../../python-game/story_bridge.js#L1-L40) · [progress_patch.py 10–40](../../python-game/progress_patch.py#L10-L40) · [field_patch.py 63–86](../../python-game/field_patch.py#L63-L86)
+[game.py 40–59](../../python-game/game.py#L40-L59) · [motion_bridge.js 1–16](../../python-game/motion_bridge.js#L1-L16) · [story_bridge.js 1–40](../../python-game/story_bridge.js#L1-L40) · [progress_patch.py 10–40](../../python-game/progress_patch.py#L10-L40) · [field_patch.py 60–82](../../python-game/field_patch.py#L60-L82)
 
 <a id="fig-5"></a>
 
@@ -77,9 +77,9 @@
 
 [![固定步物理、场景回调、按累计路程记录脚印、二分查找与插值示例。](figures/06-motion.png)](figures/06-motion.png)
 
-图中 `8.18` 是算例。最新脚印的累计路程设为 10，第二名队员回溯 `1 + 0.82 × 1`。落在 8.0 和 8.4 两点之间时，插值权重为 0.45。要验证采样算法，可查看[离线重放说明](../../python-game/REPLAY.md)。
+图中 `8.18` 是算例。最新脚印的累计路程设为 10，第二名队员回溯 `1 + 0.82 × 1`。落在 8.0 和 8.4 两点之间时，插值权重为 0.45。具体计算见[轨迹采样函数](../../python-game/field.py#L75-L95)。
 
-[motion.py 108–195](../../python-game/motion.py#L108-L195) · [motion.py 218–256](../../python-game/motion.py#L218-L256) · [motion_bridge.js 3–16](../../python-game/motion_bridge.js#L3-L16) · [field.py 39–132](../../python-game/field.py#L39-L132)
+[motion.py 98–170](../../python-game/motion.py#L98-L170) · [motion.py 192–227](../../python-game/motion.py#L192-L227) · [motion_bridge.js 3–16](../../python-game/motion_bridge.js#L3-L16) · [field.py 39–132](../../python-game/field.py#L39-L132)
 
 <a id="fig-7"></a>
 
@@ -89,7 +89,7 @@
 
 剧情计划的签名不含玩家位置。行走时可以复用任务计划，同时重新算附近动作和最近目标。禁用项有 0.5 的额外代价，仍可能显示为提示。交互处理器会阻止执行禁用项。
 
-[story_bridge.js 2–40](../../python-game/story_bridge.js#L2-L40) · [story_bridge.js 42–90](../../python-game/story_bridge.js#L42-L90) · [story.py 179–191](../../python-game/story.py#L179-L191) · [field_patch.py 79–86](../../python-game/field_patch.py#L79-L86) · [field.py 19–36](../../python-game/field.py#L19-L36)
+[story_bridge.js 2–40](../../python-game/story_bridge.js#L2-L40) · [story_bridge.js 42–90](../../python-game/story_bridge.js#L42-L90) · [story.py 179–191](../../python-game/story.py#L179-L191) · [field_patch.py 75–82](../../python-game/field_patch.py#L75-L82) · [field.py 19–36](../../python-game/field.py#L19-L36)
 
 <a id="fig-8"></a>
 
@@ -109,7 +109,7 @@
 
 捶丸首中不计分。练对槌与巡游共用八拍规则，误差不超过 0.16 秒算命中，每拍只能判一次。分茶时即使倒洒也消耗次数，剧情按三杯水位的最高值与最低值之差选择对白。
 
-[field_patch.py 11–62](../../python-game/field_patch.py#L11-L62) · [festival.py 9–63](../../python-game/festival.py#L9-L63) · [festival.py 66–133](../../python-game/festival.py#L66-L133) · [festival.py 136–176](../../python-game/festival.py#L136-L176)
+[field_patch.py 11–59](../../python-game/field_patch.py#L11-L59) · [festival.py 9–63](../../python-game/festival.py#L9-L63) · [festival.py 66–133](../../python-game/festival.py#L66-L133) · [festival.py 136–176](../../python-game/festival.py#L136-L176)
 
 <a id="fig-10"></a>
 
@@ -119,7 +119,7 @@
 
 剧情使用 `chaoshan:story:v1`，位置使用 `unspool:pose:v1`，两个键中当前写入的 JSON 版本都是 2。内存快照先更新，再尝试写本地存储。手机端连续检测到空白画面时先重置视角，有可持久化的进度才尝试重载续玩。
 
-[progress.py 62–110](../../python-game/progress.py#L62-L110) · [progress.py 156–204](../../python-game/progress.py#L156-L204) · [progress_patch.py 5–90](../../python-game/progress_patch.py#L5-L90) · [mobile/build_site.py 228–257](../../python-game/mobile/build_site.py#L228-L257) · [mobile/render.js 44–114](../../python-game/mobile/render.js#L44-L114)
+[progress.py 62–110](../../python-game/progress.py#L62-L110) · [progress.py 145–186](../../python-game/progress.py#L145-L186) · [progress_patch.py 5–81](../../python-game/progress_patch.py#L5-L81) · [mobile/build_site.py 228–257](../../python-game/mobile/build_site.py#L228-L257) · [mobile/render.js 44–114](../../python-game/mobile/render.js#L44-L114)
 
 ---
 
