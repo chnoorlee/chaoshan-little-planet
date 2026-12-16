@@ -1,29 +1,40 @@
 # 潮汕小星球 · Python 玩法移植
 
+[在线试玩](https://chaoshan-play.vercel.app/?lang=zh) · [图解玩法](../docs/PLAY.md) · [Windows 安装](#windows-安装) · [从源码启动](#从源码启动) · [常见问题](#常见问题) · [看代码](#看代码) · [项目首页](../README.md)
+
 原作 **Maker Jackie**。这是基于仓库里 Game Jam 构建的 Python 移植，采用 CPython / Pyodide 运行玩法，保留原来的 Three.js 场景、界面、声音、动画、碰撞场景查询和部分演出脚本。Codex 协助实现、测试和撰写说明。原作权属及素材使用范围见 [NOTICE.md](../NOTICE.md)。
 
 ## Windows 安装
 
-在 [Releases](https://github.com/chnoorlee/chaoshan-little-planet/releases/tag/python-v1.0.0) 下载 `Chaoshan-Python-Setup-1.0.0-x64.exe`。安装到当前用户目录即可，运行时已内置，需要支持 WebGL 的 Edge 或 Chrome。安装程序未签名。
+Windows x64 用户只需要下载 [Chaoshan-Python-Setup-1.0.0-x64.exe](https://github.com/chnoorlee/chaoshan-little-planet/releases/download/python-v1.0.0/Chaoshan-Python-Setup-1.0.0-x64.exe)。安装包未签名，内置 Python 和 Pyodide，无需另下运行环境 ZIP。[发布页](https://github.com/chnoorlee/chaoshan-little-planet/releases/tag/python-v1.0.0)的 Assets 中也有校验文件 `SHA256SUMS.txt`。
 
-1. 从开始菜单打开「潮汕小星球 · Python」，点击「启动 Python 版」。
-2. 首次运行按提示选择从 GitHub 读取固定版本，或导入有权使用的本地原包 `test_local.zip`。安装包不含原作网页构建和音画素材。资源核验后缓存在 `%LOCALAPPDATA%\ChaoshanPlanet\v1`，以后可以离线启动。
-3. 点「出门去」，按 E 推进对话，看到阿鸿入队后用 WASD 走动。Shift 跑，空格喊人，J 打开收藏夹，M 看地图。
-4. 启动器内点「打开网页版」即可对照。两个窗口使用不同本地端口和存档。游玩期间保持启动器开启。
+1. 安装到当前用户目录。准备好支持 WebGL 的 Edge 或 Chrome，从开始菜单打开「潮汕小星球 · Python」，点「启动 Python 版」。
+2. 首次运行会提示「获取原作资源」。**选「是」** 会从 GitHub 下载指定版本。已有获授权的原始 `test_local.zip`，可**选「否」** 并选择这个文件。网页、模型和音画素材单独获取，校验后缓存在 `%LOCALAPPDATA%\ChaoshanPlanet\v1`，以后可以离线启动。
+3. **保持启动器开启**。看到「缘起」时，先点「出门去」关闭序章，再点标题页上的「出门去」。按 <kbd>E</kbd> 读完阿鸿的对话，看到 **1/6** 就能[去找阿豪](../docs/PLAY.md#去骑楼街找阿豪)。
 
-卸载使用 Windows 的已安装应用。资源缓存及浏览器存档单独保留，以便重装后继续使用。临时端口或不同浏览器可能显示另一份进度。
+想对照原版，可以在启动器中点「打开网页版」。从 Windows 的「已安装的应用」卸载后，资源缓存和浏览器存档会保留。
 
 ## 从源码启动
 
-在完整仓库根目录双击 `PLAY.cmd`，或在本目录使用 Python 3.10 及以上版本执行以下命令。启动器需要 Tk，命令行服务只用标准库。仓库已带 Pyodide 0.28.3 的浏览器运行环境，详见 [Pyodide 许可](runtime/Pyodide-LICENSE.txt)、[CPython 许可](runtime/CPython-LICENSE.txt) 和 [上游源码](https://github.com/pyodide/pyodide/tree/0.28.3)。
+准备 Python 3.10 或更高版本和支持 WebGL 的浏览器。以下命令都在 **`python-game/` 目录**运行。如果终端还在仓库根目录，先运行 `cd python-game`。
 
-```text
-python launcher.pyw
+```bash
 python game.py
-python game.py --html
 ```
 
-三个命令分别打开选择器、Python 版和原版。运行其中一个即可。命令行加 `--serve` 可只启动本机 HTTP 服务，按 Ctrl+C 退出。原版和 Python 版默认使用 127.0.0.1 的 18762 与 18763 端口。请使用原始构建，兼容版本的提交号为 `da438c5f8b275d547d62e0dabb843e4be344f698`。单独复制本目录时，执行 `python game.py --prepare` 可从 GitHub 下载缺失内容并校验。也可以将原始 ZIP 放在 game.py 旁边。
+游戏会自动打开。游玩时保留终端，退出时按 <kbd>Ctrl</kbd> + <kbd>C</kbd>。本机服务只用 Python 标准库。完整仓库已带 Pyodide 0.28.3，详见 [Pyodide 许可](runtime/Pyodide-LICENSE.txt)、[CPython 许可](runtime/CPython-LICENSE.txt) 和 [上游源码](https://github.com/pyodide/pyodide/tree/0.28.3)。
+
+| 想做什么 | 命令 |
+| --- | --- |
+| 打开版本选择器 | `python launcher.pyw`，需要 Tk。Windows 也可双击仓库根目录的 [PLAY.cmd](../PLAY.cmd) |
+| 运行原版网页 | `python game.py --html` |
+| 只启动本机服务，自己打开终端显示的网址 | `python game.py --serve` |
+
+## 常见问题
+
+- **提示缺少资源？** 如果只复制了本目录，先运行 `python game.py --prepare` 下载并校验缺少的文件，再运行 `python game.py`。也可将原始 `test_local.zip` 放在 `game.py` 旁边。自动下载使用[指定版本](https://github.com/chnoorlee/chaoshan-little-planet/tree/da438c5f8b275d547d62e0dabb843e4be344f698)。
+- **端口被占用？** 先检查是否已经启动过游戏。需要临时端口时，运行 `python game.py --serve --port 0`，在浏览器中打开终端给出的网址。
+- **找不到进度？** 默认情况下，Python 版使用 `127.0.0.1:18763`，网页版使用 `127.0.0.1:18762`。浏览器和端口不同，看到的存档也会不同。回到[上次的浏览器和地址](../docs/PLAY.md#继续上次的游戏)再试。
 
 ## 看代码
 
@@ -31,12 +42,12 @@ python game.py --html
 
 | 文件 | 主要职责 |
 | --- | --- |
-| game.py 和 resources.py | 校验支持的原始构建并提供本地文件。Python 版替换内存中的指定方法，原版保持原样。 |
-| boot.js 和 *_bridge.js | 在窗口内载入 CPython，并在浏览器与 Python 之间传递对象。 |
-| motion.py 和 field.py | 角色在球面上的移动、队伍轨迹采样、导航和时钟。 |
-| story.py 和 progress.py | 任务、可用互动、队员及存档。 |
-| festival.py | 拍纸牌、节拍和工夫茶的互动判定。 |
-| replay.py | 用同一条行走轨迹核对线性查找和实际使用的二分查找。 |
+| [game.py](game.py) 和 [resources.py](resources.py) | 校验支持的原始构建并提供本地文件。Python 版替换内存中的指定方法，原版保持原样。 |
+| [boot.js](boot.js)、[motion_bridge.js](motion_bridge.js) 和 [story_bridge.js](story_bridge.js) | 在窗口内载入 CPython，并在浏览器与 Python 之间传递对象。 |
+| [motion.py](motion.py) 和 [field.py](field.py) | 角色在球面上的移动、队伍轨迹采样、导航和时钟。 |
+| [story.py](story.py) 和 [progress.py](progress.py) | 任务、可用互动、队员及存档。 |
+| [festival.py](festival.py) | 拍纸牌、节拍和工夫茶的互动判定。 |
+| [replay.py](replay.py) | 用同一条行走轨迹核对线性查找和实际使用的二分查找。 |
 
 ## 不加载 3D 场景也能做的实验
 
