@@ -145,6 +145,14 @@ def mobile_bundle(script):
         script = replace_once(script, anchor, anchor.replace("type:v", "type:scenePixelType(e)"))
     script = replace_once(script, "P=await yR(i,r,c)",
                           "P=directMode?directScene(i,r,c):await yR(i,r,c)")
+    # Leave space for the title card on the left. This is the title camera
+    # only. The third-person view clears the offset when the player starts.
+    script = replace_once(script, "c.aspect>=1&&e>760?c.setViewOffset(e,t,-Math.min(e*.16,240)",
+                          "phonePlay&&c.aspect>=1.4?c.setViewOffset(e,t,-e*.22,0,e,t):"
+                          "c.aspect>=1&&e>760?c.setViewOffset(e,t,-Math.min(e*.16,240)")
+    script = replace_once(script, "c.aspect<.8?4.3:c.aspect>=1&&e>760?",
+                          "phonePlay&&c.aspect>=1.4?Math.max(3.55,6.45/c.aspect):"
+                          "c.aspect<.8?4.3:c.aspect>=1&&e>760?")
     script = replace_once(script, "P.render(0),i.getContext().finish(),",
                           "P.render(0),i.getContext().finish();if(!verifyScene(i))return;")
     script = replace_once(script, "console.error(e),showStartupFailure()",

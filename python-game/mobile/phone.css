@@ -44,10 +44,11 @@ html:not([data-python]) .load-track i {width:35%;animation:progress-wait 1.6s ea
 }
 @media(pointer:coarse) and (orientation:landscape) {
   .game-ui .intro-screen{justify-content:center;align-items:center;padding:12px max(10px,env(safe-area-inset-right)) calc(46px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
-  .game-ui .intro-card{padding:24px 17px 10px;max-height:calc(100dvh - 65px - env(safe-area-inset-bottom));overflow-y:auto;max-width:62vw}
+  .game-ui .intro-card{padding:33px 17px 10px;max-height:calc(100dvh - 65px - env(safe-area-inset-bottom));overflow-y:auto;max-width:62vw}
   .game-ui .intro-subtitle{font-size:15px;line-height:1.35;margin:7px 0}
   .game-ui .intro-actions{margin-top:8px}
   .game-ui .begin-button{min-height:45px;padding-block:7px}
+  html:lang(en) .game-ui .begin-button{padding-inline:10px;letter-spacing:.04em;font-size:18px}
   .game-ui .credit-link{font-size:11px;padding:8px 6px}
   .game-ui .intro-footer{font-size:11px;padding:2px 9px}
   .game-ui .phone-tips{display:none}
@@ -84,4 +85,17 @@ html:not([data-python]) .load-track i {width:35%;animation:progress-wait 1.6s ea
   .game-ui .objective-card{width:40vw}
   .game-ui .credit-link{max-width:16vw;text-align:center}
   .game-ui .title-language .language-pill{min-width:0;padding:4px 7px;font-size:12px}
+}
+/* Keep the title beside the planet even when the phone is held upright. */
+@media(pointer:coarse) and (min-aspect-ratio:7/5) {
+  .game-ui .intro-screen{flex-direction:column;align-items:flex-start;justify-content:center;padding:10px 3.5vw 42px}
+  .game-ui .intro-card{width:min(420px,45vw);max-width:none}
+  .game-ui .intro-footer{left:3.5vw;transform:none;bottom:9px}
+  .game-ui .credit-link{top:auto;bottom:9px;left:auto;right:3.5vw;max-width:none;font-size:11px;padding:5px 9px}
+  .game-ui .title-zh{font-size:clamp(26px,5vw,42px)}
+}
+@media(pointer:coarse) and (min-aspect-ratio:7/5) and (max-width:680px){
+  .game-ui .intro-card{width:47vw;padding-inline:12px}
+  .game-ui .intro-subtitle{font-size:14px}
+  .game-ui .title-en{font-size:10px;letter-spacing:.2em}
 }

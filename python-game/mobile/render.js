@@ -17,7 +17,12 @@ function verifyScene(renderer) {
   const height = gl.drawingBufferHeight;
   if (width < 32 || height < 32 || document.hidden) return true;
   const row = new Uint8Array(width * 4);
-  gl.readPixels(0, Math.floor(height / 2), width, 1, gl.RGBA, gl.UNSIGNED_BYTE, row);
+  try {
+    gl.readPixels(0, Math.floor(height / 2), width, 1, gl.RGBA, gl.UNSIGNED_BYTE, row);
+  } catch {
+    // Browser privacy settings can forbid readback even on a working canvas.
+    return true;
+  }
   for (let i = 4; i < row.length; i += 4) {
     if (Math.abs(row[i] - row[0]) > 8 || Math.abs(row[i+1] - row[1]) > 8 ||
         Math.abs(row[i+2] - row[2]) > 8) return true;
