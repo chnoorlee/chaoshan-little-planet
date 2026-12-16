@@ -15,6 +15,7 @@ from urllib.parse import urlsplit, unquote
 
 import field_patch
 import motion_patch
+import music_patch
 import progress_patch
 import story_patch
 import resources
@@ -42,8 +43,8 @@ def python_files(original: dict[str, bytes], *, runtime: dict[str, bytes] | None
     if hashlib.sha256(files.get(BUNDLE, b"")).hexdigest() not in KNOWN_BUILDS:
         raise ValueError("游戏构建与移植版本不匹配。请使用原始 test_local.zip。")
     source = files[BUNDLE].decode("utf8")
-    for module in (motion_patch, story_patch, progress_patch, field_patch):
-        source = module.patch(source)  # 让原来调用这些方法的地方转去运行 Python。
+    for module in (motion_patch, story_patch, progress_patch, field_patch, music_patch):
+        source = module.patch(source)  # 接入 Python 玩法并调整原版配乐的播放时机。
     boot = (HERE / "boot.js").read_text("utf8")
     bridge = "\n".join((HERE / f"{key}_bridge.js").read_text("utf8") for key in ("motion", "story"))
     entry = "tB().catch"

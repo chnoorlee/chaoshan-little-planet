@@ -10,7 +10,7 @@ Use 64-bit Windows with Python 3.13 x64, Tcl/Tk, the Windows Python launcher, Po
 2. Extract [Planet-Python-Runtime-1.0.0.zip](https://github.com/chnoorlee/chaoshan-little-planet/releases/download/python-v1.0.0/Planet-Python-Runtime-1.0.0.zip) so all eight files are directly inside `python-game/runtime/`. Check them from the repository root with `py -3.13 -B -c "import sys; sys.path.insert(0,'python-game'); import resources; print(len(resources.local_files('runtime')))"`. Expect 8.
 3. In PowerShell, run `.\python-game\packaging\build.ps1`. To select a different compiler, append `-SetupCompiler 'D:\Tools\Inno Setup 6\ISCC.exe'`.
 
-Each run creates a fresh staging folder under `_build/win/`. The `-Trial` switch keeps the installer inside that folder. A release build writes `dist/Chaoshan-Python-Setup-1.0.0-x64.exe` and prints its SHA-256 digest. The script does not upload or sign the installer.
+Each run creates a fresh staging folder under `_build/win/`. The `-Trial` switch keeps the installer inside that folder. A release build writes `dist/Chaoshan-Python-Setup-1.0.1-x64.exe` and prints its SHA-256 digest. The script does not upload or sign the installer.
 
 ## Release check
 

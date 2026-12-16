@@ -67,6 +67,6 @@ $unexpected = Get-ChildItem -LiteralPath $payload -Recurse -File |
 if ($unexpected) { throw "Unexpected files in staged application: $unexpected" }
 & $SetupCompiler '/Q' "/DPayload=$payload" "/DIconPath=$icon" "/O$output" "$PSScriptRoot\setup.iss"
 if ($LASTEXITCODE -ne 0) { throw 'Inno Setup did not finish.' }
-$setup = Get-Item -LiteralPath "$output\Chaoshan-Python-Setup-1.0.0-x64.exe"
+$setup = Get-Item -LiteralPath "$output\Chaoshan-Python-Setup-1.0.1-x64.exe"
 Write-Host "Setup: $($setup.FullName)"
 Write-Host "SHA256: $((Get-FileHash -LiteralPath $setup.FullName).Hash)"

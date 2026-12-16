@@ -14,6 +14,7 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import game
+import music_patch
 from startup import prepare_shaders, replace_once
 
 
@@ -156,7 +157,7 @@ def opening_page(script):
     text = json.dumps(lines, ensure_ascii=False).replace("<", r"\u003c")
     shell = (HERE / "landscape.html").read_text("utf8")
     js = replace_once((HERE / "opening.js").read_text("utf8"), "INTRO_LINES", text)
-    shell = replace_once(shell, "/* OPENING_JS */", js)
+    shell = replace_once(shell, "/* OPENING_JS */", music_patch.PLAYER + js)
     shell = replace_once(shell, "/* OPENING_CSS */", (HERE / "opening.css").read_text("utf8"))
     for name in ("planet", "ahong"):
         image = base64.b64encode((HERE / f"{name}.webp").read_bytes()).decode("ascii")
@@ -177,10 +178,19 @@ def connect_opening(script):
             le.readOpening = true;
             $.onStart();
         })""")
-    script = replace_once(script, "eB=new aR;eB.registerSample", """eB=new aR({
-        createContext: () => window.frameElement?.opening?.takeAudio() ??
+    script = replace_once(script, "eB=new aR;", """eB=new aR({
+        createContext: () => window.frameElement?.opening?.audioContext() ??
             new (zL())({latencyHint:"interactive"})
-    });eB.registerSample""")
+    });""")
+    # Move the opening bus only once the game's master gain actually exists.
+    script = replace_once(script, "eB.start();", """eB.start();
+    const mixer = eB.engine.graph;
+    if (mixer && window.frameElement?.opening?.transferMusic(mixer, eB.cues)) {
+        // The context belongs to the outer document and survives a frame reload.
+        addEventListener("pagehide", event => {
+            if (!event.persisted) mixer.ctx.close().catch(() => {});
+        });
+    }""")
     script = replace_once(script, "_.arrive(),d.setView(", "_.arrive(le.readOpening ? .2 : 2.5),d.setView(")
     callback = "()=>{this.progress.flag(`intro`),this.recruit(`ahong`),this.after(4,()=>t.vanish())}"
     script = replace_once(script, "this.say(`ahong`,`ahong.intro`," + callback + ")",
@@ -318,7 +328,7 @@ def build_entry(data, bundle, edition):
     if bundle != game.BUNDLE:
         # Use the supplied JS rules on iOS. No Pyodide download or Python
         # proxies in the physics, navigation and camera update loop.
-        script = prepare_shaders(script)
+        script = prepare_shaders(music_patch.patch(script))
         html = replace_once(html, "</head>", '<link rel="preload" as="fetch" '
                             'href="./textures/world-atlas.webp" crossorigin>\n</head>')
         script = replace_once(script, "e.querySelector(`.load-slow`)",

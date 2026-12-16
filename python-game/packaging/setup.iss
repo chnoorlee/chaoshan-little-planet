@@ -1,6 +1,6 @@
 ﻿#define Title "潮汕小星球 · Python"
 #define AppExe "ChaoshanPlanet.exe"
-#define Version "1.0.0"
+#define Version "1.0.1"
 #define Project "https://github.com/chnoorlee/chaoshan-little-planet"
 
 [Setup]

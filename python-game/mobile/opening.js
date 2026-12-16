@@ -17,6 +17,7 @@ function showOpening() {
   let index = -1;
   let enter;
   let audio;
+  let music;
   let voice;
   let sound = true;
   try { sound = JSON.parse(read("chaoshan:ui:v1"))?.sound !== false; } catch {}
@@ -44,6 +45,8 @@ function showOpening() {
 
   function dismiss() {
     clearTimeout(timeout);
+    document.removeEventListener("visibilitychange", syncOpeningAudio);
+    window.removeEventListener("online", retryOpeningMusic);
     opening.hidden = true;
     frame.inert = false;
     delete frame.opening;
@@ -83,14 +86,27 @@ function showOpening() {
     voice.currentTime = 0;
     voice.play().catch(() => {});
   };
-  next.onclick = advance;
+  // Only the opening owns this context until the game takes it over.
+  function syncOpeningAudio() {
+    if (!audio) return;
+    if (document.hidden) audio.suspend().catch(() => {});
+    else if (audio.state !== "running") audio.resume().catch(() => {});
+  }
+  function retryOpeningMusic() { music?.retry(); }
+  window.addEventListener("online", retryOpeningMusic);
+  document.addEventListener("visibilitychange", syncOpeningAudio);
+  next.onclick = () => {
+    syncOpeningAudio();
+    advance();
+  };
   start.onclick = event => {
     if (index !== -1) return;
     if (sound) {
       try {
         const Context = window.AudioContext || window.webkitAudioContext;
         audio = new Context({latencyHint: "interactive"});
-        audio.resume().catch(() => {});
+        syncOpeningAudio();
+        music = playRoaming(audio, audio.destination, "/audio/guzheng-roaming.mp3");
       } catch { /* The game can also unlock audio on the next touch. */ }
     }
     startLandscape(event);
@@ -114,10 +130,17 @@ function showOpening() {
   frame.opening = {
     dismiss,
     showRetry,
-    takeAudio() {
-      const context = audio;
+    audioContext() { return audio; },
+    transferMusic(graph, cues) {
+      if (!audio || audio !== graph.ctx) return false;
+      if (music) {
+        music.bus.disconnect(audio.destination);
+        music.bus.connect(graph.master);
+        cues.trackOut = music;
+        music = null;
+      }
       audio = null;
-      return context;
+      return true;
     },
     ready(setLanguage, begin) {
       clearTimeout(timeout);

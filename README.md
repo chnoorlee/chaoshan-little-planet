@@ -3,7 +3,7 @@
 <p align="center">今晚，阿鸿最后一次当头槌。天黑前，陪他走街串巷，把少年英歌队的六个人喊齐。</p>
 
 <p align="center">
-  <strong><a href="https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1&lang=zh">在线试玩</a></strong> · <a href="https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1&lang=en">Play in English</a> · <a href="https://github.com/chnoorlee/chaoshan-little-planet/releases/tag/python-v1.0.0">Windows 下载</a>
+  <strong><a href="https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1&lang=zh">在线试玩</a></strong> · <a href="https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1&lang=en">Play in English</a> · <a href="https://github.com/chnoorlee/chaoshan-little-planet/releases/tag/python-v1.0.1">Windows 下载</a>
 </p>
 
 <p align="center">
@@ -214,7 +214,7 @@ Press **M** or tap the globe. Open **People** (expand **Place list** if needed) 
 
 ### Windows x64
 
-在 [Releases](https://github.com/chnoorlee/chaoshan-little-planet/releases/tag/python-v1.0.0) 里选 `Chaoshan-Python-Setup-1.0.0-x64.exe`。安装包未签名，已内置 Python。点「启动 Python 版」，首次按提示下载或导入原作资源。校验并缓存后可离线玩。游玩时保持启动器开启。
+在 [Releases](https://github.com/chnoorlee/chaoshan-little-planet/releases/tag/python-v1.0.1) 里选 `Chaoshan-Python-Setup-1.0.1-x64.exe`。安装包未签名，已内置 Python。点「启动 Python 版」，首次按提示下载或导入原作资源。校验并缓存后可离线玩。游玩时保持启动器开启。
 
 [分步安装说明](python-game/README.md#windows-安装) · [启动与存档问题](python-game/README.md#常见问题)
 

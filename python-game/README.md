@@ -6,11 +6,13 @@
 
 ## Windows 安装
 
-Windows x64 用户只需要下载 [Chaoshan-Python-Setup-1.0.0-x64.exe](https://github.com/chnoorlee/chaoshan-little-planet/releases/download/python-v1.0.0/Chaoshan-Python-Setup-1.0.0-x64.exe)。安装包未签名，内置 Python 和 Pyodide，无需另下运行环境 ZIP。[发布页](https://github.com/chnoorlee/chaoshan-little-planet/releases/tag/python-v1.0.0)的 Assets 中也有校验文件 `SHA256SUMS.txt`。
+Windows x64 用户只需要下载 [Chaoshan-Python-Setup-1.0.1-x64.exe](https://github.com/chnoorlee/chaoshan-little-planet/releases/download/python-v1.0.1/Chaoshan-Python-Setup-1.0.1-x64.exe)。安装包未签名，内置 Python 和 Pyodide，无需另下运行环境 ZIP。[发布页](https://github.com/chnoorlee/chaoshan-little-planet/releases/tag/python-v1.0.1)的 Assets 中也有校验文件 `SHA256SUMS.txt`。
 
 1. 安装到当前用户目录。准备好支持 WebGL 的 Edge 或 Chrome，从开始菜单打开「潮汕小星球 · Python」，点「启动 Python 版」。
 2. 首次运行会提示「获取原作资源」。**选「是」** 会从 GitHub 下载指定版本。已有获授权的原始 `test_local.zip`，可**选「否」** 并选择这个文件。网页、模型和音画素材单独获取，校验后缓存在 `%LOCALAPPDATA%\ChaoshanPlanet\v1`，以后可以离线启动。
 3. **保持启动器开启**。看到「缘起」时，先点「出门去」关闭序章，再点标题页上的「出门去」。按 <kbd>E</kbd> 读完阿鸿的对话，看到 **1/6** 就能[去找阿豪](../docs/PLAY.md#去骑楼街找阿豪)。
+
+第一次点「出门去」就会开始加载原版古筝曲《Roaming》。对话时音乐会变轻，进村后接着播放。如果之前关过声音，请在游戏设置里重新打开。
 
 想对照原版，可以在启动器中点「打开网页版」。从 Windows 的「已安装的应用」卸载后，资源缓存和浏览器存档会保留。
 
