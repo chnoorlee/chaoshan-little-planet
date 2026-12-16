@@ -42,9 +42,9 @@ python game.py
 
 [从阿鸿入队开始读 Python](CODE_GUIDE.md) · 用入队、找鹅和转弯三个例子，跟着中文注释看函数的输入、判断和结果。
 
-| 图解 | 高清图片 | 单页 PDF | 可编辑源图 | English |
+| 图解 | 高清图片 | PDF | 可编辑源图 | English |
 | --- | --- | --- | --- | --- |
-| 本机服务、浏览器和五个玩法模块如何分工 | [代码架构图](../docs/figures/python-architecture.png) | [PDF](../docs/figures/python-architecture.pdf) | [draw.io](../docs/figures/python-architecture.drawio) | [Architecture](../docs/figures/python-architecture-en.svg) |
+| Python 桌面版技术架构 | [C4 容器图](../docs/figures/python-architecture.png) · [组件图](../docs/figures/python-components.png) | [两页 PDF](../docs/figures/python-architecture.pdf) | [双语 draw.io](../docs/figures/python-architecture.drawio) | [Containers](../docs/figures/python-architecture-en.svg) · [Components](../docs/figures/python-components-en.svg) · [PDF](../docs/figures/python-architecture-en.pdf) |
 | 从启动、读档到五站巡游和主线结局 | [项目流程图](../docs/figures/project-workflow.png) | [PDF](../docs/figures/project-workflow.pdf) | [双语 draw.io](../docs/figures/project-workflow.drawio) | [Project flowchart](../docs/figures/project-workflow-en.svg) |
 | 阿鸿如何入队并沿着主角的路线转弯 | [入队与跟随流程图](../docs/figures/python-workflow.png) | [PDF](../docs/figures/python-workflow.pdf) | [双语 draw.io](../docs/figures/python-workflow.drawio) | [How Ahong joins and follows](../docs/figures/python-workflow-en.svg) |
 

@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="#游戏截图">游戏截图</a> · <a href="docs/PLAY.md">图解玩法</a> · <a href="#本地运行">本地运行</a> · <a href="docs/architecture/">技术架构与模块调用图集</a> · <a href="#python-桌面版架构">桌面架构图</a> · <a href="#项目流程图">项目流程图</a> · <a href="#阿鸿入队与跟随流程">阿鸿入队与跟随</a>
+  <a href="#游戏截图">游戏截图</a> · <a href="docs/PLAY.md">图解玩法</a> · <a href="#本地运行">本地运行</a> · <a href="#python-桌面版架构">技术架构图</a> · <a href="docs/architecture/">模块调用图集</a> · <a href="#项目流程图">项目流程图</a> · <a href="#阿鸿入队与跟随流程">阿鸿入队与跟随</a>
 </p>
 
 ## 游戏截图
@@ -206,7 +206,7 @@ Press **M** or tap the globe. Open **People** (expand **Place list** if needed) 
   <a href="docs/media/game/people-en.jpg"><img src="docs/media/game/people-en.jpg" width="49%" alt="The People tab shows where to find Ahao and includes a Go button"></a>
 </p>
 
-[Python architecture](docs/figures/python-architecture-en.svg) · [Project flowchart](docs/figures/project-workflow-en.svg) · [How Ahong joins and follows](docs/figures/python-workflow-en.svg)
+[C4 containers](docs/figures/python-architecture-en.svg) · [Browser components](docs/figures/python-components-en.svg) · [Architecture PDF](docs/figures/python-architecture-en.pdf) · [Project flowchart](docs/figures/project-workflow-en.svg) · [How Ahong joins and follows](docs/figures/python-workflow-en.svg)
 
 </details>
 
@@ -247,11 +247,32 @@ Windows 装有 Python 和 Tk 时，也可以在解压后双击 `PLAY.cmd` 选择
 
 ## Python 桌面版架构
 
-[`game.py`](python-game/game.py) 在本机提供文件，[`boot.js`](python-game/boot.js) 用 Pyodide 在浏览器内加载五个 Python 玩法模块。玩家按下 **W** 时，JavaScript 把输入交给 Python，Python 更新人物的位置和朝向，Three.js 绘制画面。整个过程在浏览器里完成，无需每帧请求本机服务。
+**玩家按下 W，谁来算下一步走到哪里？** 浏览器里的 Python 函数 [`move()`](python-game/motion.py#L192-L227) 计算角色的位置和朝向，Three.js 负责把结果画出来。
 
-![Python 桌面版架构图。本机服务提供文件，浏览器内的 Python 负责移动、跟队、剧情、进度和小游戏。JavaScript 连接输入与存储，Three.js 绘制画面。](docs/figures/python-architecture.png)
+启动时，[`game.py`](python-game/game.py#L40-L59) 在本机准备并提供游戏文件，浏览器通过 [`boot.js`](python-game/boot.js#L2-L18) 加载 Pyodide 和五个 Python 模块。之后，JavaScript 在浏览器内直接调用 Python，角色每走一步都无需向本机服务发请求。
 
-[高清架构图](docs/figures/python-architecture.png) · [单页 PDF](docs/figures/python-architecture.pdf) · [draw.io 源图](docs/figures/python-architecture.drawio) · [English](docs/figures/python-architecture-en.svg) · [按功能找源码](python-game/README.md#看代码)
+[![C4 容器图。玩家操作浏览器客户端，客户端通过 HTTP 向本机服务请求文件，通过 Web Storage API 读写存档。本机服务从文件系统读取并校验资源。](docs/figures/python-architecture.png)](docs/figures/python-architecture.png)
+
+<details>
+<summary><strong>展开组件图（C4 L3）</strong>　看一次按键如何从 JavaScript 传到 Python，再变成画面</summary>
+
+[![C4 组件图。游戏主循环调度 Three.js、玩法桥接组件和存档适配器。桥接组件调用 motion、field、story 和 festival，存档适配器调用 progress。](docs/figures/python-components.png)](docs/figures/python-components.png)
+
+| 游戏里的操作 | 图中对应的代码 |
+| --- | --- |
+| 按住 **W** 前进 | [角色更新函数](python-game/motion_patch.py#L3-L9)把按键、相机方向和帧间隔 `dt` 交给 [`move()`](python-game/motion.py#L192-L227)。它直接更新角色对象的位置和朝向，Three.js 用这个对象绘制下一帧。 |
+| 转弯后阿鸿跟上来 | [`field.py`](python-game/field.py#L98-L132) 沿主角走过的轨迹取样，计算队员的跟随目标。 |
+| 找下一位队友 | [剧情桥接代码](python-game/story_bridge.js#L4-L14)检查队伍和任务状态。状态变化时，它把 JSON 快照交给 [`plan_json()`](python-game/story.py#L179-L192)，取回当前目标和可用互动。 |
+| 按 **E** 捶牛肉丸 | [`slap()`](python-game/festival.py#L8-L26) 检查白线是否落在目标区间，决定这次操作是否命中。 |
+| 保存进度 | [`progress.py`](python-game/progress.py#L92-L104) 把状态转成 JSON，[`SaveMirror`](python-game/progress_patch.py#L11-L50) 将剧情进度与角色位置、朝向分开写入 `localStorage`。 |
+
+[按功能找源码](python-game/README.md#看代码) · [English component diagram](docs/figures/python-components-en.svg)
+
+</details>
+
+[C4 容器图](docs/figures/python-architecture.png) · [组件图](docs/figures/python-components.png) · [两页 PDF](docs/figures/python-architecture.pdf) · [双语 draw.io 源图](docs/figures/python-architecture.drawio) · [English PDF](docs/figures/python-architecture-en.pdf)
+
+两张图按 [C4 模型](https://c4model.com/diagrams/notation) 描述 Python 桌面版。首页二维码指定了 [`engine=js`](python-game/mobile/landscape.html#L106-L110)，扫码试玩走 JavaScript 兼容版。
 
 ## 项目流程图
 
