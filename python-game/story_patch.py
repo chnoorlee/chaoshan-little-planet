@@ -1,6 +1,6 @@
 """Replace the story methods in the supplied Game Jam build in memory."""
 
-
+# 这里只替换剧情方法，让场景通过接口取得任务。判断该找谁、能做什么，请看 story.py 的 plan。
 def patch(source: str) -> str:
     try:
         start = source.index("dz=class{world;residents;gang;progress;host;")

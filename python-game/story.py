@@ -6,12 +6,12 @@ The renderer binds these decisions to the original actors, locations and text.
 import json
 
 
-# Insertion order also breaks ties when two accessible friends are equally close.
+# 角色名对应所在街区。两个人离玩家一样近时，导航优先选排在前面的那位。
 DISTRICTS = {
     "ahong": "laocuo", "ahao": "qilou", "ayan": "qilou",
     "ahai": "harbor", "ajuan": "citang", "arui": "temple",
 }
-NEEDED = {"ajuan": 2, "arui": 3}
+NEEDED = {"ajuan": 2, "arui": 3}  # 阿娟练对槌至少要 2 名队员，阿蕊叠罗汉至少要 3 名。
 STATIONS = ("st_temple", "st_paifang", "st_qilou", "st_bridge", "st_citang")
 CALL_ORDER = ("ahao", "arui", "ayan", "ahai", "ajuan", "ahong")
 VILLAGERS = (
@@ -20,7 +20,7 @@ VILLAGERS = (
     "captain", "douhua",
 )
 
-
+# 例如跳过第一站直接去了第二站，巡游进度仍是 0。
 def stations_done(flags):
     """Only count consecutive stops along the route."""
     for index, name in enumerate(STATIONS):
@@ -28,7 +28,7 @@ def stations_done(flags):
             return index
     return len(STATIONS)
 
-
+# 从上往下找第一个还没完成的阶段，返回一对值（剧情阶段，一天推进到哪里）。
 def phase_and_day(flags, count, stations):
     if "intro" not in flags:
         return "intro", 0.02
@@ -44,14 +44,14 @@ def phase_and_day(flags, count, stations):
         return "calls", 0.9
     return "done", 1
 
-
+# 打开手册时，已入队的人显示完成。其余人能否解锁取决于当前队伍人数。
 def journal(team, size):
     entries = []
     for name, district in DISTRICTS.items():
         status = "available"
         if name in team:
             status = "done"
-        elif size < NEEDED.get(name, 0):
+        elif size < NEEDED.get(name, 0):  # 没写人数要求的角色，默认门槛是 0。
             status = "locked"
         entries.append(dict(id=name, district=district, status=status))
     return entries
@@ -67,7 +67,7 @@ def news(phase, team, flags):
         contacts.append("noodleman")
     return contacts
 
-
+# 导航只显示一个目标。key 决定提示文字，at 决定箭头指向谁或哪里。
 def objective(phase, team, flags, size, carrying, called, stations):
     """'spot.*' denotes a map anchor. Other names refer to moving residents."""
     if phase == "intro":
@@ -75,11 +75,11 @@ def objective(phase, team, flags, size, carrying, called, stations):
     if phase == "gather":
         if carrying == "pole":
             return dict(key="pole", at="spot.under_ahao", subject="ahao")
-        if carrying == "goose":
+        if carrying == "goose":  # 抱起鹅后，接任务的标记还在，所以要先判断手里有没有鹅。
             return dict(key="gooseBack", at="ahai")
         if "ahao.hushed" in flags and "ahao" not in team:
             return dict(key="hushed", at="noodleman")
-        if "ahai.asked" in flags and "ahai" not in team:
+        if "ahai.asked" in flags and "ahai" not in team:  # 和阿海说完话，才会有这个标记。
             return dict(key="goose", at="spot.goose")
         missing = [name for name in DISTRICTS if name not in team]
         ready = [name for name in missing if size >= NEEDED.get(name, 0)]
@@ -93,13 +93,13 @@ def objective(phase, team, flags, size, carrying, called, stations):
         return dict(key="home", at="spot.home_door")
     return dict(key=phase)
 
-
+# 距离 [4, 2, 2] 会返回下标 1，场景再用它取出第二个人的名字。
 def nearest(distances):
     """Index among available candidates, evaluated as the player moves."""
     values = list(distances)
     return min(range(len(values)), key=values.__getitem__)
 
-
+# 每次 yield 给出一种可能的互动。场景还会检查玩家是否走得足够近。
 def gather_actions(team, flags, size, carrying):
     """Generate actions in their original tie-breaking order."""
     if "ahao" not in team:
@@ -113,7 +113,7 @@ def gather_actions(team, flags, size, carrying):
                    priority=2 if "ahao.hushed" in flags else 0)
     elif carrying == "pole":
         yield dict(at="spot.pole", prompt="drop", run="dropPole", radius=1.3)
-
+    # 同样靠近阿海，空手时能喊他或聊天，抱着鹅时会出现交还的选项。
     for who, radius in (("ayan", 2.2), ("ahai", 2.2), ("ajuan", 2), ("arui", 2)):
         if who in team:
             continue
@@ -127,7 +127,7 @@ def gather_actions(team, flags, size, carrying):
         if who == "ahai" and carrying in (None, "food") and "goose:found" not in flags:
             yield dict(at="spot.goose", prompt="pick", run="pickGoose", radius=1.4)
         if who in NEEDED:
-            shortage = max(0, NEEDED[who] - size)
+            shortage = max(0, NEEDED[who] - size)  # 人数够了，差额为 0，按钮就会启用。
             if who == "ajuan":
                 spot, command, prompt, reach = "spot.drill", "playBand", "band", 1.3
             else:
@@ -141,7 +141,7 @@ def gather_actions(team, flags, size, carrying):
     else:
         yield dict(at="noodleman", line="noodleman.default", taste=True)
 
-
+# yield from 逐个转交招募相关的互动，随后还能继续添加喝茶、聊天等选项。
 def actions(phase, team, flags, size, carrying, called, stations):
     if phase == "gather":
         yield from gather_actions(team, flags, size, carrying)
@@ -175,19 +175,19 @@ def actions(phase, team, flags, size, carrying, called, stations):
         yield dict(at=who, line=who + ".default", evening=0.72, flag="met." + who, taste=True)
     yield dict(at="dog", radius=1.3, run="greetDog")
 
-
+# 从这里读起。队员、事件、人数、手持物或回家呼唤有变化时，重新生成一份任务字典。
 def plan(recruited, flags, size, carrying, called):
     """Compute once when the save, team size, held item or home call changes."""
     stations = stations_done(flags)
     phase, day = phase_and_day(flags, len(recruited), stations)
-    args = phase, recruited, flags, size, carrying, called, stations
+    args = phase, recruited, flags, size, carrying, called, stations  # *args 按顺序传入各个参数。
     return dict(phase=phase, stationsDone=stations, dayTarget=day,
-                objective=objective(*args), actions=list(actions(*args)),
+                objective=objective(*args), actions=list(actions(*args)),  # list 收集所有候选互动。
                 journal=journal(recruited, size), news=news(phase, recruited, flags))
 
 
 def plan_json(snapshot):
-    # JSON keeps the action recipes independent of the lifetime of Python proxies.
+    # 浏览器发来 JSON 字符串。loads 还原参数，plan 算出任务，dumps 把结果转回字符串。
     return json.dumps(plan(*json.loads(snapshot)), separators=(",", ":"))
 
 
@@ -219,7 +219,7 @@ def update_calls(story, dt):
         if story.playerCallTimer <= 0:
             story.callPlayer()
 
-
+# 结尾按入队顺序回忆伙伴。cards 记录捶牛肉丸的成绩，band 记录练对槌的成绩。
 def essay_json(snapshot):
     """Choose the memories for the final letter in the player's actual order."""
     team, flags, scores = json.loads(snapshot)

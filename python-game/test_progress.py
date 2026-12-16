@@ -7,7 +7,7 @@ from progress import Pose, Progress
 
 MEMBERS = ("ahong", "ahao", "ayan", "ahai", "ajuan", "arui")
 
-
+# 新玩家和坏存档都从空进度开始，但只有坏存档会触发 invalid_save。
 class JournalTests(unittest.TestCase):
     def test_empty_and_invalid_are_distinct(self):
         self.assertFalse(Progress().invalid_save)
@@ -40,7 +40,7 @@ class JournalTests(unittest.TestCase):
         self.assertEqual(data["things"][:2], ["A", "B"])
         self.assertEqual(len(data["things"]), 200)
         self.assertEqual(len(data["seen"]), 400)
-
+    # 先招募再重复招募，随后把进度存成字符串、重新读取，检查名单和成绩有没有变。
     def test_full_party_and_discovery_order_survive_reload(self):
         game = Progress()
         self.assertTrue(game.flag("intro"))
@@ -88,7 +88,7 @@ class PoseTests(unittest.TestCase):
             with self.subTest(forward=forward):
                 self.assertEqual(Pose(raw).state, Pose().state)
         self.assertEqual(Pose('{"version":2,"introCompleted":true}').state, Pose().state)
-
+    # 存档后改动原来的坐标列表，已经保存的位置应该保持不变。
     def test_pose_is_copied_saved_and_reset(self):
         position = [3.5, 1.2, 0]
         game = Pose()

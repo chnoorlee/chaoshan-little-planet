@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import story
 
-
+# 用列表模拟一次游玩。每次修改队员或事件后调用 visit，检查主线是否按顺序推进。
 class StoryTests(unittest.TestCase):
     def test_ordered_parade_and_endings(self):
         flags = []
@@ -39,7 +39,7 @@ class StoryTests(unittest.TestCase):
         self.assertEqual(stages, ["intro", "gather", "photo"] + ["parade"] * 5
                          + ["farewell", "calls", "done"])
         self.assertEqual(story.stations_done(["station.st_paifang"]), 0)
-
+    # 同时有几条提示时，试着只换手里拿的东西，看看导航目标是否跟着变化。
     def test_held_item_takes_precedence_over_hints(self):
         flags = ["intro", "ahao.hushed", "ahai.asked"]
         for item, key, location in (("pole", "pole", "spot.under_ahao"),
@@ -50,7 +50,7 @@ class StoryTests(unittest.TestCase):
         after = story.plan(["ahong", "ahao"], flags, 2, None, False)
         self.assertEqual(after["objective"]["at"], "spot.goose")
         self.assertIn("pickGoose", [a.get("run") for a in after["actions"]])
-
+    # 两个人刚好能练对槌，叠罗汉还差一个人。
     def test_gang_size_thresholds_and_ties(self):
         flags = ["intro", "arui.asked", "ajuan.asked"]
         state = story.plan(["ahong", "ahao"], flags, 2, None, False)

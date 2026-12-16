@@ -22,15 +22,15 @@ URLS = {
 LIMIT = 64 * 1024 * 1024
 MANIFEST = json.loads((HERE / "resources.json").read_text("utf-8"))
 
-
+# 先查长度和 SHA-256 摘要。即使文件名相同，内容和清单对不上也会报错。
 def checked(name, data, allowed):
     """A few text assets have separate known Git LF and Windows CRLF hashes."""
     digest = hashlib.sha256(data).hexdigest()
-    if (len(data), digest) not in zip(allowed[::2], allowed[1::2]):
+    if (len(data), digest) not in zip(allowed[::2], allowed[1::2]):  # 把长度和摘要按原顺序配成一对。
         raise ValueError(f"资源版本不匹配 / Unexpected file: {name}")
     return data
 
-
+# 只在压缩包里读清单列出的文件。原始 ZIP 和外面多一层目录的仓库 ZIP 都能识别。
 def read_archive(path, kind):
     if path.stat().st_size > LIMIT:
         raise ValueError("请选择小于 64 MiB 的原始 ZIP。")
@@ -38,7 +38,7 @@ def read_archive(path, kind):
         first = "index.html" if kind == "game" else "pyodide.mjs"
         roots = [n[:-len(first)] for n in archive.namelist()
                  if n == first or (n.endswith("/" + first) and n.count("/") == 1)]
-        if len(roots) != 1:
+        if len(roots) != 1:  # 入口必须唯一，以免混用不同目录的资源。
             raise ValueError("未找到对应版本的资源入口，请选择原始 ZIP。")
         result = {}
         for name, allowed in MANIFEST[kind].items():
@@ -51,7 +51,7 @@ def read_archive(path, kind):
             result[name] = checked(name, archive.read(item), allowed)
     return result
 
-
+# 先找随项目提供的原包或资源目录。game 是游戏内容，runtime 是运行 Python 的环境。
 def _bundled(kind):
     if kind == "game":
         paths = [APP / "test_local.zip"]
@@ -70,7 +70,7 @@ def _bundled(kind):
                 for name, allowed in MANIFEST[kind].items()}
     raise FileNotFoundError(kind)
 
-
+# 就近读取资源。如果本地缺文件或版本不对，再试以前导入并缓存的压缩包。
 def local_files(kind):
     """A rejected local file must not hide a verified import."""
     try:
@@ -86,7 +86,7 @@ def local_files(kind):
             f"没有可用的 {kind} 资源 ({problem})。请启动 launcher.pyw 或运行 python game.py --prepare。"
         ) from problem
 
-
+# 先在临时目录中检查新文件。只有全部通过，才替换之前能用的缓存。
 def install(kind, source=None):
     """Verify a local import or download first, then replace only this app's cache."""
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -102,11 +102,11 @@ def install(kind, source=None):
                     if out.tell() + len(chunk) > LIMIT:
                         raise ValueError("下载文件超过 64 MiB。")
                     out.write(chunk)
-        data = read_archive(file, kind)
+        data = read_archive(file, kind)  # 这一步如果抛出异常，就不会执行下一行替换。
         file.replace(CACHE / (kind + ".zip"))
         return data
 
-
+# 仅在调用方允许下载且本地找不到可用文件时联网。
 def resolve(kind, download=False):
     try:
         return local_files(kind)

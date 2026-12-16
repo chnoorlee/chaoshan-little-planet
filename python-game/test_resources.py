@@ -8,7 +8,7 @@ import zipfile
 
 import resources
 
-
+# 用临时目录和很小的测试文件模拟导入，避免影响玩家已有的资源。
 class ResourceTests(unittest.TestCase):
     def setUp(self):
         temp = TemporaryDirectory()
@@ -32,7 +32,7 @@ class ResourceTests(unittest.TestCase):
         for name in ("index.html", "project-1/index.html"):
             data = resources.read_archive(self.make(name, self.data), "game")
             self.assertEqual(data, {"index.html": self.data})
-
+    # 先导入正确的包，再导入长度一样但内容错误的包，检查上一个包能否继续使用。
     def test_failed_import_keeps_previous_copy(self):
         resources.install("game", self.make("index.html", self.data))
         with self.assertRaisesRegex(ValueError, "Unexpected file"):

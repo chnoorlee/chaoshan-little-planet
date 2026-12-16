@@ -1,13 +1,13 @@
 """Bind the uploaded renderer to Python, replacing the old methods in memory."""
 from textwrap import dedent
 
-
+# 先找到指定的类或函数，再替换其中一段代码。前后两段照原样拼回去。
 def between(source, anchor, begin, stop, code):
     start = source.index(begin, source.index(anchor))
     end = source.index(stop, start + len(begin))
     return source[:start] + dedent(code) + source[end:]
 
-
+# 小游戏的判定在 festival.py，跟队、时钟、互动选择和导航在 field.py。这里负责接入场景。
 def patch(source):
     source = between(source, 'var GR=class', 'press(){', '},KR=8,qR=', """
         press(){ PY.festival.slap(this) }

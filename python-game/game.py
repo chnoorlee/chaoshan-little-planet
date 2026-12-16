@@ -25,8 +25,8 @@ KNOWN_BUILDS = {
     "752a33b70eee577b47dc76974198849f3490536c17094ecd67af2105331222b8",  # Original archive
     "2fc71db07aff18fd506f517ffec585b2b46024e32137aec4bd5a12445e568641",  # Updated web credits
 }
-SOURCES = ("motion", "progress", "story", "festival", "field")
-PORT = {"html": 18762, "python": 18763}
+SOURCES = ("motion", "progress", "story", "festival", "field")  # 浏览器要加载的五个 Python 玩法模块。
+PORT = {"html": 18762, "python": 18763}  # 端口不同，浏览器会分开保存两个版本的进度。
 TYPES = {".js": "text/javascript", ".mjs": "text/javascript", ".wasm": "application/wasm",
          ".py": "text/plain", ".glb": "model/gltf-binary", ".gz": "application/octet-stream",
          ".webp": "image/webp", ".css": "text/css", ".json": "application/json"}
@@ -35,31 +35,31 @@ TYPES = {".js": "text/javascript", ".mjs": "text/javascript", ".wasm": "applicat
 def original_files():
     return resources.local_files("game")
 
-
+# 准备 Python 版要用的文件。先核对脚本版本，避免在不匹配的游戏里替换错方法。
 def python_files(original):
     files = original.copy()
     if hashlib.sha256(files.get(BUNDLE, b"")).hexdigest() not in KNOWN_BUILDS:
         raise ValueError("游戏构建与移植版本不匹配。请使用原始 test_local.zip。")
     source = files[BUNDLE].decode("utf8")
     for module in (motion_patch, story_patch, progress_patch, field_patch):
-        source = module.patch(source)
+        source = module.patch(source)  # 让原来调用这些方法的地方转去运行 Python。
     boot = (HERE / "boot.js").read_text("utf8")
     bridge = "\n".join((HERE / f"{key}_bridge.js").read_text("utf8") for key in ("motion", "story"))
     entry = "tB().catch"
     if source.count(entry) != 1:
         raise ValueError("找不到游戏入口。")
-    # Injection is in memory only. No change to the assets in the ZIP or the checkout.
+    # 只修改内存里的副本，磁盘上的原始游戏和压缩包保持原样。
     source = source.replace(entry, "\n" + bridge + "\n" + entry)
     files[BUNDLE] = (boot + "\n" + source).encode("utf8")
-    for name in SOURCES:
+    for name in SOURCES:  # 例如浏览器请求 /logic/field.py 时，能读到本目录的 field.py。
         files[f"logic/{name}.py"] = (HERE / f"{name}.py").read_bytes()
     runtime = resources.local_files("runtime")
     for name in ["pyodide.mjs", "pyodide.asm.js", "pyodide.asm.wasm",
                  "pyodide-lock.json", "python_stdlib.zip"]:
         files["runtime/" + name] = runtime[name]
-    return files
+    return files  # 返回“访问路径 → 文件内容”的字典。
 
-
+# 浏览器请求一个文件时，只在准备好的字典里查找。查不到就返回 404。
 class GameRequest(BaseHTTPRequestHandler):
     """Only the fixed asset dictionary is visible to the embedded browser."""
     def serve(self, body):
@@ -79,7 +79,7 @@ class GameRequest(BaseHTTPRequestHandler):
             try:
                 self.wfile.write(data)
             except (ConnectionError, TimeoutError):
-                pass  # A browser can cancel requests when a scene is closed.
+                pass  # 关闭游戏窗口时，浏览器可能提前取消请求。
 
     def do_GET(self):
         self.serve(True)
@@ -90,7 +90,7 @@ class GameRequest(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         pass
 
-
+# 本机服务只监听 127.0.0.1。它负责送文件，开始游戏后的移动和任务判断在浏览器里运行。
 class Host(ThreadingHTTPServer):
     request_queue_size = 96
     allow_reuse_address = os.name != "nt"
@@ -103,7 +103,7 @@ class Host(ThreadingHTTPServer):
         self.url = f"http://127.0.0.1:{self.server_port}/index.html?lang=zh"
 
     def start(self):
-        threading.Thread(target=self.serve_forever, daemon=True).start()
+        threading.Thread(target=self.serve_forever, daemon=True).start()  # 另开线程处理请求，窗口仍可点击。
 
     def stop(self):
         self.shutdown()
@@ -123,7 +123,7 @@ def open_window(url, desktop=True):
     if not webbrowser.open_new_tab(url):
         raise OSError("请在浏览器打开 " + url)
 
-
+# 用 python game.py 启动时从这里读。默认打开 Python 版，传入 --html 才切到网页版。
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--html", action="store_true", help="Run the original web build")
@@ -135,7 +135,7 @@ def main():
     try:
         if args.import_zip:
             resources.install("game", args.import_zip)
-        if args.prepare:
+        if args.prepare:  # --prepare 只准备和校验资源，完成后就退出。
             for key in ("game", "runtime"):
                 data = resources.resolve(key, download=True)
                 print(f"Verified {len(data)} {key} files", flush=True)
@@ -149,7 +149,7 @@ def main():
         if not args.serve:
             open_window(server.url, not args.html)
         try:
-            server.serve_forever()
+            server.serve_forever()  # 持续处理浏览器的请求，按 Ctrl+C 停止。
         except KeyboardInterrupt:
             pass
 

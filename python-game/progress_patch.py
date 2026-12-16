@@ -1,5 +1,5 @@
 """Replace both save models at their original binding sites in the JS bundle."""
-
+# 下面这段脚本负责在浏览器里读写存档。判断进度是否有效、能否重复入队，请看 progress.py。
 _POSE = r"""
 var xR="unspool:pose:v1";
 function pyLocalStorage() {
@@ -98,7 +98,7 @@ def _replace(source, start, end, replacement):
     right = source.index(end, left)
     return source[:left] + replacement + source[right:]
 
-
+# 分两次替换。第一处接入角色位置，第二处接入任务和收集进度。
 def patch(source: str) -> str:
     source = _replace(source, "var xR=`unspool:pose:v1`", ",ER=[[.55,.4,.07,0]", _POSE)
     return _replace(source, ",pz=(e,t=200)=>", ",yz=e=>e<.5?", _JOURNAL)

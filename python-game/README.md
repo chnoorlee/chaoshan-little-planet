@@ -38,6 +38,8 @@ python game.py
 
 ## 看代码
 
+[从阿鸿入队开始读 Python](CODE_GUIDE.md) · 用入队、找鹅和转弯三个例子，跟着中文注释看函数的输入、判断和结果。
+
 [查看桌面版架构图](../docs/figures/python-architecture.png) · [单页 PDF](../docs/figures/python-architecture.pdf) · [draw.io 源图](../docs/figures/python-architecture.drawio)
 
 | 文件 | 主要职责 |
@@ -46,7 +48,7 @@ python game.py
 | [boot.js](boot.js)、[motion_bridge.js](motion_bridge.js) 和 [story_bridge.js](story_bridge.js) | 在窗口内载入 CPython，并在浏览器与 Python 之间传递对象。 |
 | [motion.py](motion.py) 和 [field.py](field.py) | 角色在球面上的移动、队伍轨迹采样、导航和时钟。 |
 | [story.py](story.py) 和 [progress.py](progress.py) | 任务、可用互动、队员及存档。 |
-| [festival.py](festival.py) | 拍纸牌、节拍和工夫茶的互动判定。 |
+| [festival.py](festival.py) | 捶牛肉丸、练对槌和冲工夫茶的互动判定。 |
 | [replay.py](replay.py) | 用同一条行走轨迹核对线性查找和实际使用的二分查找。 |
 
 ## 不加载 3D 场景也能做的实验

@@ -15,11 +15,11 @@ RUST = "#992D23"
 TEAL = "#195955"
 GOLD = "#BC8742"
 
-
+# 双击 PLAY.cmd 会打开这个窗口。界面布局可以先略过，点击按钮后从 launch 开始看。
 class Launcher:
     def __init__(self, root):
         self.root = root
-        self.hosts = {}
+        self.hosts = {}  # 按版本保存已启动的服务，再次点击可以复用。
         self.assets = None
         self.buttons = []
         self.worker = ThreadPoolExecutor(max_workers=1)
@@ -71,7 +71,7 @@ class Launcher:
             label(sub,font(15), "#664D36")
             strip = tk.Frame(box,width=px(300),height=px(19),bg="#FFFCF3")
             strip.pack()
-            btn = tk.Button(box,text=button,command=lambda key=edition: self.launch(key),
+            btn = tk.Button(box,text=button,command=lambda key=edition: self.launch(key),  # 用默认参数记住当前按钮的版本。
                             font=font(17,True),bg=color,fg="white",activebackground=INK,
                             activeforeground="white",cursor="hand2",relief="flat",borderwidth=0,pady=px(10))
             btn.pack(fill="x")
@@ -87,7 +87,7 @@ class Launcher:
         x=(root.winfo_screenwidth()-root.winfo_reqwidth())//2
         y=(root.winfo_screenheight()-root.winfo_reqheight())//2
         root.geometry(f"+{max(x,0)}+{max(y,0)}")
-
+    # 首次点击先读取本地资源，缺文件时再让玩家选择下载或导入。
     def launch(self, edition):
         if self.assets is None:
             try:
@@ -114,7 +114,7 @@ class Launcher:
                 messagebox.showerror("无法读取原作资源", str(exc), parent=self.root)
                 return
         self.start_game(edition)
-
+    # 把下载与校验交给后台线程，避免窗口在等待期间卡住。
     def prepare(self, edition, kind, source=None):
         for button in self.buttons:
             button.configure(state="disabled")
@@ -123,7 +123,7 @@ class Launcher:
 
         def done():
             if not job.done():
-                self.root.after(150, done)
+                self.root.after(150, done)  # 150 毫秒后再检查一次，期间窗口仍能响应操作。
                 return
             for button in self.buttons:
                 button.configure(state="normal")
@@ -138,7 +138,7 @@ class Launcher:
             self.start_game(edition)
 
         self.root.after(150, done)
-
+    # 先启动本地服务，再打开它提供的网址。关闭启动器时，close 会停止这些服务。
     def start_game(self, edition):
         try:
             if edition not in self.hosts:
@@ -153,7 +153,7 @@ class Launcher:
                 except OSError as exc:
                     if exc.errno not in (48, 98, 10048):
                         raise
-                    server = game.Host(edition, port=0, assets=self.assets)
+                    server = game.Host(edition, port=0, assets=self.assets)  # 端口被占用，传 0 让系统分配。
                 server.start()
                 self.hosts[edition] = server
             server = self.hosts[edition]
@@ -182,4 +182,4 @@ if __name__ == "__main__":
     root.withdraw()
     app = Launcher(root)
     root.deiconify()
-    root.mainloop()
+    root.mainloop()  # 等待点击、键盘和关闭窗口等事件。
