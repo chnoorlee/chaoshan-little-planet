@@ -1,6 +1,7 @@
 """Build the touch-enabled Python demo from this checkout into DESTINATION/public."""
 import argparse
 import ast
+import base64
 import gzip
 import hashlib
 import io
@@ -130,6 +131,74 @@ def mobile_stdlib(archive: bytes) -> bytes:
     return output.getvalue()
 
 
+def opening_page(script):
+    """Embed the game's two opening calls and four dialogue lines in the first response."""
+    lines = {"zh": {}, "en": {}}
+    for key in ("name.ahong", "name.mom", "intro.call", "intro.mom", "ahong.intro"):
+        values = re.findall(r'"' + re.escape(key) + r'":`([^`]+)`', script)
+        if len(values) != 2:
+            raise ValueError(f"Check the two translations for {key}")
+        for lang, value in zip(lines, values):
+            lines[lang][key] = value
+    subtitle = re.search(r'subtitle:\{zh:`([^`]+)`,en:`([^`]+)`\}', script)
+    if not subtitle:
+        raise ValueError("Missing opening subtitle")
+    for lang, title in zip(lines, subtitle.groups()):
+        source = lines[lang]
+        call = source["intro.call"].replace("{nick}", "A-di" if lang == "en" else "阿弟")
+        dialogue = source["ahong.intro"].split("|")
+        word = re.match(r"〔(食未·[^〕]+)〕", dialogue[0])
+        if not word or len(dialogue) != 4:
+            raise ValueError("Check Ahong's greeting")
+        dialogue[0] = dialogue[0][word.end():]
+        lines[lang] = dict(subtitle=title, ahong=source["name.ahong"], mom=source["name.mom"],
+                           word=word[1], text=[call, source["intro.mom"], *dialogue])
+    text = json.dumps(lines, ensure_ascii=False).replace("<", r"\u003c")
+    shell = (HERE / "landscape.html").read_text("utf8")
+    js = replace_once((HERE / "opening.js").read_text("utf8"), "INTRO_LINES", text)
+    shell = replace_once(shell, "/* OPENING_JS */", js)
+    shell = replace_once(shell, "/* OPENING_CSS */", (HERE / "opening.css").read_text("utf8"))
+    for name in ("planet", "ahong"):
+        image = base64.b64encode((HERE / f"{name}.webp").read_bytes()).decode("ascii")
+        shell = replace_once(shell, name.upper() + "_WEBP", image)
+    return shell.encode()
+
+
+def connect_opening(script):
+    """Use the original recruitment callback once both the story and scene are ready."""
+    ready = 'dispatchEvent(new Event(`chaoshan:ready`))'
+    script = replace_once(script, ready, ready + """,
+        window.frameElement?.opening?.ready(jF, () => {
+            if (!$.ready || $.started || E.hasProgress || E.invalidSave || le.phase !== "intro") return;
+            // A different tab may have started a game since the journal was read.
+            try {
+                if (E.storage?.getItem(E.key)) return location.reload();
+            } catch { /* Storage blocked. Continue without persistence. */ }
+            le.readOpening = true;
+            $.onStart();
+        })""")
+    script = replace_once(script, "eB=new aR;eB.registerSample", """eB=new aR({
+        createContext: () => window.frameElement?.opening?.takeAudio() ??
+            new (zL())({latencyHint:"interactive"})
+    });eB.registerSample""")
+    script = replace_once(script, "_.arrive(),d.setView(", "_.arrive(le.readOpening ? .2 : 2.5),d.setView(")
+    callback = "()=>{this.progress.flag(`intro`),this.recruit(`ahong`),this.after(4,()=>t.vanish())}"
+    script = replace_once(script, "this.say(`ahong`,`ahong.intro`," + callback + ")",
+                          "this.say(`ahong`,`ahong.intro`,completeIntro)")
+    intro = "playIntro(){this.busy=!0;let e=this.r(`ahong`),t=this.r(`mom`);"
+    return replace_once(script, intro, intro + "const completeIntro=" + callback + """;
+        if (this.readOpening) {
+            this.readOpening = false;
+            this.busy = false;
+            const {word} = qp($F("ahong.intro")[0]);
+            if (word) Jp(word);
+            this.progress.flag("seen:ahong.intro");
+            completeIntro();
+            return;
+        }
+    """)
+
+
 def mobile_bundle(script):
     # Keep keyboard prompts when a classmate opens the same link on a laptop.
     pixel = "||0,s=o||Math.min(devicePixelRatio,"
@@ -184,7 +253,7 @@ def mobile_bundle(script):
         touch = touch.replace("press E", "tap the screen").replace("Press E", "Tap the screen")
         return "(phonePlay?" + touch + ":" + keyboard + ")"
     script = re.sub(r'(?<=\.hint":)\x60[^\x60\r\n]*(?:按 E|[Pp]ress E)[^\x60\r\n]*\x60', touch_hint, script)
-    return (HERE / "render.js").read_text("utf8") + "\n" + script
+    return (HERE / "render.js").read_text("utf8") + "\n" + connect_opening(script)
 
 
 def checkout_files():
@@ -222,7 +291,7 @@ def export_files():
         digest = hashlib.sha256(data[name]).hexdigest()[:12]
         html = replace_once(html, f'"/{name}"', f'"/{name}?v={digest}"')
     data['play.html'] = html.encode()
-    data['index.html'] = (HERE / "landscape.html").read_bytes()
+    data['index.html'] = opening_page(script)
     for name, content in data.items():
         if name.startswith('gamejam/') or name in {'sw.js', 'asset_manifest.txt'}:
             continue

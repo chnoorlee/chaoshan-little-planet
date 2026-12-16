@@ -15,23 +15,58 @@
       inset: env(safe-area-inset-top) env(safe-area-inset-right)
              env(safe-area-inset-bottom) env(safe-area-inset-left);
     }
-    iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
-    iframe.rotated { left: 100%; transform: rotate(90deg); }
+    iframe, #opening { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+    .rotated { left: 100% !important; transform: rotate(90deg); }
+    /* OPENING_CSS */
   </style>
 </head>
 <body>
+  <main id="opening" hidden>
+    <section id="cover">
+      <div id="languages">
+        <button lang="zh-CN" value="zh">中文</button><button lang="en" value="en">EN</button>
+      </div>
+      <div class="paper">
+        <div id="date"></div>
+        <h1 lang="zh-CN">潮汕小星球</h1>
+        <strong lang="en">CHAOSHAN LITTLE PLANET</strong>
+        <p id="subtitle"></p>
+        <button class="begin-button"></button>
+        <small id="tuning"></small>
+      </div>
+      <a id="credits" href="/credits.html" target="_blank" rel="noopener"></a>
+      <a id="author" href="/credits.html" target="_blank" rel="noopener">© Maker Jackie</a>
+    </section>
+    <section id="story" hidden>
+      <div class="paper">
+        <div aria-live="polite" aria-atomic="true">
+          <b id="speaker"></b>
+          <button id="word" hidden></button>
+          <p id="line"></p>
+        </div>
+        <footer>
+          <span id="step" role="status"></span>
+          <button id="next"></button>
+        </footer>
+      </div>
+    </section>
+    <button id="retry" hidden></button>
+  </main>
   <script>
     const frame = document.createElement("iframe");
     const touch = matchMedia("(pointer: coarse)");
+    const opening = document.getElementById("opening");
 
     // Rotate the viewport as a unit so canvas picking and touch controls share coordinates.
     function fitGame() {
       const {clientWidth: width, clientHeight: height} = document.body;
       if (!width || !height) return;
       const rotate = touch.matches && height > width;
-      frame.classList.toggle("rotated", rotate);
-      frame.width = rotate ? height : width;
-      frame.height = rotate ? width : height;
+      for (const surface of [frame, opening]) {
+        surface.classList.toggle("rotated", rotate);
+        surface.style.width = (rotate ? height : width) + "px";
+        surface.style.height = (rotate ? width : height) + "px";
+      }
     }
 
     async function startLandscape(event) {
@@ -49,8 +84,12 @@
     frame.title = document.title;
     frame.addEventListener("load", () => {
       const game = frame.contentDocument;
-      if (!game) return;
+      if (!game?.getElementById("world")) {
+        frame.opening?.showRetry();
+        return;
+      }
       function syncLanguage() {
+        if (!opening.hidden) return;
         const lang = game.documentElement.lang || "zh-CN";
         document.documentElement.lang = lang;
         frame.title = lang.startsWith("en") ? "Chaoshan Little Planet" : "潮汕小星球";
@@ -63,8 +102,14 @@
     });
     fitGame();
     new ResizeObserver(fitGame).observe(document.body);
+    /* OPENING_JS */
     frame.src = "/play.html" + location.search + location.hash;
     document.body.append(frame);
   </script>
+  <!-- The first tap works even while the two small stills are arriving. -->
+  <style>
+    #opening { --planet: url("data:image/webp;base64,PLANET_WEBP"); }
+    #opening { --street: url("data:image/webp;base64,AHONG_WEBP"); }
+  </style>
 </body>
 </html>

@@ -13,6 +13,7 @@
   loader.querySelector(".load-scene").append(again);
   function retry(failure) {
     if (loader.classList.contains("done") || loader.dataset.failed) return;
+    if (failure) window.frameElement?.opening?.dismiss();
     if (failure) {
       label.textContent = en() ? "Couldn’t start. Try your phone’s main browser." : "启动失败，试试用手机自带浏览器打开。";
     } else if (again.hidden) {
@@ -26,6 +27,7 @@
   window.addEventListener("error", onFailure);
   window.addEventListener("chaoshan:startup-failed", onFailure, {once: true});
   window.addEventListener("chaoshan:graphics-failed", () => {
+    window.frameElement?.opening?.dismiss();
     clearTimeout(timeout);
     loader.dataset.failed = "graphics";
     label.textContent = en() ? "3D graphics unavailable. Open this link in Safari or Chrome." :
@@ -46,11 +48,13 @@
     again.after(copy);
   }, {once: true});
   window.addEventListener("chaoshan:ready", () => {
+    if (window.frameElement?.opening) loader.style.transition = "none";
     clearTimeout(timeout);
     window.removeEventListener("unhandledrejection", onFailure);
     window.removeEventListener("error", onFailure);
     again.hidden = true;
   }, {once: true});
+  window.addEventListener("webglcontextlost", () => window.frameElement?.opening?.dismiss(), true);
   const link = document.createElement("a");
   link.className = "credit-link";
   link.href = "/credits.html";

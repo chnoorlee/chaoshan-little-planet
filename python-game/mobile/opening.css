@@ -1,0 +1,93 @@
+/* The opening shares the game's rotated viewport and uses its own stills. */
+#opening {
+  z-index: 1;
+  color: #fff4dc;
+  background: linear-gradient(#90bec1, #e5dfc5);
+  font: bold clamp(14px, 4vmin, 18px)/1.4 KaiTi, STKaiti, serif;
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#opening [hidden] { display: none; }
+#opening section { position: absolute; inset: 0; display: flex; box-sizing: border-box; }
+#cover {
+  background: linear-gradient(transparent 45%, #231913a8), var(--planet, none) 72% center / cover;
+  padding: 10px 3.5% 42px;
+  align-items: center;
+}
+#opening .paper {
+  box-sizing: border-box;
+  background: linear-gradient(#321e15, #1e130f);
+  border: 2px solid #e6b845;
+  border-radius: 4px;
+  box-shadow: 0 10px 28px #1c100864, inset 0 0 0 4px #271611, inset 0 0 0 5px #95682e;
+  max-height: 100%;
+  overflow: auto;
+}
+#cover .paper { text-align: center; width: min(420px, 49%); padding: 3.5vmin 2.3% 2.5vmin; }
+#opening h1 {
+  margin: 1vmin 0 0;
+  color: #f6db8c;
+  font-size: clamp(26px, min(5vmax, 10vmin), 42px);
+  line-height: 1.2;
+  letter-spacing: .15em;
+  text-shadow: 1px 2px #75512b;
+}
+#cover strong { font: 900 clamp(9px, 1.3vmax, 12px) Georgia, serif; letter-spacing: .16em; color: #cfbda6; }
+#date { color: #ffad8d; font-size: .83em; letter-spacing: .24em; }
+#date::before {
+  content: ""; display: block; margin: 0 auto 2vmin; height: 8px; width: 98%;
+  border-top: 2px solid #c59135;
+  background: repeating-linear-gradient(90deg, #c59135 0 2px, transparent 2px 24px);
+}
+#subtitle { white-space: pre-line; margin: 1.8vmin auto; line-height: 1.3; }
+#opening:lang(en) p { font: 500 .95em/1.35 system-ui, sans-serif; }
+#opening button, #opening a {
+  font: inherit; color: inherit; cursor: pointer; padding: 0; border: 0;
+  background: none; border-radius: 3px; touch-action: manipulation;
+}
+#opening .begin-button, #opening #next, #opening #speaker, #opening #word {
+  display: inline-block; background: linear-gradient(#d9573e, #98281f);
+  color: #fff9eb; border: 2px solid #eabc45; box-shadow: 0 3px #120804, inset 0 0 0 2px #82281a;
+  border-radius: 4px; padding: 0 18px; min-height: 44px;
+}
+#opening .begin-button { width: 100%; font-size: 1.35em; letter-spacing: .2em; }
+#opening:lang(en) .begin-button { letter-spacing: .04em; }
+#opening button:active { filter: brightness(1.18); transform: translateY(1px); }
+#tuning { display: block; font-size: .8em; color: #dac9b7; margin-top: 3vmin; }
+#languages, #opening a {
+  position: absolute; background: #291911e8; border: 1px solid #edc568;
+  border-radius: 5px; font: 700 13px system-ui, sans-serif;
+}
+#languages { top: 3%; right: 1.5%; padding: 3px; }
+#languages button { min-height: 34px; min-width: 44px; }
+#languages [aria-pressed="true"] { background: #bf3a24; box-shadow: inset 0 0 0 1px #d89c4a; }
+#opening a { bottom: 8px; padding: 6px 10px; font-size: 12px; color: #ffe8aa; }
+#credits { left: 3.5%; }
+#author { right: 3.5%; }
+#story {
+  background: linear-gradient(transparent 45%, #2319135c), var(--street, none) 54% 35% / cover;
+  justify-content: center; align-items: flex-end; padding: 3vmin 4% 5vmin;
+}
+#story .paper { width: min(610px, 100%); padding: 9px 20px 14px; }
+#opening #speaker { line-height: 34px; min-height: 34px; }
+#opening #word { font-size: .92em; margin-left: .8em; min-height: 38px; padding: 0 10px; }
+#opening #word[hidden] { display: none; }
+#line { margin: 2vmin 0; min-height: 2.8em; font-size: 1.1em; }
+#story footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+#step { font: 700 14px system-ui, sans-serif; color: #f0cc77; }
+#next:disabled { opacity: .75; }
+#opening #retry {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+  background: #321e15; border: 1px solid #edc568; padding: 10px; font-size: 14px;
+}
+@media (max-height: 365px), (max-width: 365px) {
+  #date, #tuning { display: none; }
+  #cover .paper { width: 52%; padding: 10px 12px; }
+  #story .paper { padding: 8px 14px 10px; }
+}
+@media (min-aspect-ratio: 5/7) and (max-aspect-ratio: 7/5) {
+  #cover .paper { width: min(420px, 85%); }
+  #cover { justify-content: center; padding-top: 60px; }
+}

@@ -20,6 +20,28 @@ class MobileExportTests(unittest.TestCase):
         with TemporaryDirectory() as empty, patch.object(game.resources, "CACHE", Path(empty)):
             cls.files = dict(build_site.export_files())
 
+    def test_first_response_includes_the_playable_opening(self):
+        shell = self.files["index.html"]
+        self.assertLess(len(gzip.compress(shell)), 64 * 1024)
+        html = shell.decode()
+        self.assertEqual(html.count("data:image/webp;base64,"), 2)
+        self.assertLess(html.index("start.onclick"), html.index("data:image/webp;base64,"))
+        lines = json.loads(re.search(r"const lines = (.+);", html)[1])
+        for lang, nick in (("zh", "阿弟"), ("en", "A-di")):
+            with self.subTest(lang=lang):
+                opening = lines[lang]
+                self.assertIn(nick, opening["text"][0])
+                self.assertEqual(len(opening["text"]), 6)
+                self.assertEqual(opening["word"], "食未·ziah8 bhuê7")
+                original = "〔" + opening["word"] + "〕" + "|".join(opening["text"][2:])
+                self.assertIn(original, self.files[game.BUNDLE].decode())
+        self.assertIn("audio/words/ziahbhue.mp3", self.files)
+
+    def test_opening_requires_both_translations(self):
+        source = self.files[game.BUNDLE].decode().replace('"intro.mom":', '"removed":', 1)
+        with self.assertRaisesRegex(ValueError, "intro.mom"):
+            build_site.opening_page(source)
+
     def test_mobile_stdlib_keeps_original_modules(self):
         original = game.resources.local_files("runtime")["python_stdlib.zip"]
         (packed,) = [data for key, data in self.files.items() if key.endswith("/python_stdlib.zip")]
