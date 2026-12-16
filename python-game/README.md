@@ -45,7 +45,8 @@ python game.py
 | 图解 | 高清图片 | 单页 PDF | 可编辑源图 | English |
 | --- | --- | --- | --- | --- |
 | 本机服务、浏览器和五个玩法模块如何分工 | [代码架构图](../docs/figures/python-architecture.png) | [PDF](../docs/figures/python-architecture.pdf) | [draw.io](../docs/figures/python-architecture.drawio) | [Architecture](../docs/figures/python-architecture-en.svg) |
-| 阿鸿加入队伍后如何沿着主角的路线转弯 | [游戏流程图](../docs/figures/python-workflow.png) | [PDF](../docs/figures/python-workflow.pdf) | [draw.io](../docs/figures/python-workflow.drawio) | [Gameplay flow](../docs/figures/python-workflow-en.svg) |
+| 从启动、读档到五站巡游和主线结局 | [项目流程图](../docs/figures/project-workflow.png) | [PDF](../docs/figures/project-workflow.pdf) | [双语 draw.io](../docs/figures/project-workflow.drawio) | [Project flowchart](../docs/figures/project-workflow-en.svg) |
+| 阿鸿如何入队并沿着主角的路线转弯 | [入队与跟随流程图](../docs/figures/python-workflow.png) | [PDF](../docs/figures/python-workflow.pdf) | [双语 draw.io](../docs/figures/python-workflow.drawio) | [How Ahong joins and follows](../docs/figures/python-workflow-en.svg) |
 
 | 文件 | 主要职责 |
 | --- | --- |

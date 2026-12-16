@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="#游戏截图">游戏截图</a> · <a href="docs/PLAY.md">图解玩法</a> · <a href="#本地运行">本地运行</a> · <a href="docs/architecture/">技术架构与模块调用图集</a> · <a href="#python-桌面版架构">桌面架构图</a> · <a href="#阿鸿入队与跟随流程">游戏流程图</a>
+  <a href="#游戏截图">游戏截图</a> · <a href="docs/PLAY.md">图解玩法</a> · <a href="#本地运行">本地运行</a> · <a href="docs/architecture/">技术架构与模块调用图集</a> · <a href="#python-桌面版架构">桌面架构图</a> · <a href="#项目流程图">项目流程图</a> · <a href="#阿鸿入队与跟随流程">阿鸿入队与跟随</a>
 </p>
 
 ## 游戏截图
@@ -206,7 +206,7 @@ Press **M** or tap the globe. Open **People** (expand **Place list** if needed) 
   <a href="docs/media/game/people-en.jpg"><img src="docs/media/game/people-en.jpg" width="49%" alt="The People tab shows where to find Ahao and includes a Go button"></a>
 </p>
 
-[Python architecture](docs/figures/python-architecture-en.svg) · [Gameplay flow](docs/figures/python-workflow-en.svg)
+[Python architecture](docs/figures/python-architecture-en.svg) · [Project flowchart](docs/figures/project-workflow-en.svg) · [How Ahong joins and follows](docs/figures/python-workflow-en.svg)
 
 </details>
 
@@ -253,15 +253,29 @@ Windows 装有 Python 和 Tk 时，也可以在解压后双击 `PLAY.cmd` 选择
 
 [高清架构图](docs/figures/python-architecture.png) · [单页 PDF](docs/figures/python-architecture.pdf) · [draw.io 源图](docs/figures/python-architecture.drawio) · [English](docs/figures/python-architecture-en.svg) · [按功能找源码](python-game/README.md#看代码)
 
-## 阿鸿入队与跟随流程
+## 项目流程图
 
-**拐过街角，阿鸿为什么会跟着转弯？** 新游戏里，按 **E** 读完开场对话，[`recruit("ahong")`](python-game/progress.py#L130) 把阿鸿加入名单。按 **W** 往前走，再按 **A** 转弯。阿鸿会沿着你走过的路线跟上来。
+从 [`game.py`](python-game/game.py#L128-L155) 启动 Python 桌面版后，新游戏和读档都会走到同一个判断。[`phase_and_day()`](python-game/story.py#L32-L45) 从上往下找到第一个还没完成的阶段，决定接下来做什么。
 
-![阿鸿入队与跟随流程图。主角移动后，程序判断是否追加轨迹点。两条分支都会继续计算跟随目标、更新阿鸿的位置并绘制下一帧。](docs/figures/python-workflow.png)
+[![项目流程图。校验资源并加载游戏，恢复存档或初始化新游戏。依次检查开场、集齐六人、合影、五站巡游、告别和回家。每次进度变化后重新判断，主线结束后可自由探索。](docs/figures/project-workflow.png)](docs/figures/project-workflow.png)
 
-[高清流程图](docs/figures/python-workflow.png) · [单页 PDF](docs/figures/python-workflow.pdf) · [draw.io 源图](docs/figures/python-workflow.drawio) · [English](docs/figures/python-workflow-en.svg) · [中文代码阅读指南](python-game/CODE_GUIDE.md)
+[高清流程图](docs/figures/project-workflow.png) · [单页 PDF](docs/figures/project-workflow.pdf) · [双语 draw.io 源图](docs/figures/project-workflow.drawio) · [English](docs/figures/project-workflow-en.svg)
 
-从右上角的「移动主角」开始看这一帧。[`move()`](python-game/motion.py#L192) 更新主角位置，[`record()`](python-game/field.py#L69) 在主角离上一个轨迹点至少 0.1 个单位时追加新点。即使这一帧没有新点，[`follow()`](python-game/field.py#L98) 仍会调用 [`sample()`](python-game/field.py#L75)，从最新记录点沿原路回退 1 个单位，算出阿鸿要走向的目标。
+如果存档里已经打完巡游前三站，读档后导航会指向第四站浮桥头。[`stations_done()`](python-game/story.py#L24-L29) 从第一站开始数，遇到缺口就停。即使存档里有第一、第三站的记录，只要缺了第二站，进度就只算 **1/5**。
+
+### 阿鸿入队与跟随流程
+
+按 **E** 读完开场对话，再按 **W** 往前走、按 **A** 转弯。图的上半段是阿鸿入队时的处理，下半段是游戏每帧重复的跟随计算。
+
+[![阿鸿入队与跟随流程图。招募时先查重，再同步场景队伍。每帧更新主角位置，按着地状态和移动距离决定是否追加轨迹点。跟随开启时沿轨迹取目标点，更新阿鸿的位置并绘制画面。](docs/figures/python-workflow.png)](docs/figures/python-workflow.png)
+
+[高清流程图](docs/figures/python-workflow.png) · [单页 PDF](docs/figures/python-workflow.pdf) · [双语 draw.io 源图](docs/figures/python-workflow.drawio) · [English](docs/figures/python-workflow-en.svg) · [中文代码阅读指南](python-game/CODE_GUIDE.md)
+
+**阿鸿只入队一次。** [`recruit("ahong")`](python-game/progress.py#L130-L131) 调用 [`_add()`](python-game/progress.py#L105-L110) 检查名单。首次加入返回 `True`，浏览器[尝试保存进度](python-game/progress_patch.py#L69-L78)。再次招募返回 `False`，名单保持不变。
+
+**主角停下后，阿鸿还能追上来。** [`move()`](python-game/motion.py#L192) 更新主角的位置。主角在室外着地时，[`record()`](python-game/field.py#L69-L72) 只在轨迹为空或距上一个记录点至少 **0.1** 个单位时追加新点。只要跟随开启，即使这一帧没有新点，[`follow()`](python-game/field.py#L98-L132) 仍会更新阿鸿的位置。
+
+**拐弯时，阿鸿要走到哪里？** 阿鸿排在第一位，目标点从最新记录点沿原路往回量 **1** 个单位。[`sample()`](python-game/field.py#L75-L95) 用二分查找定位相邻的两个轨迹点，再在两点之间插值。保留的轨迹不够长时，就取最早的点。
 
 ## 署名与使用范围
 

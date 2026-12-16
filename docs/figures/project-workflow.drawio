@@ -1,0 +1,517 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" compressed="false">
+  <diagram id="zh" name="项目流程图">
+    <mxGraphModel grid="0" page="1" pageWidth="960" pageHeight="1826" pageScale="1" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#143647;fontFamily=Microsoft YaHei;fontSize=32;fontStyle=1;" value="项目流程图">
+          <mxGeometry x="40.0" y="15.0" width="610" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="brand" parent="1" vertex="1" style="text;align=right;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00675D;fontFamily=Microsoft YaHei;fontSize=17;fontStyle=1;" value="潮汕小星球   /   Python 桌面版">
+          <mxGeometry x="629.0" y="24.0" width="292" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#D8E5E4;strokeColor=none;strokeWidth=2;fontColor=#153446;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="">
+          <mxGeometry x="40.0" y="81.0" width="880" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="1" vertex="1" style="rounded=1;arcSize=50;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#143647;strokeColor=#143647;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=1;" value="开始运行 game.py">
+          <mxGeometry x="107.0" y="109.0" width="306" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="ready" parent="1" vertex="1" style="rhombus;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFF6E2;strokeColor=#C48A38;strokeWidth=2;fontColor=#774310;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=1;" value="资源校验通过？">
+          <mxGeometry x="54.0" y="199.0" width="412" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="error" parent="1" vertex="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=24;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EDF6FC;strokeColor=#5084A4;strokeWidth=2;fontColor=#144D70;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="显示错误及资源准备提示">
+          <mxGeometry x="513.0" y="210.0" width="362" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="stop" parent="1" vertex="1" style="rounded=1;arcSize=50;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#85432F;strokeColor=#85432F;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=1;" value="启动终止">
+          <mxGeometry x="575.0" y="336.0" width="238" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="load" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EFF9F5;strokeColor=#4A9586;strokeWidth=2;fontColor=#153446;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="启动本机服务，在浏览器中&#10;加载 Pyodide 和玩法模块">
+          <mxGeometry x="61.0" y="325.0" width="398" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="read" parent="1" vertex="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=24;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EDF6FC;strokeColor=#5084A4;strokeWidth=2;fontColor=#144D70;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="读取并校验本地存档">
+          <mxGeometry x="55.0" y="433.0" width="410" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="resume" parent="1" vertex="1" style="rhombus;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFF6E2;strokeColor=#C48A38;strokeWidth=2;fontColor=#774310;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=1;" value="继续已有进度？">
+          <mxGeometry x="46.0" y="531.0" width="428" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="restore" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EFF9F5;strokeColor=#4A9586;strokeWidth=2;fontColor=#153446;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="恢复有效的游戏进度">
+          <mxGeometry x="78.0" y="669.0" width="364" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="new" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EFF9F5;strokeColor=#4A9586;strokeWidth=2;fontColor=#153446;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="初始化新游戏">
+          <mxGeometry x="520.0" y="669.0" width="348" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="merge" parent="1" vertex="1" style="ellipse;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#365665;strokeColor=#365665;strokeWidth=2;fontColor=#365665;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="">
+          <mxGeometry x="257.0" y="767.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="phase" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#DBF1E9;strokeColor=#00675D;strokeWidth=2;fontColor=#00675D;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=1;" value="查找首个未完成的阶段&#10;phase_and_day()">
+          <mxGeometry x="56.5" y="798.0" width="407" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-start-ready" edge="1" parent="1" source="start" target="ready" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-ready-error" edge="1" parent="1" source="ready" target="error" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.03314917127071823;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="否">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-error-stop" edge="1" parent="1" source="error" target="stop" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-ready-load" edge="1" parent="1" source="ready" target="load" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="是">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="26" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-load-read" edge="1" parent="1" source="load" target="read" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-read-resume" edge="1" parent="1" source="read" target="resume" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-resume-restore" edge="1" parent="1" source="resume" target="restore" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="是">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="26" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-resume-new" edge="1" parent="1" source="resume" target="new" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="否">
+          <mxGeometry relative="1" as="geometry" x="-0.28338762214983715">
+            <Array as="points">
+              <mxPoint x="694" y="582" />
+            </Array>
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-restore-merge" edge="1" parent="1" source="restore" target="merge" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=none;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-new-merge" edge="1" parent="1" source="new" target="merge" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=none;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="694" y="770" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-merge-phase" edge="1" parent="1" source="merge" target="phase" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="intro" parent="1" vertex="1" style="rhombus;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFF6E2;strokeColor=#C48A38;strokeWidth=2;fontColor=#774310;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=1;" value="开场已完成？">
+          <mxGeometry x="44.0" y="903.0" width="432" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="do-intro" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EFF9F5;strokeColor=#4A9586;strokeWidth=2;fontColor=#153446;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="按 E 读完开场对话&#10;阿鸿加入英歌队">
+          <mxGeometry x="520.0" y="912.0" width="348" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-phase-intro" edge="1" parent="1" source="phase" target="intro" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-intro-do-intro" edge="1" parent="1" source="intro" target="do-intro" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="否">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="junction0" parent="1" vertex="1" style="ellipse;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#365665;strokeColor=#365665;strokeWidth=2;fontColor=#365665;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="">
+          <mxGeometry x="913.0" y="948.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-do-intro-junction0" edge="1" parent="1" source="do-intro" target="junction0" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=none;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gather" parent="1" vertex="1" style="rhombus;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFF6E2;strokeColor=#C48A38;strokeWidth=2;fontColor=#774310;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=1;" value="已招齐 6 人？">
+          <mxGeometry x="44.0" y="1039.0" width="432" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="do-gather" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EFF9F5;strokeColor=#4A9586;strokeWidth=2;fontColor=#153446;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="完成伙伴的任务&#10;把新队员加入名单">
+          <mxGeometry x="520.0" y="1048.0" width="348" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-intro-gather" edge="1" parent="1" source="intro" target="gather" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="是">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="26" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-gather-do-gather" edge="1" parent="1" source="gather" target="do-gather" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="否">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="junction1" parent="1" vertex="1" style="ellipse;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#365665;strokeColor=#365665;strokeWidth=2;fontColor=#365665;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="">
+          <mxGeometry x="913.0" y="1084.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-do-gather-junction1" edge="1" parent="1" source="do-gather" target="junction1" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=none;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-junction1-junction0" edge="1" parent="1" source="junction1" target="junction0" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="photo" parent="1" vertex="1" style="rhombus;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFF6E2;strokeColor=#C48A38;strokeWidth=2;fontColor=#774310;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=1;" value="已拍合影？">
+          <mxGeometry x="44.0" y="1175.0" width="432" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="do-photo" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EFF9F5;strokeColor=#4A9586;strokeWidth=2;fontColor=#153446;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="到祠堂画脸谱，拍合影">
+          <mxGeometry x="520.0" y="1184.0" width="348" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-gather-photo" edge="1" parent="1" source="gather" target="photo" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="是">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="26" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-photo-do-photo" edge="1" parent="1" source="photo" target="do-photo" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="否">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="junction2" parent="1" vertex="1" style="ellipse;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#365665;strokeColor=#365665;strokeWidth=2;fontColor=#365665;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="">
+          <mxGeometry x="913.0" y="1220.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-do-photo-junction2" edge="1" parent="1" source="do-photo" target="junction2" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=none;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-junction2-junction1" edge="1" parent="1" source="junction2" target="junction1" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="parade" parent="1" vertex="1" style="rhombus;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFF6E2;strokeColor=#C48A38;strokeWidth=2;fontColor=#774310;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=1;" value="已依次完成 5 站？">
+          <mxGeometry x="44.0" y="1311.0" width="432" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="do-parade" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EFF9F5;strokeColor=#4A9586;strokeWidth=2;fontColor=#153446;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="跟随灯笼到下一站&#10;按鼓点落槌">
+          <mxGeometry x="520.0" y="1320.0" width="348" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-photo-parade" edge="1" parent="1" source="photo" target="parade" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="是">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="26" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-parade-do-parade" edge="1" parent="1" source="parade" target="do-parade" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="否">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="junction3" parent="1" vertex="1" style="ellipse;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#365665;strokeColor=#365665;strokeWidth=2;fontColor=#365665;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="">
+          <mxGeometry x="913.0" y="1356.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-do-parade-junction3" edge="1" parent="1" source="do-parade" target="junction3" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=none;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-junction3-junction2" edge="1" parent="1" source="junction3" target="junction2" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="farewell" parent="1" vertex="1" style="rhombus;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFF6E2;strokeColor=#C48A38;strokeWidth=2;fontColor=#774310;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=1;" value="已与阿鸿告别？">
+          <mxGeometry x="44.0" y="1447.0" width="432" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="do-farewell" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EFF9F5;strokeColor=#4A9586;strokeWidth=2;fontColor=#153446;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="找到阿鸿，和他道别">
+          <mxGeometry x="520.0" y="1456.0" width="348" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-parade-farewell" edge="1" parent="1" source="parade" target="farewell" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="是">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="26" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-farewell-do-farewell" edge="1" parent="1" source="farewell" target="do-farewell" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="否">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="junction4" parent="1" vertex="1" style="ellipse;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#365665;strokeColor=#365665;strokeWidth=2;fontColor=#365665;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="">
+          <mxGeometry x="913.0" y="1492.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-do-farewell-junction4" edge="1" parent="1" source="do-farewell" target="junction4" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=none;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-junction4-junction3" edge="1" parent="1" source="junction4" target="junction3" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="home" parent="1" vertex="1" style="rhombus;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFF6E2;strokeColor=#C48A38;strokeWidth=2;fontColor=#774310;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=1;" value="已回家？">
+          <mxGeometry x="44.0" y="1583.0" width="432" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="do-home" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EFF9F5;strokeColor=#4A9586;strokeWidth=2;fontColor=#153446;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="听到妈妈呼唤后回家&#10;打开侨批">
+          <mxGeometry x="520.0" y="1592.0" width="348" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-farewell-home" edge="1" parent="1" source="farewell" target="home" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="是">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="26" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-home-do-home" edge="1" parent="1" source="home" target="do-home" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="否">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-do-home-junction4" edge="1" parent="1" source="do-home" target="junction4" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="916" y="1631" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-junction0-phase" edge="1" parent="1" source="junction0" target="phase" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="进度更新后重新判断">
+          <mxGeometry relative="1" as="geometry" x="0.2012356575463372">
+            <Array as="points">
+              <mxPoint x="916" y="834" />
+            </Array>
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="done" parent="1" vertex="1" style="rounded=1;arcSize=50;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#143647;strokeColor=#143647;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=1;" value="主线结束，可自由探索">
+          <mxGeometry x="58.5" y="1724.0" width="403" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-home-done" edge="1" parent="1" source="home" target="done" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;fontColor=#00675D;" value="是">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="26" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="en" name="Project flowchart">
+    <mxGraphModel grid="0" page="1" pageWidth="960" pageHeight="1826" pageScale="1" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#143647;fontFamily=Arial;fontSize=32;fontStyle=1;" value="Project flowchart">
+          <mxGeometry x="40.0" y="15.0" width="610" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="brand" parent="1" vertex="1" style="text;align=right;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00675D;fontFamily=Arial;fontSize=17;fontStyle=1;" value="Chaoshan Little Planet   /   Python">
+          <mxGeometry x="629.0" y="24.0" width="292" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#D8E5E4;strokeColor=none;strokeWidth=2;fontColor=#153446;fontFamily=Arial;fontSize=20;fontStyle=0;" value="">
+          <mxGeometry x="40.0" y="81.0" width="880" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="1" vertex="1" style="rounded=1;arcSize=50;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#143647;strokeColor=#143647;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Arial;fontSize=20;fontStyle=1;" value="Start game.py">
+          <mxGeometry x="107.0" y="109.0" width="306" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="ready" parent="1" vertex="1" style="rhombus;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFF6E2;strokeColor=#C48A38;strokeWidth=2;fontColor=#774310;fontFamily=Arial;fontSize=20;fontStyle=1;" value="Assets verified?">
+          <mxGeometry x="54.0" y="199.0" width="412" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="error" parent="1" vertex="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=24;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EDF6FC;strokeColor=#5084A4;strokeWidth=2;fontColor=#144D70;fontFamily=Arial;fontSize=20;fontStyle=0;" value="Show how to prepare assets">
+          <mxGeometry x="513.0" y="210.0" width="362" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="stop" parent="1" vertex="1" style="rounded=1;arcSize=50;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#85432F;strokeColor=#85432F;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Arial;fontSize=20;fontStyle=1;" value="Startup stops">
+          <mxGeometry x="575.0" y="336.0" width="238" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="load" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EFF9F5;strokeColor=#4A9586;strokeWidth=2;fontColor=#153446;fontFamily=Arial;fontSize=20;fontStyle=0;" value="Start the local server and load&#10;Pyodide and game modules">
+          <mxGeometry x="61.0" y="325.0" width="398" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="read" parent="1" vertex="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=24;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EDF6FC;strokeColor=#5084A4;strokeWidth=2;fontColor=#144D70;fontFamily=Arial;fontSize=20;fontStyle=0;" value="Read and validate local saves">
+          <mxGeometry x="55.0" y="433.0" width="410" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="resume" parent="1" vertex="1" style="rhombus;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFF6E2;strokeColor=#C48A38;strokeWidth=2;fontColor=#774310;fontFamily=Arial;fontSize=19;fontStyle=1;" value="Resume a saved game?">
+          <mxGeometry x="46.0" y="531.0" width="428" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="restore" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EFF9F5;strokeColor=#4A9586;strokeWidth=2;fontColor=#153446;fontFamily=Arial;fontSize=20;fontStyle=0;" value="Restore saved progress">
+          <mxGeometry x="78.0" y="669.0" width="364" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="new" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EFF9F5;strokeColor=#4A9586;strokeWidth=2;fontColor=#153446;fontFamily=Arial;fontSize=20;fontStyle=0;" value="Initialize a new game">
+          <mxGeometry x="520.0" y="669.0" width="348" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="merge" parent="1" vertex="1" style="ellipse;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#365665;strokeColor=#365665;strokeWidth=2;fontColor=#365665;fontFamily=Arial;fontSize=20;fontStyle=0;" value="">
+          <mxGeometry x="257.0" y="767.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="phase" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#DBF1E9;strokeColor=#00675D;strokeWidth=2;fontColor=#00675D;fontFamily=Arial;fontSize=20;fontStyle=1;" value="Find the first unfinished stage&#10;phase_and_day()">
+          <mxGeometry x="56.5" y="798.0" width="407" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-start-ready" edge="1" parent="1" source="start" target="ready" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-ready-error" edge="1" parent="1" source="ready" target="error" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.03314917127071823;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="No">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-error-stop" edge="1" parent="1" source="error" target="stop" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-ready-load" edge="1" parent="1" source="ready" target="load" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="Yes">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="26" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-load-read" edge="1" parent="1" source="load" target="read" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-read-resume" edge="1" parent="1" source="read" target="resume" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-resume-restore" edge="1" parent="1" source="resume" target="restore" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="Yes">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="26" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-resume-new" edge="1" parent="1" source="resume" target="new" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="No">
+          <mxGeometry relative="1" as="geometry" x="-0.28338762214983715">
+            <Array as="points">
+              <mxPoint x="694" y="582" />
+            </Array>
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-restore-merge" edge="1" parent="1" source="restore" target="merge" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=none;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-new-merge" edge="1" parent="1" source="new" target="merge" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=none;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="694" y="770" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-merge-phase" edge="1" parent="1" source="merge" target="phase" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="intro" parent="1" vertex="1" style="rhombus;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFF6E2;strokeColor=#C48A38;strokeWidth=2;fontColor=#774310;fontFamily=Arial;fontSize=19;fontStyle=1;" value="Intro complete?">
+          <mxGeometry x="44.0" y="903.0" width="432" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="do-intro" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EFF9F5;strokeColor=#4A9586;strokeWidth=2;fontColor=#153446;fontFamily=Arial;fontSize=20;fontStyle=0;" value="Press E through the intro.&#10;Ahong joins the troupe.">
+          <mxGeometry x="520.0" y="912.0" width="348" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-phase-intro" edge="1" parent="1" source="phase" target="intro" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-intro-do-intro" edge="1" parent="1" source="intro" target="do-intro" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="No">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="junction0" parent="1" vertex="1" style="ellipse;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#365665;strokeColor=#365665;strokeWidth=2;fontColor=#365665;fontFamily=Arial;fontSize=20;fontStyle=0;" value="">
+          <mxGeometry x="913.0" y="948.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-do-intro-junction0" edge="1" parent="1" source="do-intro" target="junction0" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=none;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gather" parent="1" vertex="1" style="rhombus;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFF6E2;strokeColor=#C48A38;strokeWidth=2;fontColor=#774310;fontFamily=Arial;fontSize=19;fontStyle=1;" value="All six recruited?">
+          <mxGeometry x="44.0" y="1039.0" width="432" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="do-gather" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EFF9F5;strokeColor=#4A9586;strokeWidth=2;fontColor=#153446;fontFamily=Arial;fontSize=20;fontStyle=0;" value="Complete a recruit’s quest&#10;and add them to the roster">
+          <mxGeometry x="520.0" y="1048.0" width="348" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-intro-gather" edge="1" parent="1" source="intro" target="gather" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="Yes">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="26" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-gather-do-gather" edge="1" parent="1" source="gather" target="do-gather" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="No">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="junction1" parent="1" vertex="1" style="ellipse;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#365665;strokeColor=#365665;strokeWidth=2;fontColor=#365665;fontFamily=Arial;fontSize=20;fontStyle=0;" value="">
+          <mxGeometry x="913.0" y="1084.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-do-gather-junction1" edge="1" parent="1" source="do-gather" target="junction1" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=none;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-junction1-junction0" edge="1" parent="1" source="junction1" target="junction0" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="photo" parent="1" vertex="1" style="rhombus;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFF6E2;strokeColor=#C48A38;strokeWidth=2;fontColor=#774310;fontFamily=Arial;fontSize=19;fontStyle=1;" value="Photo taken?">
+          <mxGeometry x="44.0" y="1175.0" width="432" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="do-photo" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EFF9F5;strokeColor=#4A9586;strokeWidth=2;fontColor=#153446;fontFamily=Arial;fontSize=20;fontStyle=0;" value="Paint faces and take a photo&#10;at the ancestral hall">
+          <mxGeometry x="520.0" y="1184.0" width="348" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-gather-photo" edge="1" parent="1" source="gather" target="photo" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="Yes">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="26" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-photo-do-photo" edge="1" parent="1" source="photo" target="do-photo" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="No">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="junction2" parent="1" vertex="1" style="ellipse;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#365665;strokeColor=#365665;strokeWidth=2;fontColor=#365665;fontFamily=Arial;fontSize=20;fontStyle=0;" value="">
+          <mxGeometry x="913.0" y="1220.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-do-photo-junction2" edge="1" parent="1" source="do-photo" target="junction2" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=none;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-junction2-junction1" edge="1" parent="1" source="junction2" target="junction1" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="parade" parent="1" vertex="1" style="rhombus;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFF6E2;strokeColor=#C48A38;strokeWidth=2;fontColor=#774310;fontFamily=Arial;fontSize=19;fontStyle=1;" value="Five stops in order?">
+          <mxGeometry x="44.0" y="1311.0" width="432" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="do-parade" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EFF9F5;strokeColor=#4A9586;strokeWidth=2;fontColor=#153446;fontFamily=Arial;fontSize=20;fontStyle=0;" value="Follow the lantern to the&#10;next stop and play in time">
+          <mxGeometry x="520.0" y="1320.0" width="348" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-photo-parade" edge="1" parent="1" source="photo" target="parade" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="Yes">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="26" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-parade-do-parade" edge="1" parent="1" source="parade" target="do-parade" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="No">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="junction3" parent="1" vertex="1" style="ellipse;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#365665;strokeColor=#365665;strokeWidth=2;fontColor=#365665;fontFamily=Arial;fontSize=20;fontStyle=0;" value="">
+          <mxGeometry x="913.0" y="1356.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-do-parade-junction3" edge="1" parent="1" source="do-parade" target="junction3" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=none;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-junction3-junction2" edge="1" parent="1" source="junction3" target="junction2" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="farewell" parent="1" vertex="1" style="rhombus;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFF6E2;strokeColor=#C48A38;strokeWidth=2;fontColor=#774310;fontFamily=Arial;fontSize=19;fontStyle=1;" value="Farewell complete?">
+          <mxGeometry x="44.0" y="1447.0" width="432" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="do-farewell" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EFF9F5;strokeColor=#4A9586;strokeWidth=2;fontColor=#153446;fontFamily=Arial;fontSize=20;fontStyle=0;" value="Find Ahong and say goodbye">
+          <mxGeometry x="520.0" y="1456.0" width="348" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-parade-farewell" edge="1" parent="1" source="parade" target="farewell" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="Yes">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="26" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-farewell-do-farewell" edge="1" parent="1" source="farewell" target="do-farewell" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="No">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="junction4" parent="1" vertex="1" style="ellipse;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#365665;strokeColor=#365665;strokeWidth=2;fontColor=#365665;fontFamily=Arial;fontSize=20;fontStyle=0;" value="">
+          <mxGeometry x="913.0" y="1492.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-do-farewell-junction4" edge="1" parent="1" source="do-farewell" target="junction4" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=none;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-junction4-junction3" edge="1" parent="1" source="junction4" target="junction3" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="home" parent="1" vertex="1" style="rhombus;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFF6E2;strokeColor=#C48A38;strokeWidth=2;fontColor=#774310;fontFamily=Arial;fontSize=19;fontStyle=1;" value="Back home?">
+          <mxGeometry x="44.0" y="1583.0" width="432" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="do-home" parent="1" vertex="1" style="rounded=0;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#EFF9F5;strokeColor=#4A9586;strokeWidth=2;fontColor=#153446;fontFamily=Arial;fontSize=20;fontStyle=0;" value="Go home after Mom calls&#10;and open the family letter">
+          <mxGeometry x="520.0" y="1592.0" width="348" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-farewell-home" edge="1" parent="1" source="farewell" target="home" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="Yes">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="26" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-home-do-home" edge="1" parent="1" source="home" target="do-home" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="No">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-do-home-junction4" edge="1" parent="1" source="do-home" target="junction4" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="916" y="1631" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-junction0-phase" edge="1" parent="1" source="junction0" target="phase" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="Recheck after each update">
+          <mxGeometry relative="1" as="geometry" x="0.2012356575463372">
+            <Array as="points">
+              <mxPoint x="916" y="834" />
+            </Array>
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="done" parent="1" vertex="1" style="rounded=1;arcSize=50;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#143647;strokeColor=#143647;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Arial;fontSize=20;fontStyle=1;" value="Story complete · Free roam">
+          <mxGeometry x="58.5" y="1724.0" width="403" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-home-done" edge="1" parent="1" source="home" target="done" style="noEdgeStyle=1;rounded=0;strokeColor=#365665;strokeWidth=2.3;endArrow=block;endSize=7;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;html=0;fontSize=18;fontFamily=Arial;fontStyle=1;fontColor=#00675D;" value="Yes">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="26" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
