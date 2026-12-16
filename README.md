@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="#游戏截图">游戏截图</a> · <a href="docs/PLAY.md">图解玩法</a> · <a href="#本地运行">本地运行</a> · <a href="#python-桌面版架构">技术架构图</a> · <a href="docs/architecture/">模块调用图集</a> · <a href="#项目流程图">项目流程图</a> · <a href="#阿鸿入队与跟随流程">阿鸿入队与跟随</a>
+  <a href="#游戏截图">游戏截图</a> · <a href="docs/PLAY.md">图解玩法</a> · <a href="#本地运行">本地运行</a> · <a href="#python-桌面版架构">系统架构图</a> · <a href="#项目流程图">主线流程图</a> · <a href="docs/figures/python-overview-wide.pdf">两页投屏版 PDF</a> · <a href="docs/architecture/">模块调用图集</a> · <a href="#阿鸿入队与跟随流程">阿鸿入队与跟随</a>
 </p>
 
 ## 游戏截图
@@ -251,10 +251,14 @@ Windows 装有 Python 和 Tk 时，也可以在解压后双击 `PLAY.cmd` 选择
 
 启动时，[`game.py`](python-game/game.py#L40-L59) 在本机准备并提供游戏文件，浏览器通过 [`boot.js`](python-game/boot.js#L2-L18) 加载 Pyodide 和五个 Python 模块。之后，JavaScript 在浏览器内直接调用 Python，角色每走一步都无需向本机服务发请求。
 
-[![C4 容器图。玩家操作浏览器客户端，客户端通过 HTTP 向本机服务请求文件，通过 Web Storage API 读写存档。本机服务从文件系统读取并校验资源。](docs/figures/python-architecture.png)](docs/figures/python-architecture.png)
+[![横版系统架构图。左栏是本机文件服务，中栏是通过 Pyodide 运行的五个 Python 模块，右栏是玩家输入、画面渲染与浏览器存档。](docs/figures/python-architecture-wide.png)](docs/figures/python-architecture-wide.png)
+
+[高清架构图](docs/figures/python-architecture-wide.png) · [架构与主线流程 PDF（16∶9）](docs/figures/python-overview-wide.pdf) · [可编辑的 draw.io 源图](docs/figures/python-architecture-wide.drawio)
 
 <details>
-<summary><strong>展开组件图（C4 L3）</strong>　看一次按键如何从 JavaScript 传到 Python，再变成画面</summary>
+<summary><strong>展开 C4 容器图和组件图</strong>　看一次按键如何从 JavaScript 传到 Python，再变成画面</summary>
+
+[![C4 容器图。玩家操作浏览器客户端，客户端通过 HTTP 向本机服务请求文件，通过 Web Storage API 读写存档。本机服务从文件系统读取并校验资源。](docs/figures/python-architecture.png)](docs/figures/python-architecture.png)
 
 [![C4 组件图。游戏主循环调度 Three.js、玩法桥接组件和存档适配器。桥接组件调用 motion、field、story 和 festival，存档适配器调用 progress。](docs/figures/python-components.png)](docs/figures/python-components.png)
 
@@ -268,13 +272,24 @@ Windows 装有 Python 和 Tk 时，也可以在解压后双击 `PLAY.cmd` 选择
 
 [按功能找源码](python-game/README.md#看代码) · [English component diagram](docs/figures/python-components-en.svg)
 
-</details>
-
 [C4 容器图](docs/figures/python-architecture.png) · [组件图](docs/figures/python-components.png) · [两页 PDF](docs/figures/python-architecture.pdf) · [双语 draw.io 源图](docs/figures/python-architecture.drawio) · [English PDF](docs/figures/python-architecture-en.pdf)
 
 两张图按 [C4 模型](https://c4model.com/diagrams/notation) 描述 Python 桌面版。首页二维码指定了 [`engine=js`](python-game/mobile/landscape.html#L106-L110)，扫码试玩走 JavaScript 兼容版。
 
+</details>
+
 ## 项目流程图
+
+**从出门到回家读信。** 阿鸿最先入队。找到另外五位伙伴，完成他们的任务，再去祠堂画脸合影。巡游时，跟着灯笼找到下一站，听鼓点按 **E** 打槌。五站走完，和阿鸿道别，等妈妈喊你回家。
+
+[![横版主线流程图。人数不足时继续完成伙伴任务。巡游时如果本站没过就重试，过关后依次前往下一站。五站结束后回家读信，还可以继续探索。](docs/figures/project-workflow-wide.png)](docs/figures/project-workflow-wide.png)
+
+[高清主线流程图](docs/figures/project-workflow-wide.png) · [架构与主线流程 PDF（16∶9）](docs/figures/python-overview-wide.pdf) · [可编辑的 draw.io 源图](docs/figures/project-workflow-wide.drawio)
+
+每站有八拍，命中至少六拍就过关。第一次没过可以重试，连续两次没过会触发[辅助过关](python-game/festival.py#L117-L133)。
+
+<details>
+<summary><strong>展开启动与读档流程图</strong>　上次打完前三站，游戏怎么知道下一站是浮桥头？</summary>
 
 从 [`game.py`](python-game/game.py#L128-L155) 启动 Python 桌面版后，新游戏和读档都会走到同一个判断。[`phase_and_day()`](python-game/story.py#L32-L45) 从上往下找到第一个还没完成的阶段，决定接下来做什么。
 
@@ -283,6 +298,8 @@ Windows 装有 Python 和 Tk 时，也可以在解压后双击 `PLAY.cmd` 选择
 [高清流程图](docs/figures/project-workflow.png) · [单页 PDF](docs/figures/project-workflow.pdf) · [双语 draw.io 源图](docs/figures/project-workflow.drawio) · [English](docs/figures/project-workflow-en.svg)
 
 如果存档里已经打完巡游前三站，读档后导航会指向第四站浮桥头。[`stations_done()`](python-game/story.py#L24-L29) 从第一站开始数，遇到缺口就停。即使存档里有第一、第三站的记录，只要缺了第二站，进度就只算 **1/5**。
+
+</details>
 
 ### 阿鸿入队与跟随流程
 

@@ -1,0 +1,320 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="python-architecture-wide" name="系统架构图">
+    <mxGraphModel grid="0" page="1" pageWidth="1680" pageHeight="945" pageScale="1" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="banner-rule" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#192E33;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="36" y="96" width="1608" height="3" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=41;fontStyle=1;" value="系统架构图">
+          <mxGeometry x="36" y="12" width="222" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="separator" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#B1C6C4;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="268" y="29" width="2" height="41" as="geometry" />
+        </mxCell>
+        <mxCell id="game" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=30;fontStyle=0;" value="潮汕小星球  ·  Python 桌面版">
+          <mxGeometry x="300" y="13" width="920" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="course" parent="1" vertex="1" style="text;align=right;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#486267;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=1;" value="CPS 3320     /">
+          <mxGeometry x="1240" y="13" width="342" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="sheet" parent="1" vertex="1" style="text;align=right;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Microsoft YaHei;fontSize=31;fontStyle=1;" value="01">
+          <mxGeometry x="1584" y="11" width="60" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-1" parent="1" vertex="1" style="rounded=0;dashed=1;dashPattern=5 4;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=#6A8786;strokeWidth=1.8;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="36" y="130" width="352" height="708" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-1-head" parent="lane-1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#E7F3EF;strokeColor=#43736E;strokeWidth=1.8;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="0" width="352" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-1-n" parent="lane-1" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Microsoft YaHei;fontSize=24;fontStyle=1;" value="01">
+          <mxGeometry x="10" y="0" width="50" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-1-t" parent="lane-1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=25;fontStyle=1;" value="本机启动与文件服务">
+          <mxGeometry x="66" y="0" width="279" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-2" parent="1" vertex="1" style="rounded=0;dashed=1;dashPattern=5 4;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=#6A8786;strokeWidth=1.8;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="516" y="130" width="648" height="708" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-2-head" parent="lane-2" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#E7F3EF;strokeColor=#43736E;strokeWidth=1.8;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="0" width="648" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-2-n" parent="lane-2" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Microsoft YaHei;fontSize=24;fontStyle=1;" value="02">
+          <mxGeometry x="10" y="0" width="50" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-2-t" parent="lane-2" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=25;fontStyle=1;" value="浏览器内的 Python 游戏逻辑">
+          <mxGeometry x="66" y="0" width="575" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-3" parent="1" vertex="1" style="rounded=0;dashed=1;dashPattern=5 4;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=#6A8786;strokeWidth=1.8;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1292" y="130" width="352" height="708" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-3-head" parent="lane-3" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#E7F3EF;strokeColor=#43736E;strokeWidth=1.8;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="0" width="352" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-3-n" parent="lane-3" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Microsoft YaHei;fontSize=24;fontStyle=1;" value="03">
+          <mxGeometry x="10" y="0" width="50" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-3-t" parent="lane-3" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=25;fontStyle=1;" value="浏览器交互与存档">
+          <mxGeometry x="66" y="0" width="279" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="http" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="56" y="212" width="312" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="http-shade" parent="http" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="1" width="310" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="http-rule" parent="http" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#354F55;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="43" width="312" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="http-title" parent="http" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=1;" value="game.py  ·  本机服务">
+          <mxGeometry x="14" y="0" width="288" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="http-body" parent="http" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="默认 127.0.0.1:18763&#10;按请求返回对应文件">
+          <mxGeometry x="14" y="44" width="288" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="files" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="56" y="440" width="312" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="files-shade" parent="files" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="1" width="310" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="files-rule" parent="files" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#354F55;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="43" width="312" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="files-title" parent="files" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=1;" value="game.py  ·  python_files()">
+          <mxGeometry x="14" y="0" width="288" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="files-body" parent="files" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="在内存中接入桥接脚本&#10;整理网页、模块和素材">
+          <mxGeometry x="14" y="44" width="288" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="cache" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="56" y="678" width="312" height="136" as="geometry" />
+        </mxCell>
+        <mxCell id="cache-shade" parent="cache" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="1" width="310" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="cache-rule" parent="cache" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#354F55;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="43" width="312" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cache-title" parent="cache" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=1;" value="resources.py  ·  资源准备">
+          <mxGeometry x="14" y="0" width="288" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="cache-body" parent="cache" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="校验游戏包与运行环境&#10;先查随附资源，再查缓存">
+          <mxGeometry x="14" y="44" width="288" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="link-cache-files" edge="1" parent="1" source="cache" target="files" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cache-read" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#486267;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="读取资源">
+          <mxGeometry x="223" y="600" width="140" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="link-files-http" edge="1" parent="1" source="files" target="http" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="serve-map" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#486267;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="提供文件表">
+          <mxGeometry x="223" y="362" width="140" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="boot" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="536" y="212" width="608" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="boot-shade" parent="boot" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="1" width="606" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="boot-rule" parent="boot" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#354F55;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="43" width="608" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="boot-title" parent="boot" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=1;" value="boot.js  ·  Pyodide 运行环境">
+          <mxGeometry x="14" y="0" width="584" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="boot-body" parent="boot" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=0;" value="在浏览器内启动 CPython，载入五个游戏模块。">
+          <mxGeometry x="14" y="44" width="584" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="link-boot-http" edge="1" parent="1" source="boot" target="http" style="noEdgeStyle=1;rounded=0;strokeColor=#00665C;strokeWidth=2.6;startArrow=block;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0;exitY=0.625;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="request" parent="1" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=1;" value="HTTP GET">
+          <mxGeometry x="374" y="230" width="156" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="reply" parent="1" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#486267;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;" value="返回文件">
+          <mxGeometry x="374" y="278" width="156" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="modules" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="536" y="356" width="608" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="heading" parent="modules" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#192E33;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="1" width="606" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="module" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=1;" value="Python 模块">
+          <mxGeometry x="16" y="0" width="150" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="result" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=1;" value="计算过程与结果">
+          <mxGeometry x="191" y="0" width="402" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-motion.py" parent="modules" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#B1C6C4;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="44.0" width="608" height="1.3" as="geometry" />
+        </mxCell>
+        <mxCell id="fn-motion.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=1;" value="motion.py">
+          <mxGeometry x="16" y="44.0" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="role-motion.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="根据按键和视角更新球面位置与朝向">
+          <mxGeometry x="191" y="44.0" width="412" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="band-field.py" parent="modules" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="99.2" width="606" height="55.2" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-field.py" parent="modules" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#B1C6C4;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="99.2" width="608" height="1.3" as="geometry" />
+        </mxCell>
+        <mxCell id="fn-field.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=1;" value="field.py">
+          <mxGeometry x="16" y="99.2" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="role-field.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="二分查找轨迹点，插值得到跟随目标">
+          <mxGeometry x="191" y="99.2" width="412" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-story.py" parent="modules" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#B1C6C4;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="154.4" width="608" height="1.3" as="geometry" />
+        </mxCell>
+        <mxCell id="fn-story.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=1;" value="story.py">
+          <mxGeometry x="16" y="154.4" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="role-story.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="根据队伍和任务进度选出下一个目标">
+          <mxGeometry x="191" y="154.4" width="412" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="band-festival.py" parent="modules" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="209.60000000000002" width="606" height="55.2" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-festival.py" parent="modules" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#B1C6C4;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="209.60000000000002" width="608" height="1.3" as="geometry" />
+        </mxCell>
+        <mxCell id="fn-festival.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=1;" value="festival.py">
+          <mxGeometry x="16" y="209.60000000000002" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="role-festival.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="比较按键时间与鼓点，判定是否命中">
+          <mxGeometry x="191" y="209.60000000000002" width="412" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-progress.py" parent="modules" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#B1C6C4;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="264.8" width="608" height="1.3" as="geometry" />
+        </mxCell>
+        <mxCell id="fn-progress.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=1;" value="progress.py">
+          <mxGeometry x="16" y="264.8" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="role-progress.py" parent="modules" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="校验存档，将游戏进度转成 JSON">
+          <mxGeometry x="191" y="264.8" width="412" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="columns" parent="modules" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#B1C6C4;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="174" y="44" width="1.5" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="link-boot-modules" edge="1" parent="1" source="boot" target="modules" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-js" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="536" y="726" width="608" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-js-shade" parent="storage-js" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="1" width="606" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-js-rule" parent="storage-js" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#354F55;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="43" width="608" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-js-title" parent="storage-js" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=1;" value="SaveMirror  ·  JavaScript 存档读写">
+          <mxGeometry x="14" y="0" width="584" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-js-body" parent="storage-js" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="读档时交给 Python 校验，保存时写回浏览器。">
+          <mxGeometry x="14" y="44" width="584" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="link-modules-storage-js" edge="1" parent="1" source="modules" target="storage-js" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=block;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="player" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1312" y="212" width="312" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="player-shade" parent="player" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="1" width="310" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="player-rule" parent="player" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#354F55;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="43" width="312" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="player-title" parent="player" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=1;" value="玩家操作">
+          <mxGeometry x="14" y="0" width="288" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="player-body" parent="player" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="WASD 移动，按 E 互动">
+          <mxGeometry x="14" y="44" width="288" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="loop" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1312" y="356" width="312" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="loop-shade" parent="loop" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="1" width="310" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="loop-rule" parent="loop" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#354F55;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="43" width="312" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="loop-title" parent="loop" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=1;" value="JavaScript 主循环">
+          <mxGeometry x="14" y="0" width="288" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="loop-body" parent="loop" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="采集输入，调用游戏逻辑&#10;同步角色和任务状态">
+          <mxGeometry x="14" y="44" width="288" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="render" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#FFFFFF;strokeColor=#354F55;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1312" y="528" width="312" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="render-shade" parent="render" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#F4F8F7;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1" y="1" width="310" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="render-rule" parent="render" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#354F55;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="0" y="43" width="312" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="render-title" parent="render" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=1;" value="Three.js 与游戏界面">
+          <mxGeometry x="14" y="0" width="288" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="render-body" parent="render" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;" value="绘制角色和三维场景&#10;显示目标与队伍人数">
+          <mxGeometry x="14" y="44" width="288" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="link-player-loop" edge="1" parent="1" source="player" target="loop" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-loop-render" edge="1" parent="1" source="loop" target="render" style="noEdgeStyle=1;rounded=0;strokeColor=#354F55;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-loop-modules" edge="1" parent="1" source="loop" target="modules" style="noEdgeStyle=1;rounded=0;strokeColor=#00665C;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=0;exitY=0.25;exitPerimeter=0;entryX=1;entryY=0.0921875;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-modules-loop" edge="1" parent="1" source="modules" target="loop" style="noEdgeStyle=1;rounded=0;strokeColor=#00665C;strokeWidth=2.6;startArrow=none;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=1;exitY=0.2765625;exitPerimeter=0;entryX=0;entryY=0.75;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="call" parent="1" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=1;" value="调用函数">
+          <mxGeometry x="1153" y="346" width="150" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="result-label" parent="1" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=1;" value="获取结果">
+          <mxGeometry x="1153" y="451" width="150" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="storage" parent="1" vertex="1" style="shape=cylinder3;size=12;boundedLbl=1;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#E7F3EF;strokeColor=#43736E;strokeWidth=2.2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="1312" y="691" width="312" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-label" parent="storage" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Microsoft YaHei;fontSize=24;fontStyle=1;" value="localStorage">
+          <mxGeometry x="8" y="26" width="296" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-body" parent="storage" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;" value="剧情、队伍与成绩&#10;角色位置与朝向">
+          <mxGeometry x="8" y="60" width="296" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="link-storage-js-storage" edge="1" parent="1" source="storage-js" target="storage" style="noEdgeStyle=1;rounded=0;strokeColor=#00665C;strokeWidth=2.6;startArrow=block;startSize=8;startFill=1;endArrow=block;endSize=8;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.626984126984127;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="read-write" parent="1" vertex="1" style="text;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=1;" value="读写 JSON">
+          <mxGeometry x="1151" y="726" width="154" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="footer-rule" parent="1" vertex="1" style="rounded=0;align=center;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=#354F55;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="">
+          <mxGeometry x="36" y="866" width="1608" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="example" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#00665C;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=1;" value="按下 W 后">
+          <mxGeometry x="36" y="874" width="166" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="step" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;html=0;whiteSpace=nowrap;spacing=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#192E33;fontFamily=Microsoft YaHei;fontSize=23;fontStyle=0;" value="主循环把按键和视角传给 move()，Python 直接修改角色的位置与朝向，Three.js 用新位置绘制下一帧。">
+          <mxGeometry x="195" y="874" width="1450" height="58" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

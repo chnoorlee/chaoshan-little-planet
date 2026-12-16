@@ -40,6 +40,10 @@ python game.py
 
 ## 看代码
 
+先看[横版系统架构图](../docs/figures/python-architecture-wide.png)，跟着一次按键看 Python 如何更新画面中的角色。再看[主线流程图](../docs/figures/project-workflow-wide.png)，找出招募和巡游各自在什么条件下结束。
+
+[两页投屏版 PDF](../docs/figures/python-overview-wide.pdf) · [架构图源文件](../docs/figures/python-architecture-wide.drawio) · [流程图源文件](../docs/figures/project-workflow-wide.drawio)
+
 [技术架构与模块调用图集](../docs/architecture/) · [主循环调用图](../docs/architecture/figures/03-call-graph.png) · [函数调用矩阵](../docs/architecture/figures/04-module-calls.png) · [课堂演示 PPTX](../docs/architecture/chaoshan-architecture.pptx) · [整册 PDF](../docs/architecture/chaoshan-architecture.pdf)
 
 [从阿鸿入队开始读 Python](CODE_GUIDE.md) · 用入队、找鹅和转弯三个例子，跟着中文注释看函数的输入、判断和结果。
