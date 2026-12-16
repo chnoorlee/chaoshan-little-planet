@@ -14,15 +14,6 @@
 
 **玩家转弯时，队友怎么跟上？** JavaScript 把方向输入传给 [`motion.py`](python-game/motion.py)，由它计算玩家在球面上的新位置。[`field.py`](python-game/field.py) 沿玩家走过的路线，为每名队员找到落后相应距离的目标点。Three.js 再把队伍转弯的过程画出来。整段计算在浏览器内完成，无需每帧请求本机服务器。
 
-## 原版与 Game Jam 工作区
-
-《潮汕小星球｜正月回老家，把英歌队喊齐》的可运行副本与 **2026 Wenzhou-Kean Game Lab Game Jam** 参赛工作区。
-
-- 原作：**Maker Jackie**（B 站 UP 主，mid `39823137`）
-- 原发布页：<https://www.bilibili.com/toy/chaoshan/index.html>（B 站 Toy，toy_id `51551485824000`）
-- Game Jam 主题：**Fate / 缘**
-- 提交方案：方案 2（2–3 页文档 + 10–15 分钟 Demo）
-
 ## Game Jam Edition 改动
 
 - 移除 B 站外层跳转防护与 `toy-sdk` 引用，游戏可在任意静态服务器独立运行
