@@ -40,7 +40,10 @@ python game.py
 
 [从阿鸿入队开始读 Python](CODE_GUIDE.md) · 用入队、找鹅和转弯三个例子，跟着中文注释看函数的输入、判断和结果。
 
-[查看桌面版架构图](../docs/figures/python-architecture.png) · [单页 PDF](../docs/figures/python-architecture.pdf) · [draw.io 源图](../docs/figures/python-architecture.drawio)
+| 图解 | 高清图片 | 单页 PDF | 可编辑源图 | English |
+| --- | --- | --- | --- | --- |
+| 本机服务、浏览器和五个玩法模块如何分工 | [代码架构图](../docs/figures/python-architecture.png) | [PDF](../docs/figures/python-architecture.pdf) | [draw.io](../docs/figures/python-architecture.drawio) | [Architecture](../docs/figures/python-architecture-en.svg) |
+| 阿鸿加入队伍后如何沿着主角的路线转弯 | [游戏流程图](../docs/figures/python-workflow.png) | [PDF](../docs/figures/python-workflow.pdf) | [draw.io](../docs/figures/python-workflow.drawio) | [Gameplay flow](../docs/figures/python-workflow-en.svg) |
 
 | 文件 | 主要职责 |
 | --- | --- |

@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/PLAY.md">图解玩法</a> · <a href="#本地运行">本地运行</a> · <a href="#python-桌面版架构">Python 架构</a> · <a href="#离线重放">离线重放</a>
+  <a href="docs/PLAY.md">图解玩法</a> · <a href="#本地运行">本地运行</a> · <a href="#python-桌面版架构">代码架构图</a> · <a href="#阿鸿入队与跟随流程">游戏流程图</a> · <a href="#离线重放">离线重放</a>
 </p>
 
 ## 第一站，去骑楼街找阿豪
@@ -31,6 +31,8 @@
 [Play in English](https://chaoshan-play.vercel.app/?lang=en). Choose **Head out** and press **E** through Ahong’s four lines. On mobile, tap **Continue**, then **OK** on the last line. At **1/6**, he’ll follow you. Walk with **WASD** or the left joystick.
 
 Press **M** or tap the globe. In portrait mode, expand **Place list** first. Open **People** and select **Go** next to **Ahao**. When you see **Ahao · Call out**, press **E** or tap **Interact**. If Grandma stops you, talk to the noodle vendor downstairs. Return to the same browser and site to continue your game.
+
+[Python architecture](docs/figures/python-architecture-en.svg) · [Gameplay flow](docs/figures/python-workflow-en.svg)
 
 </details>
 
@@ -63,13 +65,21 @@ Windows 装有 Python 和 Tk 时，也可以在解压后双击 `PLAY.cmd` 选择
 
 ## Python 桌面版架构
 
-**拐过街角，阿鸿为什么会跟着转弯？** [`motion.py`](python-game/motion.py) 根据输入算出玩家在球面上的新位置。[`field.py`](python-game/field.py) 记录走过的路径，沿路往回找出每个队员的跟随目标。Three.js 把队伍走过弯道的过程画出来。
-
-[`game.py`](python-game/game.py) 在本机提供文件，[`boot.js`](python-game/boot.js) 用 Pyodide 在浏览器内加载五个 Python 模块。移动和跟队计算在浏览器里完成，无需每帧请求本机服务。
+[`game.py`](python-game/game.py) 在本机提供文件，[`boot.js`](python-game/boot.js) 用 Pyodide 在浏览器内加载五个 Python 玩法模块。玩家按下 **W** 时，JavaScript 把输入交给 Python，Python 更新人物的位置和朝向，Three.js 绘制画面。整个过程在浏览器里完成，无需每帧请求本机服务。
 
 ![Python 桌面版架构图。本机服务提供文件，浏览器内的 Python 负责移动、跟队、剧情、进度和小游戏。JavaScript 连接输入与存储，Three.js 绘制画面。](docs/figures/python-architecture.png)
 
-[高清图](docs/figures/python-architecture.png) · [单页 PDF](docs/figures/python-architecture.pdf) · [draw.io 源图](docs/figures/python-architecture.drawio) · [按功能找源码](python-game/README.md#看代码)
+[高清架构图](docs/figures/python-architecture.png) · [单页 PDF](docs/figures/python-architecture.pdf) · [draw.io 源图](docs/figures/python-architecture.drawio) · [English](docs/figures/python-architecture-en.svg) · [按功能找源码](python-game/README.md#看代码)
+
+## 阿鸿入队与跟随流程
+
+**拐过街角，阿鸿为什么会跟着转弯？** 新游戏里，按 **E** 读完开场对话，[`recruit("ahong")`](python-game/progress.py#L137) 把阿鸿加入名单。按 **W** 往前走，再按 **A** 转弯。阿鸿会沿着你走过的路线跟上来。
+
+![阿鸿入队与跟随流程图。主角移动后，程序判断是否追加轨迹点。两条分支都会继续计算跟随目标、更新阿鸿的位置并绘制下一帧。](docs/figures/python-workflow.png)
+
+[高清流程图](docs/figures/python-workflow.png) · [单页 PDF](docs/figures/python-workflow.pdf) · [draw.io 源图](docs/figures/python-workflow.drawio) · [English](docs/figures/python-workflow-en.svg) · [中文代码阅读指南](python-game/CODE_GUIDE.md)
+
+从右上角的「移动主角」开始看这一帧。[`move()`](python-game/motion.py#L218) 更新主角位置，[`record()`](python-game/field.py#L69) 在主角离上一个轨迹点至少 0.1 个单位时追加新点。即使这一帧没有新点，[`follow()`](python-game/field.py#L98) 仍会调用 [`sample()`](python-game/field.py#L75)，从最新记录点沿原路回退 1 个单位，算出阿鸿要走向的目标。可以用[转弯测试](python-game/test_replay.py#L25)核对这个坐标。
 
 ## 离线重放
 
@@ -92,7 +102,7 @@ python -m unittest discover -s python-game
 | 场景与收藏 | [模型](models/) · [地面](ground/) · [贴图](textures/) · [插画卡](cards/) · [声音](audio/) |
 | 资源与页面存档 | [资源清单](asset_manifest.txt) · [原页面存档](bilibili_shell.html) |
 | 浏览器检查 | [本地加载](test_local.py) · [玩法与语言](play_test.py) · [触屏](mobile_test.py) · [线上试玩](live_test.py) |
-| 图文资料 | [游戏截图](docs/media/) · [截图脚本](final_shots.py) · [架构图](docs/figures/) · [提交材料](docs/submission/) |
+| 图文资料 | [游戏截图](docs/media/) · [截图脚本](final_shots.py) · [架构图与流程图](docs/figures/) · [提交材料](docs/submission/) |
 
 </details>
 

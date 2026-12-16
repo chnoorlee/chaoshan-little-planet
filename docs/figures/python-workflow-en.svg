@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700" role="img"><title>Recruit Ahong and watch him follow the player</title>
+<rect x="0" y="0" width="1400" height="700" fill="#FCF6E6" stroke="none" stroke-width="2" rx="0"/>
+<rect x="24" y="25" width="392" height="162" fill="#103E39" stroke="none" stroke-width="2" rx="14"/>
+<text x="220.0" y="72" fill="#FFD18C" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700" text-anchor="middle" data-max="372">Launch the game</text>
+<text x="220.0" y="121" fill="#FFFDF6" font-family="Segoe UI, sans-serif" font-size="28" font-weight="400" text-anchor="middle" data-max="370">Open launcher.pyw and</text>
+<text x="220.0" y="157" fill="#FFFDF6" font-family="Segoe UI, sans-serif" font-size="28" font-weight="400" text-anchor="middle" data-max="370">select the Python version.</text>
+<rect x="504" y="25" width="392" height="162" fill="#DFECE3" stroke="none" stroke-width="2" rx="14"/>
+<text x="700.0" y="72" fill="#103E39" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700" text-anchor="middle" data-max="372">Files valid?</text>
+<text x="700.0" y="121" fill="#37271D" font-family="Segoe UI, sans-serif" font-size="28" font-weight="400" text-anchor="middle" data-max="370">Check the game assets</text>
+<text x="700.0" y="157" fill="#37271D" font-family="Segoe UI, sans-serif" font-size="28" font-weight="400" text-anchor="middle" data-max="370">and runtime files.</text>
+<rect x="984" y="25" width="392" height="162" fill="#F8E6D8" stroke="none" stroke-width="2" rx="14"/>
+<text x="1180.0" y="72" fill="#962F23" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700" text-anchor="middle" data-max="372">Launch stops</text>
+<text x="1180.0" y="121" fill="#37271D" font-family="Segoe UI, sans-serif" font-size="28" font-weight="400" text-anchor="middle" data-max="370">Check the error message.</text>
+<text x="1180.0" y="157" fill="#37271D" font-family="Segoe UI, sans-serif" font-size="28" font-weight="400" text-anchor="middle" data-max="370">Correct the files and retry.</text>
+<polyline points="416,106 489,106" stroke="#175A54" stroke-linejoin="round" fill="none" stroke-width="4"/>
+<path d="M503 106l-14.0 8.68l0.0 -17.36Z" fill="#175A54"/>
+<polyline points="896,106 969,106" stroke="#962F23" stroke-linejoin="round" fill="none" stroke-width="4"/>
+<path d="M983 106l-14.0 8.68l0.0 -17.36Z" fill="#962F23"/>
+<text x="940" y="88" fill="#962F23" font-family="Consolas, monospace" font-size="25" font-weight="700" text-anchor="middle" data-max="0">NO</text>
+<polyline points="700,187 700,228 220,228 220,254" stroke="#175A54" stroke-linejoin="round" fill="none" stroke-width="4"/>
+<path d="M220 268l-8.68 -14.0l17.36 0.0Z" fill="#175A54"/>
+<text x="748" y="236" fill="#175A54" font-family="Consolas, monospace" font-size="25" font-weight="700" text-anchor="middle" data-max="0">YES</text>
+<rect x="24" y="269" width="392" height="162" fill="#FFFDF6" stroke="#CABEA2" stroke-width="2" rx="14"/>
+<text x="220.0" y="316" fill="#103E39" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700" text-anchor="middle" data-max="372">Start a new game</text>
+<text x="220.0" y="365" fill="#37271D" font-family="Segoe UI, sans-serif" font-size="28" font-weight="400" text-anchor="middle" data-max="370">Begin with a fresh save.</text>
+<text x="220.0" y="401" fill="#37271D" font-family="Segoe UI, sans-serif" font-size="28" font-weight="400" text-anchor="middle" data-max="370">Wait for Ahong to speak.</text>
+<rect x="504" y="269" width="392" height="162" fill="#FFFDF6" stroke="#CABEA2" stroke-width="2" rx="14"/>
+<text x="700.0" y="316" fill="#103E39" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700" text-anchor="middle" data-max="372">Finish the dialogue</text>
+<text x="700.0" y="365" fill="#37271D" font-family="Segoe UI, sans-serif" font-size="28" font-weight="400" text-anchor="middle" data-max="370">Press E to advance</text>
+<text x="700.0" y="401" fill="#37271D" font-family="Segoe UI, sans-serif" font-size="28" font-weight="400" text-anchor="middle" data-max="370">through all four lines.</text>
+<rect x="984" y="269" width="392" height="162" fill="#DFECE3" stroke="none" stroke-width="2" rx="14"/>
+<text x="1180.0" y="316" fill="#103E39" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700" text-anchor="middle" data-max="372">Ahong joins</text>
+<text x="1180.0" y="365" fill="#37271D" font-family="Segoe UI, sans-serif" font-size="28" font-weight="400" text-anchor="middle" data-max="370">The objective shows 1/6.</text>
+<text x="1180.0" y="401" fill="#37271D" font-family="Segoe UI, sans-serif" font-size="28" font-weight="400" text-anchor="middle" data-max="370">His journal entry updates.</text>
+<polyline points="416,350 489,350" stroke="#175A54" stroke-linejoin="round" fill="none" stroke-width="4"/>
+<path d="M503 350l-14.0 8.68l0.0 -17.36Z" fill="#175A54"/>
+<polyline points="896,350 969,350" stroke="#175A54" stroke-linejoin="round" fill="none" stroke-width="4"/>
+<path d="M983 350l-14.0 8.68l0.0 -17.36Z" fill="#175A54"/>
+<polyline points="1180,431 1180,498" stroke="#175A54" stroke-linejoin="round" fill="none" stroke-width="4"/>
+<path d="M1180 512l-8.68 -14.0l17.36 0.0Z" fill="#175A54"/>
+<rect x="984" y="513" width="392" height="162" fill="#FFFDF6" stroke="#CABEA2" stroke-width="2" rx="14"/>
+<text x="1180.0" y="560" fill="#103E39" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700" text-anchor="middle" data-max="372">Walk with WASD</text>
+<text x="1180.0" y="609" fill="#37271D" font-family="Segoe UI, sans-serif" font-size="28" font-weight="400" text-anchor="middle" data-max="370">Move forward, then turn</text>
+<text x="1180.0" y="645" fill="#37271D" font-family="Segoe UI, sans-serif" font-size="28" font-weight="400" text-anchor="middle" data-max="370">to change direction.</text>
+<rect x="504" y="513" width="392" height="162" fill="#FFFDF6" stroke="#CABEA2" stroke-width="2" rx="14"/>
+<text x="700.0" y="560" fill="#103E39" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700" text-anchor="middle" data-max="372">Record the path</text>
+<text x="700.0" y="609" fill="#37271D" font-family="Segoe UI, sans-serif" font-size="28" font-weight="400" text-anchor="middle" data-max="370">Add a point after moving</text>
+<text x="700.0" y="645" fill="#37271D" font-family="Segoe UI, sans-serif" font-size="28" font-weight="400" text-anchor="middle" data-max="370">at least 0.1 scene units.</text>
+<rect x="24" y="513" width="392" height="162" fill="#103E39" stroke="none" stroke-width="2" rx="14"/>
+<text x="220.0" y="560" fill="#FFD18C" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700" text-anchor="middle" data-max="372">Watch Ahong turn</text>
+<text x="220.0" y="609" fill="#FFFDF6" font-family="Segoe UI, sans-serif" font-size="28" font-weight="400" text-anchor="middle" data-max="370">He aims for a point one</text>
+<text x="220.0" y="645" fill="#FFFDF6" font-family="Segoe UI, sans-serif" font-size="28" font-weight="400" text-anchor="middle" data-max="370">unit back along the path.</text>
+<polyline points="984,594 911,594" stroke="#175A54" stroke-linejoin="round" fill="none" stroke-width="4"/>
+<path d="M897 594l14.0 -8.68l0.0 17.36Z" fill="#175A54"/>
+<polyline points="504,594 431,594" stroke="#175A54" stroke-linejoin="round" fill="none" stroke-width="4"/>
+<path d="M417 594l14.0 -8.68l0.0 17.36Z" fill="#175A54"/>
+</svg>
