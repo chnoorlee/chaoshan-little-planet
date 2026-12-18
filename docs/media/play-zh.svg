@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="44" viewBox="0 0 136 44" role="img" aria-labelledby="title">
+  <title id="title">在线试玩</title>
+  <rect width="136" height="44" rx="6" fill="#982f1c"/>
+  <path d="M10 4h116v3h3v3h3v24h-3v3h-3v3H10v-3H7v-3H4V10h3V7h3Z" fill="none" stroke="#f5c878"/>
+  <path d="M24 15v14l11-7Z" fill="#ffe39a"/>
+  <text x="79" y="27.5" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="bold" fill="#fffae9">在线试玩</text>
+</svg>

@@ -2,6 +2,8 @@
 
 [项目首页](../../README.md) · [玩法说明](../PLAY.md) · [Python 源码导读](../../python-game/CODE_GUIDE.md) · [制图依据与检查记录](reports/DRAWIO_REPORT.md)
 
+**先选运行版本。** 图 02 和图 05 里的 Pyodide 加载过程适用于[在线 Python 版](https://chaoshan-play.vercel.app/?engine=python&lang=zh)。首页按钮和二维码打开[JavaScript 兼容版](https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1&lang=zh)，共用开场页，但进村时加载不同的游戏文件。
+
 **课堂演示**可以从 [PowerPoint](chaoshan-architecture.pptx) 第 1 页开始，接着讲第 3 页的主循环和第 7 页的交互实例。每页都附讲解备注。
 
 **查阅与修改**可用[带书签的 PDF](chaoshan-architecture.pdf) 搜索函数名，或下载[十页 draw.io 源图](chaoshan-architecture.drawio)在 diagrams.net 中编辑节点、文字和连线。
@@ -12,7 +14,7 @@
 | 02 | [交付路径与浏览器运行架构](#fig-2) | [PNG](figures/02-architecture.png) | [PDF](figures/02-architecture.pdf) | [draw.io](figures/02-architecture.drawio) |
 | 03 | [从主循环出发的模块调用关系](#fig-3) | [PNG](figures/03-call-graph.png) | [PDF](figures/03-call-graph.pdf) | [draw.io](figures/03-call-graph.drawio) |
 | 04 | [模块调用矩阵与数据流向](#fig-4) | [PNG](figures/04-module-calls.png) | [PDF](figures/04-module-calls.pdf) | [draw.io](figures/04-module-calls.drawio) |
-| 05 | [首次扫码到进入村庄的调用时序](#fig-5) | [PNG](figures/05-startup.png) | [PDF](figures/05-startup.pdf) | [draw.io](figures/05-startup.drawio) |
+| 05 | [在线 Python 版的启动时序](#fig-5) | [PNG](figures/05-startup.png) | [PDF](figures/05-startup.pdf) | [draw.io](figures/05-startup.drawio) |
 | 06 | [球面移动与英歌队跟随](#fig-6) | [PNG](figures/06-motion.png) | [PDF](figures/06-motion.pdf) | [draw.io](figures/06-motion.drawio) |
 | 07 | [任务计划、候选筛选与动作执行](#fig-7) | [PNG](figures/07-interaction.png) | [PDF](figures/07-interaction.pdf) | [draw.io](figures/07-interaction.drawio) |
 | 08 | [七个剧情阶段与五条招募分支](#fig-8) | [PNG](figures/08-quests.png) | [PDF](figures/08-quests.pdf) | [draw.io](figures/08-quests.drawio) |
@@ -29,7 +31,7 @@
 
 程序先判断有哪些可用操作，玩家确认后才调用动作。在交还狮头鹅的例子里，`giveGoose()` 播放感谢对白，回调再清空手持物并招募阿海。
 
-[game.py 40–59](../../python-game/game.py#L40-L59) · [story_bridge.js 42–81](../../python-game/story_bridge.js#L42-L81) · [story.py 103–142](../../python-game/story.py#L103-L142) · [progress.py 130–131](../../python-game/progress.py#L130-L131)
+[game.py 40–61](../../python-game/game.py#L40-L61) · [story_bridge.js 42–81](../../python-game/story_bridge.js#L42-L81) · [story.py 103–142](../../python-game/story.py#L103-L142) · [progress.py 130–131](../../python-game/progress.py#L130-L131)
 
 <a id="fig-2"></a>
 
@@ -37,9 +39,9 @@
 
 [![本机服务与扫码版静态站共用打包逻辑，浏览器内的 Pyodide 负责加载 Python。](figures/02-architecture.png)](figures/02-architecture.png)
 
-本机由 `Host` 在回环地址提供文件，Python 版默认端口为 18763。扫码版构建时直接从仓库取资源，输出外层 `index.html` 和游戏内页 `play.html`。原版 Pages 和 `--html` 路径运行原始主包。
+本机由 [`Host`](../../python-game/game.py#L95-L105) 在回环地址提供文件，Python 版默认端口为 18763。在线版构建时直接从仓库取资源，输出外层 `index.html` 和两个游戏内页。[入口逻辑](../../python-game/mobile/landscape.html#L106-L110)根据参数和设备选择 `play.html`（Python）或 `touch.html`（JavaScript）。GitHub Pages 和 `--html` 路径运行原始主包。
 
-[game.py 23–106](../../python-game/game.py#L23-L106) · [resources.py 25–116](../../python-game/resources.py#L25-L116) · [startup.py 43–73](../../python-game/startup.py#L43-L73) · [mobile/build_site.py 290–335](../../python-game/mobile/build_site.py#L290-L335) · [boot.js 1–30](../../python-game/boot.js#L1-L30)
+[game.py 23–106](../../python-game/game.py#L23-L106) · [resources.py 25–116](../../python-game/resources.py#L25-L116) · [startup.py 43–73](../../python-game/startup.py#L43-L73) · [mobile/build_site.py 324–371](../../python-game/mobile/build_site.py#L324-L371) · [boot.js 1–30](../../python-game/boot.js#L1-L30)
 
 <a id="fig-3"></a>
 
@@ -59,11 +61,13 @@
 
 修改规则时先找第三列，再回查第二列。`*_patch.py` 在准备资源时改写 JS 副本。运行时通过 `PY` 调用模块，运动代码直接读写场景对象，任务计划和存档则通过 JSON 传递。
 
-[game.py 40–59](../../python-game/game.py#L40-L59) · [motion_bridge.js 1–16](../../python-game/motion_bridge.js#L1-L16) · [story_bridge.js 1–40](../../python-game/story_bridge.js#L1-L40) · [progress_patch.py 10–40](../../python-game/progress_patch.py#L10-L40) · [field_patch.py 60–82](../../python-game/field_patch.py#L60-L82)
+[game.py 40–61](../../python-game/game.py#L40-L61) · [motion_bridge.js 1–16](../../python-game/motion_bridge.js#L1-L16) · [story_bridge.js 1–40](../../python-game/story_bridge.js#L1-L40) · [progress_patch.py 10–40](../../python-game/progress_patch.py#L10-L40) · [field_patch.py 60–82](../../python-game/field_patch.py#L60-L82)
 
 <a id="fig-5"></a>
 
 ## 05　首次扫码到进入村庄的调用时序
+
+图中的 `play.html` 对应 `engine=python`。扫项目首页的二维码时，`engine=js` 会打开 `touch.html`，跳过图中的 Python 加载步骤。
 
 [![首访开场、游戏内页和 Python 并行准备，读完对白且场景就绪后交接。](figures/05-startup.png)](figures/05-startup.png)
 
@@ -118,6 +122,8 @@
 [![两份存档各自校验，手机另有位置修复、重置镜头和切换渲染模式的回退路径。](figures/10-save.png)](figures/10-save.png)
 
 剧情使用 `chaoshan:story:v1`，位置使用 `unspool:pose:v1`，两个键中当前写入的 JSON 版本都是 2。内存快照先更新，再尝试写本地存储。手机端连续检测到空白画面时先重置视角，有可持久化的进度才尝试重载续玩。
+
+首页试玩链接带有 `spawn=1`，从村口出发。想尝试恢复上次的位置，请在原浏览器使用[不带这个参数的入口](../PLAY.md#继续上次的游戏)。
 
 [progress.py 62–110](../../python-game/progress.py#L62-L110) · [progress.py 145–186](../../python-game/progress.py#L145-L186) · [progress_patch.py 5–81](../../python-game/progress_patch.py#L5-L81) · [mobile/build_site.py 228–257](../../python-game/mobile/build_site.py#L228-L257) · [mobile/render.js 44–114](../../python-game/mobile/render.js#L44-L114)
 

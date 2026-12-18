@@ -1,10 +1,12 @@
 # 潮汕小星球游玩指南
 
-**[开始游戏](https://chaoshan-play.vercel.app/?lang=zh)** · [Play in English](https://chaoshan-play.vercel.app/?lang=en) · [队员线索](#队员线索) · [继续上次的游戏](#继续上次的游戏) · [游戏截图](../README.md#游戏截图) · [返回项目首页](../README.md)
+**[开始游戏](https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1&lang=zh)** · [Play in English](https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1&lang=en) · [队员线索](#队员线索) · [继续上次的游戏](#继续上次的游戏) · [分场景看截图](GALLERY.md) · [返回项目首页](../README.md)
 
 ## 阿鸿什么时候开始跟着我走？
 
-点「出门去」，等阿鸿问你「食未」。按 <kbd>E</kbd> 读完四段对话，手机点「继续」，最后点「好」。左上角的任务变成「把英歌队员喊齐（1/6）」时，朝前走几步，拐个弯，阿鸿就会沿着你走过的路跟上来。
+点「出门去」，听阿鸿问你「食未」。电脑按 <kbd>E</kbd> 读完开场。手机建议横屏，点「继续」读到最后一句，再点「去找阿豪」或「好」。两种开场都可以进村。
+
+左上角出现 **把英歌队员喊齐（1/6）**，说明阿鸿已经入队。往前走几步，再拐个弯，看看他怎么跟上来。[看跟队截图](GALLERY.md#跟阿鸿出门)
 
 <p align="center">
   <a href="media/game/greeting.jpg"><img src="media/game/greeting.jpg" width="49%" alt="阿鸿在阿嬷家门口打招呼，对话框列出「食未」和潮语读音"></a>
@@ -95,15 +97,23 @@
 
 </details>
 
-看到 **6/6** 后，去祠堂门口画脸、合影，再跟着灯笼参加巡游。
+看到 **6/6** 后，去祠堂门口画脸、合影，再跟着灯笼参加巡游。[查看巡游路线与结局（含剧透）](GALLERY.md#祠堂合影与五站巡游)
 
 ## 继续上次的游戏
 
-用上次的设备、浏览器和同一个网址打开游戏，点「接着玩」。[在线 Python 版](https://chaoshan-play.vercel.app/)、[GitHub Pages 网页版](https://chnoorlee.github.io/chaoshan-little-planet/)和本机两个端口的存档各自独立。扫码后如果换了浏览器，先回到上次打开游戏的那个浏览器查看。
+先回到上次的设备和浏览器。上次在微信里玩，就先在微信里打开。看到标题页显示已有进度后，点「接着玩」。
+
+- **想回到上次的位置**，先用[继续游戏入口](https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&lang=zh)。游戏会尝试恢复保存的位置。
+- **想从村口重新出发**，用[首页试玩入口](https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1&lang=zh)或扫首页二维码，已有队伍和任务进度会保留。
+- **看不到存档**，确认上次用的是哪个站点。Vercel 在线试玩、[GitHub Pages 网页版](https://chnoorlee.github.io/chaoshan-little-planet/?lang=zh)和本机的两个端口各自存档。
 
 <p align="center">
   <a href="media/game/journal.jpg"><img src="media/game/journal.jpg" width="49%" alt="潮汕收藏夹的手帖页列出六名队员的地点和入队情况"></a>
   <a href="media/game/resume.jpg"><img src="media/game/resume.jpg" width="49%" alt="有存档时标题页显示已有进度和「接着玩」按钮"></a>
 </p>
 
-**一直停在加载画面？** 首次在线试玩需要联网加载场景和 Python 环境。手机可以用系统浏览器打开链接，网络恢复后刷新页面。电脑请使用支持 WebGL 的浏览器。桌面版启动问题见[常见问题](../python-game/README.md#常见问题)。
+## 加载问题
+
+**读完对白，还在「正在进入村庄」？** 手机开场时，村庄素材还在后台下载。看到「加载较慢，点此重试」时，确认网络恢复后点一下。若仍未进村，可用支持 WebGL 的系统浏览器打开[兼容版](https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1&lang=zh)。切换浏览器后可能看不到原存档。
+
+**想试 Python 版？** [在线 Python 版](https://chaoshan-play.vercel.app/?engine=python&lang=zh)还要加载 Pyodide 运行环境。首页和二维码使用 JavaScript 兼容版。桌面版的启动和资源问题见[常见问题](../python-game/README.md#常见问题)。

@@ -1,12 +1,12 @@
 # 潮汕小星球 · Python 玩法移植
 
-[在线试玩](https://chaoshan-play.vercel.app/?lang=zh) · [图解玩法](../docs/PLAY.md) · [Windows 安装](#windows-安装) · [从源码启动](#从源码启动) · [常见问题](#常见问题) · [看代码](#看代码) · [项目首页](../README.md)
+[在线 Python 版](https://chaoshan-play.vercel.app/?engine=python&lang=zh) · [扫码兼容版](https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1&lang=zh) · [图解玩法](../docs/PLAY.md) · [Windows 安装](#windows-安装) · [从源码启动](#从源码启动) · [常见问题](#常见问题) · [看代码](#看代码) · [项目首页](../README.md)
 
 原作 **Maker Jackie**。这是基于仓库里 Game Jam 构建的 Python 移植，采用 CPython / Pyodide 运行玩法，保留原来的 Three.js 场景、界面、声音、动画、碰撞场景查询和部分演出脚本。Codex 协助实现、测试和撰写说明。原作权属及素材使用范围见 [NOTICE.md](../NOTICE.md)。
 
 ## Windows 安装
 
-Windows x64 用户只需要下载 [Chaoshan-Python-Setup-1.0.1-x64.exe](https://github.com/chnoorlee/chaoshan-little-planet/releases/download/python-v1.0.1/Chaoshan-Python-Setup-1.0.1-x64.exe)。安装包未签名，内置 Python 和 Pyodide，无需另下运行环境 ZIP。[发布页](https://github.com/chnoorlee/chaoshan-little-planet/releases/tag/python-v1.0.1)的 Assets 中也有校验文件 `SHA256SUMS.txt`。
+Windows x64 用户只需要下载 [Chaoshan-Python-Setup-1.0.1-x64.exe](https://github.com/chnoorlee/chaoshan-little-planet/releases/download/python-v1.0.1/Chaoshan-Python-Setup-1.0.1-x64.exe)。安装包未签名，内置 Python 和 Pyodide，无需另下运行环境 ZIP。[发布页](https://github.com/chnoorlee/chaoshan-little-planet/releases/tag/python-v1.0.1)的 Assets 中也有[校验文件 `SHA256SUMS.txt`](https://github.com/chnoorlee/chaoshan-little-planet/releases/download/python-v1.0.1/SHA256SUMS.txt)。升级前先退出旧版启动器。
 
 1. 安装到当前用户目录。准备好支持 WebGL 的 Edge 或 Chrome，从开始菜单打开「潮汕小星球 · Python」，点「启动 Python 版」。
 2. 首次运行会提示「获取原作资源」。**选「是」** 会从 GitHub 下载指定版本。已有获授权的原始 `test_local.zip`，可**选「否」** 并选择这个文件。网页、模型和音画素材单独获取，校验后缓存在 `%LOCALAPPDATA%\ChaoshanPlanet\v1`，以后可以离线启动。
