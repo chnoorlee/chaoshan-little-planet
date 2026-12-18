@@ -23,8 +23,8 @@ class Launcher:
         self.assets = None
         self.buttons = []
         self.worker = ThreadPoolExecutor(max_workers=1)
-        self.note = tk.StringVar(value="两个版本分别存档。游玩期间请保持此窗口开启。")
-        root.title("潮汕小星球   ·   双版本演示")
+        self.note = tk.StringVar(value="两个版本的存档各自独立。玩游戏时，请别关掉这个窗口。")
+        root.title("潮汕小星球   ·   选择游戏版本")
         root.configure(bg=PAPER)
         root.resizable(False, False)
         root.protocol("WM_DELETE_WINDOW", self.close)
@@ -58,8 +58,8 @@ class Launcher:
         choices = tk.Frame(root, bg=PAPER)
         choices.pack(pady=(px(4),px(21)))
         for i,(edition,color,tag,title,sub,button) in enumerate((
-            ("html", RUST, "01    HTML   /   JAVASCRIPT", "网页原版", "浏览器标签页   ·   原版游戏逻辑", "打开网页版"),
-            ("python", TEAL, "02    PYTHON   /   WEBGL", "Python 移植版", "独立窗口   ·   Python 玩法逻辑", "启动 Python 版"))):
+            ("html", RUST, "01    HTML   /   JAVASCRIPT", "网页原版", "在浏览器标签页里玩原版游戏", "打开网页版"),
+            ("python", TEAL, "02    PYTHON   /   WEBGL", "Python 版", "优先用独立窗口，玩法由 Python 控制", "启动 Python 版"))):
             box = tk.Frame(choices, bg="#FFFCF3", highlightbackground="#D3BE93",
                            highlightthickness=1, padx=px(24), pady=px(19))
             box.grid(row=0,column=i,padx=px(10))
@@ -94,17 +94,17 @@ class Launcher:
                 self.assets = game.original_files()
             except FileNotFoundError:
                 choice = messagebox.askyesnocancel(
-                    "首次运行 · 获取原作资源",
-                    "仅用于本地演示，请遵守原作 NOTICE.md。\n\n"
-                    "是  ·  从 GitHub 读取指定版本（约 28 MB）\n"
-                    "否  ·  选择本机已有的游戏 ZIP\n"
-                    "取消  ·  返回启动器", parent=self.root)
+                    "首次运行 · 准备游戏资源",
+                    "要从 GitHub 下载游戏资源吗？仅供本地演示，请遵守原作 NOTICE.md。\n\n"
+                    "选“是”下载指定版本（约 28 MB）\n"
+                    "选“否”导入电脑里已有的游戏压缩包\n"
+                    "选“取消”返回启动器", parent=self.root)
                 if choice is None:
                     return
                 source = None
                 if not choice:
                     source = filedialog.askopenfilename(
-                        parent=self.root, title="选择原版 test_local.zip 或仓库 ZIP",
+                        parent=self.root, title="选择原版 test_local.zip 或仓库的 ZIP 压缩包",
                         filetypes=[("ZIP", "*.zip")])
                     if not source:
                         return
@@ -130,7 +130,7 @@ class Launcher:
             try:
                 data = job.result()
             except Exception as exc:
-                self.note.set("资源准备失败，请重试或选择原始 ZIP。")
+                self.note.set("资源准备失败，请查看错误提示后重试。")
                 messagebox.showerror("未能准备资源", str(exc), parent=self.root)
                 return
             if kind == "game":
@@ -146,7 +146,7 @@ class Launcher:
                     server = game.Host(edition, assets=self.assets)
                 except FileNotFoundError as exc:
                     if edition == "python" and "runtime" in str(exc):
-                        if messagebox.askyesno("Python 运行环境", "从 GitHub Release 下载并校验 Pyodide 运行环境？", parent=self.root):
+                        if messagebox.askyesno("Python 运行环境", "还需要 Pyodide 才能运行 Python 版。现在从 GitHub 发布页下载并校验吗？", parent=self.root):
                             self.prepare(edition, "runtime")
                         return
                     raise
@@ -158,9 +158,9 @@ class Launcher:
                 self.hosts[edition] = server
             server = self.hosts[edition]
             if server.server_port == game.PORT[edition]:
-                self.note.set("已启动本地游戏。关闭此窗口会停止加载游戏资源。")
+                self.note.set("游戏已启动。玩完再关这个窗口，以免游戏无法继续加载。")
             else:
-                self.note.set("默认端口已被使用。本次使用临时端口，存档会单独保存。")
+                self.note.set("默认端口已被占用，已改用临时端口。这次的存档和原来的分开保存。")
             game.open_window(server.url, desktop=edition == "python")
         except Exception as exc:
             messagebox.showerror("无法启动游戏", str(exc),parent=self.root)

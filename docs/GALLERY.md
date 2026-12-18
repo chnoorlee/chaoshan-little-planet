@@ -1,4 +1,4 @@
-# 潮汕小星球 · 游戏截图
+# 《潮汕小星球》游戏截图
 
 [在线试玩](https://chaoshan-play.vercel.app/?engine=js&compat=1&lite=1&spawn=1&lang=zh) · [游玩指南](PLAY.md) · [项目首页](../README.md#游戏截图)
 
@@ -10,30 +10,30 @@
   <a href="media/game/qilou-night.jpg"><img src="media/game/qilou-night.jpg" width="49%" alt="入夜后的骑楼街，沿街的窗户和灯笼都亮了"></a>
 </p>
 
-同一条骑楼街，白天跟着伙伴穿过布摊，夜里再走一遍，沿街的灯笼已经亮了。
+白天，伙伴们从骑楼下的布摊前穿过。入了夜，沿街的灯笼一盏盏亮了起来。
 
-点图看大图，点每组的小标题收起或展开。想自己解谜，可以先看第一组。最后一组含结局，默认收起。
+点图片可以放大，点小标题可以收起或展开整组截图。想照着课堂演示走，先看[阿鸿入队](#跟阿鸿出门)，再看[阿海找鹅](#帮阿海找鹅)。想自己解谜，看到第一组就可以先去玩了。最后一组有结局剧透，默认收起。
 
 ## 跟阿鸿出门
 
 <details open>
-<summary>01　听潮语，看伙伴跟着拐弯</summary>
+<summary>01　听阿鸿问一句「食未」</summary>
 
-阿鸿开口就问「食未」，意思是「吃了没」。对话框里还标了潮语读音。读完开场对话，看看左上角的队伍人数，再试着带他走几步。
+「食未」就是「吃了没」。对话框里还标着潮州话的读音。和阿鸿说完话，左上角的队伍人数就变成了 **1/6**。往前走几步，阿鸿也跟了上来。
 
 <p align="center">
   <a href="media/game/greeting.jpg"><img src="media/game/greeting.jpg" width="49%" alt="阿鸿在阿嬷家门口打招呼，对话框列出「食未」和潮语读音"></a>
   <a href="media/game/first-steps.jpg"><img src="media/game/first-steps.jpg" width="49%" alt="对话结束后阿鸿入队，左上角显示队伍进度和下一位队员的距离"></a>
 </p>
 
-**走过浮桥，再拐个弯。** 在窄路上，伙伴们排成一列。走到街角时，队尾还在上一段路上，等走到你刚才转弯的地方才跟着转向。
+**过了浮桥，再拐个弯。** 走上窄窄的浮桥，伙伴们排成一列。你转过街角时，队尾的人还在上一条街上。等走到你拐弯的地方，他们才跟着转过来。
 
 <p align="center">
   <a href="media/game/bridge.jpg"><img src="media/game/bridge.jpg" width="49%" alt="队员排成一列跟在主角身后，一起走过浮桥"></a>
   <a href="media/game/corner.jpg"><img src="media/game/corner.jpg" width="49%" alt="白墙红门前，阿鸿等四人沿主角转弯的路线跟上"></a>
 </p>
 
-[跟队代码](../python-game/field.py#L98-L112)按入队顺序给每个人分配不同的跟随距离，再沿玩家走过的路线往回找目标点。
+[跟随算法](../python-game/field.py#L98-L112)会按入队顺序给每个人留出不同的距离，再沿你走过的路线往回找，算出各自该走到哪儿。
 
 </details>
 
@@ -56,7 +56,7 @@
   <a href="media/game/window.jpg"><img src="media/game/window.jpg" width="49%" alt="到了骑楼街，角色身前出现「阿豪 · 喊人」"></a>
 </p>
 
-阿豪的阿嬷探出头来喊「嘘」。读完她的两段话，左上角的任务变成「悄悄叫阿豪出来」。留意楼下的粿条店和旁边的晒衫竹，试试能不能轻轻敲窗。
+阿豪的阿嬷一探头，先冲你「嘘」了一声。等她说完，左上角的任务就变成「悄悄叫阿豪出来」。先去楼下粿条店问问阿叔，再看看旁边的晒衫竹能不能用来敲窗。
 
 <p align="center">
   <a href="media/game/hush.jpg"><img src="media/game/hush.jpg" width="49%" alt="镜头移到二楼，阿豪的阿嬷从栏杆后探身喊「嘘」"></a>
@@ -77,7 +77,7 @@
 <details open>
 <summary>03　循声找到「大头」再送回渔港</summary>
 
-**在渔港接下委托。** 阿海没心思出门，他的狮头鹅不见了。聊完再看左上角，箭头已经指向江边的蕉林。
+**阿海怎么不肯走？** 原来，他家的狮头鹅跑丢了。等他说完，左上角的箭头就指向了江边的蕉林。
 
 <p align="center">
   <a href="media/game/harbor.jpg"><img src="media/game/harbor.jpg" width="49%" alt="渔港边的阿海说「……别喊啦，我在这儿。」"></a>
@@ -91,14 +91,14 @@
   <a href="media/game/carry.jpg"><img src="media/game/carry.jpg" width="49%" alt="抱起大头后，左上角目标换成「把大头抱回给阿海」"></a>
 </p>
 
-**回到渔港。** 靠近阿海，选「还给他」。等他说完话，左下角就多了一个「海」字。这里先找了阿海，所以跟在身后的是阿鸿和阿海。
+**回到渔港。** 走到阿海身边，选「还给他」。等他道完谢，左下角就多了一个「海」字。这组截图里，阿鸿跟你出门后，你先去了渔港，所以队伍里只有阿鸿和阿海。
 
 <p align="center">
   <a href="media/game/return.jpg"><img src="media/game/return.jpg" width="49%" alt="渔港边，阿海见到狮头鹅后喊「大头！你吓死我了！」"></a>
   <a href="media/game/reunion.jpg"><img src="media/game/reunion.jpg" width="49%" alt="对话结束后阿海入队，左下方出现「鸿」「海」两个队员标记"></a>
 </p>
 
-[任务代码](../python-game/story.py#L71-L86)先检查手里抱着什么。抱起鹅以后，接任务的标记仍然存在，但此时导航会优先指向阿海，避免玩家在蕉林里兜圈。
+为什么刚抱起鹅，箭头就掉头了？[游戏先检查手里拿着什么](../python-game/story.py#L71-L86)。阿海托你找鹅的记录还在，可一旦你抱起了大头，导航就会优先带你回去找阿海。
 
 </details>
 
@@ -114,14 +114,14 @@
   <a href="media/game/meatballs.jpg"><img src="media/game/meatballs.jpg" width="49%" alt="牛肉丸店里，进度条上的白线和色块提示落槌时机"></a>
 </p>
 
-**人多了才能一起做的事。** 带上两名队员就能到祠堂找阿娟，在粉笔圈里跟着鼓点练对槌。凑够三名再去老爷宫，帮阿蕊叠罗汉，取回榕树上的红绒球。
+**多叫上几个伙伴，才能练对槌、叠罗汉。** 有两名队员跟着你，就能去祠堂找阿娟，站进粉笔圈，跟着鼓点练对槌。凑够三名队员，再去老爷宫和阿蕊一起叠罗汉，够到榕树上的红绒球。
 
 <p align="center">
   <a href="media/game/drum.jpg"><img src="media/game/drum.jpg" width="49%" alt="祠堂前练对槌，画面下方的圆点依次移向中间的圆圈"></a>
   <a href="media/game/tree.jpg"><img src="media/game/tree.jpg" width="49%" alt="榕树下队员叠罗汉，画面提示已经够到红绒球"></a>
 </p>
 
-同样按 **E**，游戏怎么判断你做得好不好？[分茶](../python-game/festival.py#L139-L173)比较三杯的水位差，[捶牛肉丸](../python-game/festival.py#L9-L26)检查白线的位置，[对槌](../python-game/festival.py#L64-L88)计算按键时间离最近一拍有多远。
+同样是按 **E**，游戏怎么判断你做得好不好？[分茶](../python-game/festival.py#L139-L173)看三杯茶的水位差，[捶牛肉丸](../python-game/festival.py#L9-L26)看白线有没有落在色块里，[对槌](../python-game/festival.py#L64-L88)看你比鼓点早了或晚了多久。
 
 </details>
 
@@ -158,7 +158,7 @@
 <details>
 <summary>06　含结局剧透</summary>
 
-**六名队员都到了。** 回祠堂门口找阿公画脸。合影里一共七个人，站在队伍里的是你和一路喊来的六位伙伴。
+**人齐了，拍张合影。** 回祠堂门口找阿公画脸。六名队员，加上把大伙儿喊来的你，合影里正好七个人。
 
 <p align="center">
   <a href="media/game/hall.jpg"><img src="media/game/hall.jpg" width="49%" alt="六人到齐后，祠堂门口出现「画脸 · 合影」"></a>
@@ -171,7 +171,7 @@
   <a href="media/game/parade.jpg"><img src="media/game/parade.jpg" width="100%" alt="傍晚的浮桥头，英歌队员跟着鼓点打槌，巡游已完成三站"></a>
 </p>
 
-**留一句话给家里。** 故事写到第二天阿鸿出门时，你可以在侨批末尾添上一句话。合上信，还能回到亮着灯的阿嬷家门前，沿着来时的路再走走。
+**在侨批末尾留句话。** 第二天一早，阿鸿坐上了出门的车。读完写给阿鸿的信，你还可以在信末给家里人添上一句话。合上信，回到亮着灯的阿嬷家门前，沿着来时的路再走走。
 
 <p align="center">
   <a href="media/game/letter.jpg"><img src="media/game/letter.jpg" width="49%" alt="结尾的侨批铺开，右侧可选收信人并在批尾添一句话"></a>
@@ -182,6 +182,6 @@
 
 </details>
 
-<sub>截图来自 Python 试玩版。横屏触控画面由 Edge 模拟，部分场景通过测试存档和场景定位进入。各组展示不同的游玩路线。</sub>
+<sub>截图取自 Python 试玩版，展示了几条不同的路线。手机横屏画面用 Edge 模拟，部分场景通过测试存档和场景定位进入。</sub>
 
 [查看队员线索](PLAY.md#队员线索) · [回到项目首页](../README.md)
